@@ -143,322 +143,309 @@ public class StatsData
     /// to skip recomputing stats derived from this instance when nothing changed.
     /// </summary>
     public int Version =>throw null;
-
-    [NonSerialized] private int _version;
-
-    private void SetValue<T>(ref T field, T value) where T : struct, IEquatable<T>
-    {
-        if (field.Equals(value))
-        {
-            return;
-        }
-
-        field = value;
-        _version++;
-    }
     
     public bool ShowModifiedOnly;
     [ShowIf(nameof(ShowRedHeartContainers))]
     [Foldout("Health"),InfoBox("1 Red Heart Container = 2 Red Hearts")]
     [SerializeField] private int _redHeartContainers;
     public int RedHeartContainers { get =>throw null;set =>throw null;}
-    private bool ShowRedHeartContainers => CanShowField || RedHeartContainers != 0;
+    private bool ShowRedHeartContainers => CanShowField || _redHeartContainers != 0;
     [ShowIf(nameof(ShowRedHearts))]
     [SerializeField,Foldout("Health")] private int _redHearts;
     public int RedHearts { get =>throw null;set =>throw null;}
-    private bool ShowRedHearts => CanShowField || RedHearts != 0;
+    private bool ShowRedHearts => CanShowField || _redHearts != 0;
     [ShowIf(nameof(ShowShields))]
     [SerializeField,Foldout("Health")] private int _shields;
     public int Shields { get =>throw null;set =>throw null;}
-    private bool ShowShields => CanShowField || Shields != 0;
+    private bool ShowShields => CanShowField || _shields != 0;
     [ShowIf(nameof(ShowGreenHearts))]
     [SerializeField,Foldout("Health")] private int _greenHearts;
     public int GreenHearts { get =>throw null;set =>throw null;}
-    private bool ShowGreenHearts => CanShowField || GreenHearts != 0;
+    private bool ShowGreenHearts => CanShowField || _greenHearts != 0;
     [ShowIf(nameof(ShowYellowHearts))]
     [SerializeField,Foldout("Health")] private int _yellowHearts;
     public int YellowHearts { get =>throw null;set =>throw null;}
-    private bool ShowYellowHearts => CanShowField || YellowHearts != 0;
+    private bool ShowYellowHearts => CanShowField || _yellowHearts != 0;
     [ShowIf(nameof(ShowSpeed))]
     [SerializeField,Foldout("Basic Stats")] private float _speed;
     public float Speed { get =>throw null;set =>throw null;}
-    private bool ShowSpeed => CanShowField || Speed != 0;
+    private bool ShowSpeed => CanShowField || _speed != 0;
     [ShowIf(nameof(ShowCriticalChance))]
     [SerializeField,Foldout("Basic Stats")] private float _criticalChance;
     public float CriticalChance { get =>throw null;set =>throw null;}
-    private bool ShowCriticalChance => CanShowField || CriticalChance != 0;
+    private bool ShowCriticalChance => CanShowField || _criticalChance != 0;
     [ShowIf(nameof(ShowCriticalDamage))]
     [SerializeField,Foldout("Basic Stats")] private float _criticalDamage;
     public float CriticalDamage { get =>throw null;set =>throw null;}
-    private bool ShowCriticalDamage => CanShowField || CriticalDamage != 0;
+    private bool ShowCriticalDamage => CanShowField || _criticalDamage != 0;
     [ShowIf(nameof(ShowAttackSpeedPercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _attackSpeedPercentage;
     public float AttackSpeedPercentage { get =>throw null;set =>throw null;}
-    private bool ShowAttackSpeedPercentage => CanShowField || AttackSpeedPercentage != 0;
+    private bool ShowAttackSpeedPercentage => CanShowField || _attackSpeedPercentage != 0;
     [ShowIf(nameof(ShowTotalDamagePercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _totalDamagePercentage;
     public float TotalDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowTotalDamagePercentage => CanShowField || TotalDamagePercentage != 0;
+    private bool ShowTotalDamagePercentage => CanShowField || _totalDamagePercentage != 0;
     [ShowIf(nameof(ShowWeaponDamagePercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _weaponDamagePercentage;
     public float WeaponDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowWeaponDamagePercentage => CanShowField || WeaponDamagePercentage != 0;
+    private bool ShowWeaponDamagePercentage => CanShowField || _weaponDamagePercentage != 0;
     [ShowIf(nameof(ShowSpeedPercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _speedPercentage;
     public float SpeedPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSpeedPercentage => CanShowField || SpeedPercentage != 0;
+    private bool ShowSpeedPercentage => CanShowField || _speedPercentage != 0;
     [ShowIf(nameof(ShowElementalDamagePercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _elementalDamagePercentage;
     public float ElementalDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowElementalDamagePercentage => CanShowField || ElementalDamagePercentage != 0;
+    private bool ShowElementalDamagePercentage => CanShowField || _elementalDamagePercentage != 0;
     [ShowIf(nameof(ShowNormalDamage))]
     [SerializeField,Foldout("Damage Types")] private float _normalDamage;
     public float NormalDamage { get =>throw null;set =>throw null;}
-    private bool ShowNormalDamage => CanShowField || NormalDamage != 0;
+    private bool ShowNormalDamage => CanShowField || _normalDamage != 0;
     [ShowIf(nameof(ShowNormalDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _normalDamagePercentage;
     public float NormalDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowNormalDamagePercentage => CanShowField || NormalDamagePercentage != 0;
+    private bool ShowNormalDamagePercentage => CanShowField || _normalDamagePercentage != 0;
     [ShowIf(nameof(ShowFireDamage))]
     [SerializeField,Foldout("Damage Types")] private float _fireDamage;
     public float FireDamage { get =>throw null;set =>throw null;}
-    private bool ShowFireDamage => CanShowField || FireDamage != 0;
+    private bool ShowFireDamage => CanShowField || _fireDamage != 0;
     [ShowIf(nameof(ShowFireDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _fireDamagePercentage;
     public float FireDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowFireDamagePercentage => CanShowField || FireDamagePercentage != 0;
+    private bool ShowFireDamagePercentage => CanShowField || _fireDamagePercentage != 0;
     [ShowIf(nameof(ShowFrostDamage))]
     [SerializeField,Foldout("Damage Types")] private float _frostDamage;
     public float FrostDamage { get =>throw null;set =>throw null;}
-    private bool ShowFrostDamage => CanShowField || FrostDamage != 0;
+    private bool ShowFrostDamage => CanShowField || _frostDamage != 0;
     [ShowIf(nameof(ShowFrostDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _frostDamagePercentage;
     public float FrostDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowFrostDamagePercentage => CanShowField || FrostDamagePercentage != 0;
+    private bool ShowFrostDamagePercentage => CanShowField || _frostDamagePercentage != 0;
     [ShowIf(nameof(ShowElectricDamage))]
     [SerializeField,Foldout("Damage Types")] private float _electricDamage;
     public float ElectricDamage { get =>throw null;set =>throw null;}
-    private bool ShowElectricDamage => CanShowField || ElectricDamage != 0;
+    private bool ShowElectricDamage => CanShowField || _electricDamage != 0;
     [ShowIf(nameof(ShowElectricDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _electricDamagePercentage;
     public float ElectricDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowElectricDamagePercentage => CanShowField || ElectricDamagePercentage != 0;
+    private bool ShowElectricDamagePercentage => CanShowField || _electricDamagePercentage != 0;
     [ShowIf(nameof(ShowPoisonDamage))]
     [SerializeField,Foldout("Damage Types")] private float _poisonDamage;
     public float PoisonDamage { get =>throw null;set =>throw null;}
-    private bool ShowPoisonDamage => CanShowField || PoisonDamage != 0;
+    private bool ShowPoisonDamage => CanShowField || _poisonDamage != 0;
     [ShowIf(nameof(ShowPoisonDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _poisonDamagePercentage;
     public float PoisonDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowPoisonDamagePercentage => CanShowField || PoisonDamagePercentage != 0;
+    private bool ShowPoisonDamagePercentage => CanShowField || _poisonDamagePercentage != 0;
     [ShowIf(nameof(ShowSoulDamage))]
     [SerializeField,Foldout("Damage Types")] private float _soulDamage;
     public float SoulDamage { get =>throw null;set =>throw null;}
-    private bool ShowSoulDamage => CanShowField || SoulDamage != 0;
+    private bool ShowSoulDamage => CanShowField || _soulDamage != 0;
     [ShowIf(nameof(ShowSoulDamagePercentage))]
     [SerializeField,Foldout("Damage Types")] private float _soulDamagePercentage;
     public float SoulDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowSoulDamagePercentage => CanShowField || SoulDamagePercentage != 0;
+    private bool ShowSoulDamagePercentage => CanShowField || _soulDamagePercentage != 0;
     [ShowIf(nameof(ShowProjectileSpeedPercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileSpeedPercentage;
     public float ProjectileSpeedPercentage { get =>throw null;set =>throw null;}
-    private bool ShowProjectileSpeedPercentage => CanShowField || ProjectileSpeedPercentage != 0;
+    private bool ShowProjectileSpeedPercentage => CanShowField || _projectileSpeedPercentage != 0;
     [ShowIf(nameof(ShowProjectileSizePercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileSizePercentage;
     public float ProjectileSizePercentage { get =>throw null;set =>throw null;}
-    private bool ShowProjectileSizePercentage => CanShowField || ProjectileSizePercentage != 0;
+    private bool ShowProjectileSizePercentage => CanShowField || _projectileSizePercentage != 0;
     [ShowIf(nameof(ShowProjectileRangePercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileRangePercentage;
     public float ProjectileRangePercentage { get =>throw null;set =>throw null;}
-    private bool ShowProjectileRangePercentage => CanShowField || ProjectileRangePercentage != 0;
+    private bool ShowProjectileRangePercentage => CanShowField || _projectileRangePercentage != 0;
     [ShowIf(nameof(ShowProjectileKnockbackPercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileKnockbackPercentage;
     public float ProjectileKnockbackPercentage { get =>throw null;set =>throw null;}
-    private bool ShowProjectileKnockbackPercentage => CanShowField || ProjectileKnockbackPercentage != 0;
+    private bool ShowProjectileKnockbackPercentage => CanShowField || _projectileKnockbackPercentage != 0;
     [ShowIf(nameof(ShowProjectileBounceDamagePercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileBounceDamagePercentage;
     public float ProjectileBounceDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowProjectileBounceDamagePercentage => CanShowField || ProjectileBounceDamagePercentage != 0;
+    private bool ShowProjectileBounceDamagePercentage => CanShowField || _projectileBounceDamagePercentage != 0;
     [ShowIf(nameof(ShowAngularSpeed))]
     [SerializeField,Foldout("Projectile")] private float _angularSpeed;
     public float AngularSpeed { get =>throw null;set =>throw null;}
-    private bool ShowAngularSpeed => CanShowField || AngularSpeed != 0;
+    private bool ShowAngularSpeed => CanShowField || _angularSpeed != 0;
     [ShowIf(nameof(ShowProjectileNumber))]
     [SerializeField,Foldout("Projectile")] private float _projectileNumber;
     public float ProjectileNumber { get =>throw null;set =>throw null;}
-    private bool ShowProjectileNumber => CanShowField || ProjectileNumber != 0;
+    private bool ShowProjectileNumber => CanShowField || _projectileNumber != 0;
     [ShowIf(nameof(ShowHomingShots))]
     [SerializeField,Foldout("Projectile Effects")] private bool _homingShots;
     public bool HomingShots { get =>throw null;set =>throw null;}
-    private bool ShowHomingShots => CanShowField || HomingShots;
+    private bool ShowHomingShots => CanShowField || _homingShots;
     [ShowIf(nameof(ShowPierceShots))]
     [SerializeField,Foldout("Projectile Effects")] private float _pierceShots;
     public float PierceShots { get =>throw null;set =>throw null;}
-    private bool ShowPierceShots => CanShowField || PierceShots != 0;
+    private bool ShowPierceShots => CanShowField || _pierceShots != 0;
     [ShowIf(nameof(ShowBouncingShots))]
     [SerializeField,Foldout("Projectile Effects")] private float _bouncingShots;
     public float BouncingShots { get =>throw null;set =>throw null;}
-    private bool ShowBouncingShots => CanShowField || BouncingShots != 0;
+    private bool ShowBouncingShots => CanShowField || _bouncingShots != 0;
     [ShowIf(nameof(ShowRicochet))]
     [SerializeField,Foldout("Projectile Effects")] private float _ricochet;
     public float Ricochet { get =>throw null;set =>throw null;}
-    private bool ShowRicochet => CanShowField || Ricochet != 0;
+    private bool ShowRicochet => CanShowField || _ricochet != 0;
     [ShowIf(nameof(ShowPassThroughWall))]
     [SerializeField,Foldout("Projectile Effects")] private bool _passThroughWall;
     public bool PassThroughWall { get =>throw null;set =>throw null;}
-    private bool ShowPassThroughWall => CanShowField || PassThroughWall;
+    private bool ShowPassThroughWall => CanShowField || _passThroughWall;
     [ShowIf(nameof(ShowControlledShots))]
     [SerializeField,Foldout("Projectile Effects")] private bool _controlledShots;
     public bool ControlledShots { get =>throw null;set =>throw null;}
-    private bool ShowControlledShots => CanShowField || ControlledShots;
+    private bool ShowControlledShots => CanShowField || _controlledShots;
     [ShowIf(nameof(ShowDashCharges))]
     [SerializeField,Foldout("Dash")] private int _dashCharges;
     public int DashCharges { get =>throw null;set =>throw null;}
-    private bool ShowDashCharges => CanShowField || DashCharges != 0;
+    private bool ShowDashCharges => CanShowField || _dashCharges != 0;
     [ShowIf(nameof(ShowDashCooldownReductionPercentage))]
     [SerializeField,Foldout("Dash")] private float _dashCooldownReductionPercentage;
     public float DashCooldownReductionPercentage { get =>throw null;set =>throw null;}
-    private bool ShowDashCooldownReductionPercentage => CanShowField || DashCooldownReductionPercentage != 0;
+    private bool ShowDashCooldownReductionPercentage => CanShowField || _dashCooldownReductionPercentage != 0;
     [ShowIf(nameof(ShowAoeDamagePercentage))]
     [SerializeField,Foldout("AoE")] private float _aoeDamagePercentage;
     public float AoeDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowAoeDamagePercentage => CanShowField || AoeDamagePercentage != 0;
+    private bool ShowAoeDamagePercentage => CanShowField || _aoeDamagePercentage != 0;
     [ShowIf(nameof(ShowAoeRadiusPercentage))]
     [SerializeField,Foldout("AoE")] private float _aoeRadiusPercentage;
     public float AoeRadiusPercentage { get =>throw null;set =>throw null;}
-    private bool ShowAoeRadiusPercentage => CanShowField || AoeRadiusPercentage != 0;
+    private bool ShowAoeRadiusPercentage => CanShowField || _aoeRadiusPercentage != 0;
     [ShowIf(nameof(ShowAoeCriticalChance))]
     [SerializeField,Foldout("AoE")] private float _aoeCriticalChance;
     public float AoeCriticalChance { get =>throw null;set =>throw null;}
-    private bool ShowAoeCriticalChance => CanShowField || AoeCriticalChance != 0;
+    private bool ShowAoeCriticalChance => CanShowField || _aoeCriticalChance != 0;
     [ShowIf(nameof(ShowAoeRefire))]
     [SerializeField,Foldout("AoE")] private float _aoeRefire;
     public float AoeRefire { get =>throw null;set =>throw null;}
-    private bool ShowAoeRefire => CanShowField || AoeRefire != 0;
+    private bool ShowAoeRefire => CanShowField || _aoeRefire != 0;
     [ShowIf(nameof(ShowChanceToShootAgain))]
     [SerializeField,Foldout("Weapon")] private float _chanceToShootAgain;
     public float ChanceToShootAgain { get =>throw null;set =>throw null;}
-    private bool ShowChanceToShootAgain => CanShowField || ChanceToShootAgain != 0;
+    private bool ShowChanceToShootAgain => CanShowField || _chanceToShootAgain != 0;
     [ShowIf(nameof(ShowAmmoPercentage))]
     [SerializeField,Foldout("Weapon")] private float _ammoPercentage;
     public float AmmoPercentage { get =>throw null;set =>throw null;}
-    private bool ShowAmmoPercentage => CanShowField || AmmoPercentage != 0;
+    private bool ShowAmmoPercentage => CanShowField || _ammoPercentage != 0;
     [ShowIf(nameof(ShowAmmo))]
     [SerializeField,Foldout("Weapon")] private float _ammo;
     public float Ammo { get =>throw null;set =>throw null;}
-    private bool ShowAmmo => CanShowField || Ammo != 0;
+    private bool ShowAmmo => CanShowField || _ammo != 0;
     [ShowIf(nameof(ShowMaxEnergy))]
     [SerializeField,Foldout("Weapon")] private float _maxEnergy;
     public float MaxEnergy { get =>throw null;set =>throw null;}
-    private bool ShowMaxEnergy => CanShowField || MaxEnergy != 0;
+    private bool ShowMaxEnergy => CanShowField || _maxEnergy != 0;
     [ShowIf(nameof(ShowMaxEnergyPercentage))]
     [SerializeField,Foldout("Weapon")] private float _maxEnergyPercentage;
     public float MaxEnergyPercentage { get =>throw null;set =>throw null;}
-    private bool ShowMaxEnergyPercentage => CanShowField || MaxEnergyPercentage != 0;
+    private bool ShowMaxEnergyPercentage => CanShowField || _maxEnergyPercentage != 0;
     [ShowIf(nameof(ShowEnergyPerShot))]
     [SerializeField,Foldout("Weapon")] private float _energyPerShot;
     public float EnergyPerShot { get =>throw null;set =>throw null;}
-    private bool ShowEnergyPerShot => CanShowField || EnergyPerShot != 0;
+    private bool ShowEnergyPerShot => CanShowField || _energyPerShot != 0;
     [ShowIf(nameof(ShowEnergyPerShotPercentage))]
     [SerializeField,Foldout("Weapon")] private float _energyPerShotPercentage;
     public float EnergyPerShotPercentage { get =>throw null;set =>throw null;}
-    private bool ShowEnergyPerShotPercentage => CanShowField || EnergyPerShotPercentage != 0;
+    private bool ShowEnergyPerShotPercentage => CanShowField || _energyPerShotPercentage != 0;
     [ShowIf(nameof(ShowManaMax))]
     [SerializeField,Foldout("Mana")] private float _manaMax;
     public float ManaMax { get =>throw null;set =>throw null;}
-    private bool ShowManaMax => CanShowField || ManaMax != 0;
+    private bool ShowManaMax => CanShowField || _manaMax != 0;
     [ShowIf(nameof(ShowManaMaxPercentage))]
     [SerializeField,Foldout("Mana")] private float _manaMaxPercentage;
     public float ManaMaxPercentage { get =>throw null;set =>throw null;}
-    private bool ShowManaMaxPercentage => CanShowField || ManaMaxPercentage != 0;
+    private bool ShowManaMaxPercentage => CanShowField || _manaMaxPercentage != 0;
     [ShowIf(nameof(ShowManaRegeneration))]
     [SerializeField,Foldout("Mana")] private float _manaRegeneration;
     public float ManaRegeneration { get =>throw null;set =>throw null;}
-    private bool ShowManaRegeneration => CanShowField || ManaRegeneration != 0;
+    private bool ShowManaRegeneration => CanShowField || _manaRegeneration != 0;
     [ShowIf(nameof(ShowManaRegenerationPercentage))]
     [SerializeField,Foldout("Mana")] private float _manaRegenerationPercentage;
     public float ManaRegenerationPercentage { get =>throw null;set =>throw null;}
-    private bool ShowManaRegenerationPercentage => CanShowField || ManaRegenerationPercentage != 0;
+    private bool ShowManaRegenerationPercentage => CanShowField || _manaRegenerationPercentage != 0;
     [ShowIf(nameof(ShowManaCost))]
     [SerializeField,Foldout("Mana")] private float _manaCost;
     public float ManaCost { get =>throw null;set =>throw null;}
-    private bool ShowManaCost => CanShowField || ManaCost != 0;
+    private bool ShowManaCost => CanShowField || _manaCost != 0;
     [ShowIf(nameof(ShowManaCostPercentage))]
     [SerializeField,Foldout("Mana")] private float _manaCostPercentage;
     public float ManaCostPercentage { get =>throw null;set =>throw null;}
-    private bool ShowManaCostPercentage => CanShowField || ManaCostPercentage != 0;
+    private bool ShowManaCostPercentage => CanShowField || _manaCostPercentage != 0;
     [ShowIf(nameof(ShowGoldGainPercentage))]
     [SerializeField,Foldout("Other")] private float _goldGainPercentage;
     public float GoldGainPercentage { get =>throw null;set =>throw null;}
-    private bool ShowGoldGainPercentage => CanShowField || GoldGainPercentage != 0;
+    private bool ShowGoldGainPercentage => CanShowField || _goldGainPercentage != 0;
     [ShowIf(nameof(ShowLuck))]
     [SerializeField,Foldout("Other")] private float _luck;
     public float Luck { get =>throw null;set =>throw null;}
-    private bool ShowLuck => CanShowField || Luck != 0;
+    private bool ShowLuck => CanShowField || _luck != 0;
     [ShowIf(nameof(ShowExecutionRate))]
     [SerializeField,Foldout("Other")] private float _executionRate;
     public float ExecutionRate { get =>throw null;set =>throw null;}
-    private bool ShowExecutionRate => CanShowField || ExecutionRate != 0;
+    private bool ShowExecutionRate => CanShowField || _executionRate != 0;
     [ShowIf(nameof(ShowDodgeChance))]
     [SerializeField,Foldout("Other")] private float _dodgeChance;
     public float DodgeChance { get =>throw null;set =>throw null;}
-    private bool ShowDodgeChance => CanShowField || DodgeChance != 0;
+    private bool ShowDodgeChance => CanShowField || _dodgeChance != 0;
     [ShowIf(nameof(ShowSummonDamagePercentage))]
     [SerializeField,Foldout("Summon")] private float _summonDamagePercentage;
     public float SummonDamagePercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonDamagePercentage => CanShowField || SummonDamagePercentage != 0;
+    private bool ShowSummonDamagePercentage => CanShowField || _summonDamagePercentage != 0;
     [ShowIf(nameof(ShowSummonHealthPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonHealthPercentage;
     public float SummonHealthPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonHealthPercentage => CanShowField || SummonHealthPercentage != 0;
+    private bool ShowSummonHealthPercentage => CanShowField || _summonHealthPercentage != 0;
     [ShowIf(nameof(ShowSummonSpeedPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonSpeedPercentage;
     public float SummonSpeedPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonSpeedPercentage => CanShowField || SummonSpeedPercentage != 0;
+    private bool ShowSummonSpeedPercentage => CanShowField || _summonSpeedPercentage != 0;
     [ShowIf(nameof(ShowSummonAttackSpeedPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonAttackSpeedPercentage;
     public float SummonAttackSpeedPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonAttackSpeedPercentage => CanShowField || SummonAttackSpeedPercentage != 0;
+    private bool ShowSummonAttackSpeedPercentage => CanShowField || _summonAttackSpeedPercentage != 0;
     [ShowIf(nameof(ShowSummonHealingPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonHealingPercentage;
     public float SummonHealingPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonHealingPercentage => CanShowField || SummonHealingPercentage != 0;
+    private bool ShowSummonHealingPercentage => CanShowField || _summonHealingPercentage != 0;
     [ShowIf(nameof(ShowSummonArmorPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonArmorPercentage;
     public float SummonArmorPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonArmorPercentage => CanShowField || SummonArmorPercentage != 0;
+    private bool ShowSummonArmorPercentage => CanShowField || _summonArmorPercentage != 0;
     [ShowIf(nameof(ShowSummonArmorFlat))]
     [SerializeField,Foldout("Summon")] private int _summonArmorFlat;
     public int SummonArmorFlat { get =>throw null;set =>throw null;}
-    private bool ShowSummonArmorFlat => CanShowField || SummonArmorFlat != 0;
+    private bool ShowSummonArmorFlat => CanShowField || _summonArmorFlat != 0;
     [ShowIf(nameof(ShowSummonLifestealPercentage))]
     [SerializeField,Foldout("Summon")] private float _summonLifestealPercentage;
     public float SummonLifestealPercentage { get =>throw null;set =>throw null;}
-    private bool ShowSummonLifestealPercentage => CanShowField || SummonLifestealPercentage != 0;
+    private bool ShowSummonLifestealPercentage => CanShowField || _summonLifestealPercentage != 0;
     [ShowIf(nameof(ShowSummonDodgeChance))]
     [SerializeField,Foldout("Summon")] private float _summonDodgeChance;
     public float SummonDodgeChance { get =>throw null;set =>throw null;}
-    private bool ShowSummonDodgeChance => CanShowField || SummonDodgeChance != 0;
+    private bool ShowSummonDodgeChance => CanShowField || _summonDodgeChance != 0;
     [ShowIf(nameof(ShowSummonDamageReduction))]
     [SerializeField,Foldout("Summon")] private float _summonDamageReduction;
     public float SummonDamageReduction { get =>throw null;set =>throw null;}
-    private bool ShowSummonDamageReduction => CanShowField || SummonDamageReduction != 0;
+    private bool ShowSummonDamageReduction => CanShowField || _summonDamageReduction != 0;
     [ShowIf(nameof(ShowMaxSummon))]
     [SerializeField,Foldout("Summon")] private int _maxSummon;
     public int MaxSummon { get =>throw null;set =>throw null;}
-    private bool ShowMaxSummon => CanShowField || MaxSummon != 0;
+    private bool ShowMaxSummon => CanShowField || _maxSummon != 0;
     [ShowIf(nameof(ShowSummonExperience))]
     [SerializeField,Foldout("Summon")] private float _summonExperience;
     public float SummonExperience { get =>throw null;set =>throw null;}
-    private bool ShowSummonExperience => CanShowField || SummonExperience != 0;
+    private bool ShowSummonExperience => CanShowField || _summonExperience != 0;
     [ShowIf(nameof(ShowArmorPenetrationPercentage))]
     [SerializeField,Foldout("Armor")] private float _armorPenetrationPercentage;
     public float ArmorPenetrationPercentage { get =>throw null;set =>throw null;}
-    private bool ShowArmorPenetrationPercentage => CanShowField || ArmorPenetrationPercentage != 0;
+    private bool ShowArmorPenetrationPercentage => CanShowField || _armorPenetrationPercentage != 0;
     [ShowIf(nameof(ShowArmorPenetrationFlat))]
     [SerializeField,Foldout("Armor")] private int _armorPenetrationFlat;
     public int ArmorPenetrationFlat { get =>throw null;set =>throw null;}
-    private bool ShowArmorPenetrationFlat => CanShowField || ArmorPenetrationFlat != 0;
+    private bool ShowArmorPenetrationFlat => CanShowField || _armorPenetrationFlat != 0;
 
     /// <summary>
     /// Reflection metadata for every field decorated with <see cref="StatFieldAttribute"/>, keyed by StatName.
