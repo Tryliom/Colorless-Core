@@ -401,10 +401,10 @@ public class ShootSettings
     [NumberRangeSettings(NumberType.Int, 1, 50, 1)]
     public NumberRange ProjectileNumberRange ;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
-    [NumberRangeSettings(NumberType.Float, 1, 50, 0.5f)]
+    [NumberRangeSettings(NumberType.Float, 0, 50, 0.5f)]
     public NumberRange ProjectileSpeedRange ;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
-    [NumberRangeSettings(NumberType.Float, 0.01f, 20, 0.25f)]
+    [NumberRangeSettings(NumberType.Float, 0f, 20, 0.25f)]
     public NumberRange LifeTimeRange ;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public float Knockback;
@@ -595,18 +595,22 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     private List<Tag> _tags;
     [SerializeField] private List<StatName> _scalingStats;
     
-    [Title("Energy Weapon")]
+    [BoolTitle("Energy Weapon"),Foldout("Energy Weapon")]
     [SerializeField] private bool _isEnergyWeapon;
-    [SerializeField,ShowIf(nameof(_isEnergyWeapon)),Range(0f, 100f),Tooltip("Energy gained per shot (max 100)")]
+    [SerializeField,ShowIf(nameof(_isEnergyWeapon)),StepRange(0f, 100f, 1),Foldout("Energy Weapon")]
+    [Tooltip("Energy gained per shot (max 100)")]
     private float _energyGainPerShot ;
-    [SerializeField,ShowIf(nameof(_isEnergyWeapon)),Tooltip("Shoot settings used in sequence when energy is full; energy is consumed after the last one")]
+    [SerializeField,ShowIf(nameof(_isEnergyWeapon)),Foldout("Energy Weapon")]
+    [Tooltip("Shoot settings used in sequence when energy is full; energy is consumed after the last one")]
     private List<WeaponShootSettings> _energyShootSettings ;
     
-    [Title("Mana Weapon")]
+    [BoolTitle("Mana Weapon"),Foldout("Mana Weapon")]
     [SerializeField] private bool _isManaWeapon;
-    [SerializeField,ShowIf(nameof(_isManaWeapon)),Range(0f, 200f),Tooltip("Mana consumed per shot (weapon fires with reduced damage if not enough mana)")]
+    [SerializeField,ShowIf(nameof(_isManaWeapon)),StepRange(0f, 100f, 1f),Foldout("Mana Weapon")] 
+    [Tooltip("Mana consumed per shot (weapon fires with reduced damage if not enough mana)")]
     private float _manaCostPerShot ;
-    [SerializeField,ShowIf(nameof(_isManaWeapon)),Tooltip("Shoot settings used in sequence when mana is full (overcharge); mana is consumed after the last one")]
+    [SerializeField,ShowIf(nameof(_isManaWeapon)),Foldout("Mana Weapon")]
+    [Tooltip("Shoot settings used in sequence when mana is full (overcharge); mana is consumed after the last one")]
     private List<WeaponShootSettings> _manaOverchargeShootSettings ;
 
     [Title("Shoot Settings")]
