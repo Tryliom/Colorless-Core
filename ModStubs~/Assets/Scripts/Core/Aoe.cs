@@ -21,34 +21,34 @@ public class AoeSettings
     [BoolTitle("Override Damage Type"),Foldout("OverrideDamageType")]
     public bool OverrideDamageType;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public DamageType DamageType ;
+    public DamageType DamageType = DamageType.Normal;
     [ShowIf(nameof(OverrideDamageType)),Tooltip("Chance to apply effect linked to the damage type"),Foldout("OverrideDamageType")]
     public float ChanceToApplyEffect;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public int EffectStacks ;
+    public int EffectStacks = 1;
 
     [Title("Radius")]
     [BoolTitle,Foldout("2D Radius")]
     public bool Use2DRadius;
     [ShowIf(nameof(Use2DRadius)),Foldout("2D Radius"),NumberRangeSettings(NumberType.Float, 0f, 30f, 0.25f)]
-    public NumberRange RadiusXRange ;
+    public NumberRange RadiusXRange = new();
     [ShowIf(nameof(Use2DRadius)),Foldout("2D Radius"),NumberRangeSettings(NumberType.Float, 0f, 30f, 0.25f)]
-    public NumberRange RadiusYRange ;
+    public NumberRange RadiusYRange = new();
     [HideIf(nameof(Use2DRadius)),NumberRangeSettings(NumberType.Float, 0f, 30f, 0.25f)]
-    public NumberRange RadiusRange ;
+    public NumberRange RadiusRange = new();
     [Tooltip("Additional random radius space used if there is more than 1 projectile")]
     public float RadiusPerProjectile;
 
     [Title("Stats")]
     [NumberRangeSettings(NumberType.Float, 0f, 20f, 0.05f)]
-    public NumberRange ScaleRange ;
+    public NumberRange ScaleRange = new();
     [NumberRangeSettings(NumberType.Float, 0f, 10f, 0.05f)]
-    public NumberRange DurationBeforeActivationRange ;
+    public NumberRange DurationBeforeActivationRange = new();
     [Tooltip("Multiply the duration before activation by the distance from the center instead of using it as is")]
     public bool ScaleDurationWithRadius;
     public float Knockback;
     public float BaseDamage;
-    public StatsData AdditionalStats ;
+    public StatsData AdditionalStats = new();
 
     [Title("Miscellaneous")]
     [BoolTitle,Foldout("FollowEnemy")]
@@ -56,17 +56,17 @@ public class AoeSettings
     [ShowIf(nameof(FollowEnemy)),Foldout("FollowEnemy")]
     [Tooltip("Lifetime of the follow")]
     [NumberRangeSettings(NumberType.Float, 0f, 30f, 0.25f)]
-    public NumberRange FollowLifeTimeRange ;
+    public NumberRange FollowLifeTimeRange = new();
     [ShowIf(nameof(FollowEnemy)),Foldout("FollowEnemy")]
     [Tooltip("Follow speed")]
     [NumberRangeSettings(NumberType.Float, 0f, 50f, 0.5f)]
-    public NumberRange FollowSpeedRange ;
+    public NumberRange FollowSpeedRange = new();
 
     [BoolTitle,Foldout("PullEnemies")]
     public bool PullEnemies;
     [ShowIf(nameof(PullEnemies)),Foldout("PullEnemies")]
     [InlineProperty]
-    public PullEnemiesSettings PullEnemiesSettings ;
+    public PullEnemiesSettings PullEnemiesSettings = new();
 
     /// <summary>
     /// Applies all non-zero settings to the given aoe.
@@ -130,11 +130,11 @@ public class Aoe : MonoBehaviour, IPoolable
     [SerializeField,HideIf(nameof(_noDamage))]
     private float _defaultDamage;
     [SerializeField,HideIf(nameof(_noDamage))]
-    private DamageType _damageType ;
+    private DamageType _damageType = DamageType.Normal;
     [SerializeField,Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect))]
     private float _chanceToApplyEffect;
     [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect))]
-    private int _effectStacks ;
+    private int _effectStacks = 1;
 
     [Title("Duration settings")]
     [SerializeField] private float _apparitionDuration;
@@ -156,19 +156,19 @@ public class Aoe : MonoBehaviour, IPoolable
     [SerializeField,Space]
     private bool _pullEnemiesOnHit;
     [SerializeField,ShowIf(nameof(_pullEnemiesOnHit))]
-    private PullEnemiesSettings _defaultPullEnemiesSettings ;
+    private PullEnemiesSettings _defaultPullEnemiesSettings = new();
     
     [SerializeField,Space]
     private bool _concentratedProjectileOnExpire;
     [SerializeField,ShowIf(nameof(_concentratedProjectileOnExpire))]
-    private ConcentratedProjectileSettings _defaultConcentratedSettings ;
+    private ConcentratedProjectileSettings _defaultConcentratedSettings = new();
 
     [Title("Collider settings")]
     [SerializeField] private bool _isHollow;
     [SerializeField] private float _hollowRadius;
 
     [Title("Effects")]
-    [SerializeField] private List<EffectOnHit> _effects ;
+    [SerializeField] private List<EffectOnHit> _effects = new ();
 
     [Title("Rotation settings")]
     [SerializeField] private bool _rotate;
@@ -179,7 +179,7 @@ public class Aoe : MonoBehaviour, IPoolable
     [SerializeField,Range(0, 10),ShowIf(nameof(_pulse))]
     private int _pulseCount;
     [SerializeField,ShowIf(nameof(_pulse)),Tooltip("Make the AOE pulse in size according to this curve (x is normalized time, y is scale multiplier)")]
-    private AnimationCurve _pulseCurve ;
+    private AnimationCurve _pulseCurve = new (new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
 
     [Title("Animation: Pulse color")]
     [SerializeField] private bool _pulseColor;
@@ -187,7 +187,7 @@ public class Aoe : MonoBehaviour, IPoolable
     [SerializeField,ShowIf(nameof(_pulseColor))] private Color _pulseColor2;
 
     [Title("Default")]
-    [SerializeField] private StatsData _baseStats ;
+    [SerializeField] private StatsData _baseStats = new ();
     
     // Inspector
     private bool HasDamageTypeAnEffect => _damageType != DamageType.Typeless && _damageType != DamageType.Normal && _damageType != DamageType.Soul;

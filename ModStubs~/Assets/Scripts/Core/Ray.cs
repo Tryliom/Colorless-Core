@@ -23,36 +23,36 @@ public class RaySettings
     [BoolTitle("Override Damage Type"),Foldout("OverrideDamageType")]
     public bool OverrideDamageType;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public DamageType DamageType ;
+    public DamageType DamageType = DamageType.Normal;
     [ShowIf(nameof(OverrideDamageType)),Tooltip("Chance to apply effect linked to the damage type"),Foldout("OverrideDamageType")]
     public float ChanceToApplyEffect;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public int EffectStacks ;
+    public int EffectStacks = 1;
 
     [Title("Stats")]
     public float BaseDamage;
-    public float AttackPerSeconds ;
+    public float AttackPerSeconds = 3f;
     public float MaxScaleX;
-    public StatsData AdditionalStats ;
+    public StatsData AdditionalStats = new();
 
     [Title("Instant")]
     [ShowIf(nameof(RayControlType), RayControlType.Instant)]
     [NumberRangeSettings(NumberType.Float, 0f, 30f, 0.25f)]
-    public NumberRange LifeTimeRange ;
+    public NumberRange LifeTimeRange = new();
 
     [Title("Grow")]
     [HideIf(nameof(RayControlType), RayControlType.Instant)]
     public float RotationSpeed;
     [HideIf(nameof(RayControlType), RayControlType.Instant)]
     [NumberRangeSettings(NumberType.Float, 0f, 50f, 0.5f)]
-    public NumberRange GrowSpeedRange ;
+    public NumberRange GrowSpeedRange = new();
 
     [Title("Effects")]
-    public List<StatOverTime> StatsOverTime ;
-    public List<EffectOnHit> EffectsOnHit ;
-    public List<AoeOnHit> AoeOnHit ;
-    public List<ProjectileOnHit> ProjectileOnHit ;
-    public List<RayOnHit> RayOnHit ;
+    public List<StatOverTime> StatsOverTime = new();
+    public List<EffectOnHit> EffectsOnHit = new();
+    public List<AoeOnHit> AoeOnHit = new();
+    public List<ProjectileOnHit> ProjectileOnHit = new();
+    public List<RayOnHit> RayOnHit = new();
 
     [Title("Miscellaneous")]
     [BoolField]
@@ -89,23 +89,23 @@ public class Ray : MonoBehaviour, IPoolable
 
     [Title("General Properties")]
     [SerializeField] private RayId _rayId;
-    [SerializeField] private DamageType _damageType ;
+    [SerializeField] private DamageType _damageType = DamageType.Normal;
     [SerializeField,Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect))]
     private float _chanceToApplyEffect;
     [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect))]
-    private int _effectStacks ;
+    private int _effectStacks = 1;
     
     [Title("Animations")]
-    [SerializeField] private List<TraditionalAnimation> _animationLevels ;
-    [SerializeField] private List<TraditionalAnimation> _startAnimationLevels ;
+    [SerializeField] private List<TraditionalAnimation> _animationLevels = new ();
+    [SerializeField] private List<TraditionalAnimation> _startAnimationLevels = new ();
     [SerializeField] private bool _useStartForEndAnimation;
     [SerializeField,HideIf(nameof(_useStartForEndAnimation))]
-    private List<TraditionalAnimation> _endAnimationLevels ;
+    private List<TraditionalAnimation> _endAnimationLevels = new ();
 
     [Title("Settings")]
-    [SerializeField] private float _globalScale ;
-    [SerializeField] private float _apparitionTime ;
-    [SerializeField] private float _disparitionTime ;
+    [SerializeField] private float _globalScale = 0.5f;
+    [SerializeField] private float _apparitionTime = 0.1f;
+    [SerializeField] private float _disparitionTime = 0.1f;
     [SerializeField] private bool _disableStartEnd;
     [SerializeField] private bool _disableYVariation;
 
@@ -115,11 +115,11 @@ public class Ray : MonoBehaviour, IPoolable
     [SerializeField] private bool _adaptColorToLevel;
 
     [Title("Effects")]
-    [SerializeField] private List<StatOverTime> _statsOverTime ;
+    [SerializeField] private List<StatOverTime> _statsOverTime = new ();
     [SerializeField] private List<EffectOnHit> _effectsOnHit;
     [SerializeField] private List<AoeOnHit> _aoeOnHit;
-    [SerializeField] private List<ProjectileOnHit> _projectileOnHit ;
-    [SerializeField] private List<RayOnHit> _rayOnHit ;
+    [SerializeField] private List<ProjectileOnHit> _projectileOnHit = new ();
+    [SerializeField] private List<RayOnHit> _rayOnHit = new ();
 
     [Title("Default Properties")]
     [SerializeField] private float _defaultBaseDamage;

@@ -23,9 +23,9 @@ public enum ParticleType
 [Serializable]
 public class ParticleSystemSettings
 {
-	public ParticleType ParticleType ;
-	public float RateMultiplier ;
-	public float SizeMultiplier ;
+	public ParticleType ParticleType = ParticleType.Projectile;
+	public float RateMultiplier = 1f;
+	public float SizeMultiplier = 1f;
 	public Gradient BaseGradient;
 	
 	[HideInInspector]
@@ -41,11 +41,11 @@ public class BurstExplosionSettings : ParticleSystemSettings
 {
 	[Title("Burst Explosion Settings")]
 	public float ExplosionRadius;
-	public float VelocityMultiplier ;
-	public int Particles ;
-	public float MinLifeTime ;
-	public float MaxLifeTime ;
-	public float ArcAngle ;
+	public float VelocityMultiplier = 1f;
+	public int Particles = 30;
+	public float MinLifeTime = 0.5f;
+	public float MaxLifeTime = 1f;
+	public float ArcAngle = 360f;
 	private bool IsFullCircle => Mathf.Approximately(ArcAngle, 360f);
 	[HideIf(nameof(IsFullCircle))]
 	public Vector2 ArcDirection;

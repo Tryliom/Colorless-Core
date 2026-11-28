@@ -143,27 +143,27 @@ public class ProjectileSettings
     [BoolTitle("Override Damage Type"),Foldout("OverrideDamageType")]
     public bool OverrideDamageType;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public DamageType DamageType ;
+    public DamageType DamageType = DamageType.Normal;
     [ShowIf(nameof(OverrideDamageType)),Tooltip("Chance to apply effect linked to the damage type"),Foldout("OverrideDamageType")]
     public float ChanceToApplyEffect;
     [ShowIf(nameof(OverrideDamageType)),Foldout("OverrideDamageType")]
-    public int EffectStacks ;
+    public int EffectStacks = 1;
     
     [Title("Stats")]
     [NumberRangeSettings(NumberType.Float, 1, 50, 0.5f)]
-    public NumberRange SpeedRange ;
+    public NumberRange SpeedRange = new();
     [NumberRangeSettings(NumberType.Float, 0f, 30, 0.25f)]
-    public NumberRange LifeTimeRange ;
+    public NumberRange LifeTimeRange = new();
     public float Knockback;
     public float BaseDamage;
-    public StatsData AdditionalStats ;
+    public StatsData AdditionalStats = new();
 
     [Title("Effects")]
-    public List<StatOverTime> StatsOverTime ;
-    public List<EffectOnHit> EffectsOnHit ;
-    public List<AoeOnHit> AoeOnHit ;
-    public List<ProjectileOnHit> ProjectileOnHit ;
-    public List<RayOnHit> RayOnHit ;
+    public List<StatOverTime> StatsOverTime = new();
+    public List<EffectOnHit> EffectsOnHit = new();
+    public List<AoeOnHit> AoeOnHit = new();
+    public List<ProjectileOnHit> ProjectileOnHit = new();
+    public List<RayOnHit> RayOnHit = new();
     
     [BoolTitle,Foldout("StuckOnEnemies")]
     public bool StuckOnEnemies;
@@ -174,7 +174,7 @@ public class ProjectileSettings
     [BoolTitle,Foldout("StaticLatentHoming")]
     public bool StaticLatentHoming;
     [ShowIf(nameof(StaticLatentHoming)),Foldout("StaticLatentHoming")]
-    public float LatentHomingWaitTime ;
+    public float LatentHomingWaitTime = 1f;
     [ShowIf(nameof(StaticLatentHoming)),Foldout("StaticLatentHoming")]
     public bool StopHomingAfterLatentLaunch;
 
@@ -191,19 +191,19 @@ public class ProjectileSettings
     public bool PullEnemies;
     [ShowIf(nameof(PullEnemies)),Foldout("PullEnemies")]
     [InlineProperty]
-    public PullEnemiesSettings PullEnemiesSettings ;
+    public PullEnemiesSettings PullEnemiesSettings = new();
 
     [BoolTitle,Foldout("Trajectory")]
     public bool Trajectory;
     [ShowIf(nameof(Trajectory)),Foldout("Trajectory")]
     [InlineProperty]
-    public TrajectorySettings TrajectorySettings ;
+    public TrajectorySettings TrajectorySettings = new();
 
     [BoolTitle,Foldout("ReturnToSender")]
     public bool ReturnToSender;
     [ShowIf(nameof(ReturnToSender)),Foldout("ReturnToSender")]
     [InlineProperty]
-    public ReturnToSenderSettings ReturnToSenderSettings ;
+    public ReturnToSenderSettings ReturnToSenderSettings = new();
 
     [BoolTitle,Foldout("Concentrated")]
     public bool Concentrated;
@@ -274,11 +274,11 @@ public class ProjectileSettings
 public class TrajectorySettings
 {
     [Tooltip("Angle offset in degrees evaluated over normalized time of the trajectory duration")]
-    public AnimationCurve Trajectory ;
+    public AnimationCurve Trajectory = new(new Keyframe(0f, 0f), new Keyframe(1f, 0f));
     [Tooltip("Duration of the trajectory; 0 uses the projectile lifetime")]
     public float TrajectoryTime;
     [Tooltip("Must be set to 1 if you want to use the trajectory as is; otherwise, it will be multiplied by a random value between the x and y values")]
-    public Vector2 TrajectoryRandomMultiplier ;
+    public Vector2 TrajectoryRandomMultiplier = Vector2.one;
     [Tooltip("If set, the trajectory will not be randomized and will always use the exact values of the curve")]
     public bool DoNotUseSignRandomization;
 
@@ -307,25 +307,25 @@ public enum SplitMode
 public class ConcentratedProjectileSettings
 {
 	[NumberRangeSettings(NumberType.Int, 1, 50, 1)]
-    public NumberRange AmountRange ;
+    public NumberRange AmountRange = new NumberRange(5, NumberType.Int);
     [Tooltip("If true, the spawned projectiles will inherit all settings from the source projectile before applying the override settings below")]
-    public bool CopyFromSource ;
+    public bool CopyFromSource = true;
     [Tooltip("Damage percentage of the source projectile to apply to the spawned projectiles, applied after the source projectile's damage modifiers")]
-    public float DamagePercentage ;
+    public float DamagePercentage = 1f;
     
     [EnumTitle]
     [Tooltip("Circle: projectiles are evenly distributed on 360 degrees. Spread: projectiles are fanned out around the direction of the source projectile")]
-    public SplitMode SplitMode ;
+    public SplitMode SplitMode = SplitMode.Circle;
     [HideIf(nameof(SplitMode), SplitMode.Circle)]
     [Tooltip("Angle in degrees between two consecutive projectiles")]
-    public float AnglePerProjectile ;
+    public float AnglePerProjectile = 15f;
     [HideIf(nameof(SplitMode), SplitMode.Circle)]
     [Tooltip("Max random angle in degrees added to (or removed from) each projectile direction")]
     public float RandomAngle;
     [Tooltip("If true, the burst is aimed at the nearest enemy instead of the source projectile direction (Spread) or a random offset (Circle)")]
     public bool TargetNearestEnemy;
     
-    public ProjectileSettings Settings ;
+    public ProjectileSettings Settings = new();
 
     /// <summary>Returns the direction of the projectile at the given index according to the split mode.</summary>
     public Vector2 GetDirection(int index, float count, Vector2 sourceDirection, float circleOffset)
@@ -351,22 +351,22 @@ public class ConcentratedProjectileSettings
 public class ProjectileOverTimeSettings
 {
 	[NumberRangeSettings(NumberType.Int, 1, 50, 1)]
-	public NumberRange AmountRange ;
+	public NumberRange AmountRange = new (5, NumberType.Int);
 	[StepRange(0f, 2f, 0.05f),Tooltip("Time in seconds between each spawned projectile")]
-	public float SpawnInterval ;
+	public float SpawnInterval = 0.5f;
 	
 	[EnumTitle]
 	[Tooltip("Circle: projectiles are evenly distributed on 360 degrees. Spread: projectiles are fanned out around the direction of the source projectile")]
-	public SplitMode SplitMode ;
+	public SplitMode SplitMode = SplitMode.Circle;
 	[HideIf(nameof(SplitMode), SplitMode.Circle)]
 	[Tooltip("Angle in degrees between two consecutive projectiles")]
-	public float AnglePerProjectile ;
+	public float AnglePerProjectile = 15f;
 	[HideIf(nameof(SplitMode), SplitMode.Circle)]
 	[Tooltip("Max random angle in degrees added to (or removed from) each projectile direction")]
 	public float RandomAngle;
 	[HideIf(nameof(SplitMode), SplitMode.Spread)]
 	[Tooltip("Angle offset in degrees to add to the spawn direction each shoots")]
-	public float SpawnAngleIncrease ;
+	public float SpawnAngleIncrease = 10f;
 	[Tooltip("If true, the first spawned projectiles will be aimed at the nearest enemy")]
 	public bool TargetNearestEnemy;
 	
@@ -377,7 +377,7 @@ public class ProjectileOverTimeSettings
 	[Title("Misc")]
 	public bool DisabledInRoomClear;
 	
-	public ProjectileSettings Settings ;
+	public ProjectileSettings Settings = new();
 
 	/// <summary>Returns the direction of the projectile at the given index according to the split mode.</summary>
 	public Vector2 GetDirection(int index, float count, float baseAngle)
@@ -411,11 +411,11 @@ public class ProjectileAttachedRaySettings
 {
     [Title("Ray")]
     [InlineProperty]
-    public RaySettings RaySettings ;
+    public RaySettings RaySettings = new();
 
     [Title("Damage")]
     [Tooltip("Damage ratio applied from the projectile's damage to the ray's damage")]
-    public float DamageRatio ;
+    public float DamageRatio = 1f;
 
     [Title("Placement"),Tooltip("Offset from the projectile's center, in the projectile's local space: it follows its rotation and scale")]
     public Vector3 PositionOffset;
@@ -506,11 +506,11 @@ private string GetToolAssignmentSummary()
     [SerializeField]
     private ProjectileId _projectileId;
     [SerializeField,Label("Default Modifier")] private ProjectileModifier _projectileModifier;
-    [SerializeField] private DamageType _damageType ;
+    [SerializeField] private DamageType _damageType = DamageType.Normal;
     [SerializeField,Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect))]
     private float _chanceToApplyEffect;
     [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect))]
-    private int _effectStacks ;
+    private int _effectStacks = 1;
     
     [SerializeField,BoolTitle,Foldout("Rotate")]
     private bool _rotate;
@@ -520,7 +520,7 @@ private string GetToolAssignmentSummary()
 	private bool _randomizeRotationSign;
     [SerializeField,ShowIf(nameof(_rotate)),Foldout("Rotate")]
 	[NumberRangeSettings(NumberType.Float, 0f, 360f)]
-	private NumberRange _baseRotationRange ;
+	private NumberRange _baseRotationRange = new NumberRange(0f, 0f, NumberType.Float);
 	[SerializeField,ShowIf(nameof(_rotate)),Foldout("Rotate")]
 	private bool _increaseRotationOverTime;
 	[SerializeField,ShowIf(nameof(ShowRotationMaxMultiplier)),Foldout("Rotate")]
@@ -534,7 +534,7 @@ private string GetToolAssignmentSummary()
     [SerializeField,BoolTitle,Foldout("Static Latent Homing")]
 	private bool _staticLatentHoming;
     [SerializeField,ShowIf(nameof(_staticLatentHoming)),Foldout("Static Latent Homing")]
-	private float _staticLatentHomingTime ;
+	private float _staticLatentHomingTime = 1f;
     [SerializeField,ShowIf(nameof(_staticLatentHoming)),Foldout("Static Latent Homing")]
 	private bool _stopHomingAfterLatentLaunch;
 	
@@ -542,19 +542,19 @@ private string GetToolAssignmentSummary()
 	private bool _pullEnemiesOnHit;
     [SerializeField,ShowIf(nameof(_pullEnemiesOnHit)),Foldout("Pull Enemies On Hit")]
 	[InlineProperty]
-	private PullEnemiesSettings _defaultPullEnemiesSettings ;
+	private PullEnemiesSettings _defaultPullEnemiesSettings = new();
 
     [SerializeField,BoolTitle,Foldout("Concentrated Projectile On Expire")]
 	private bool _concentratedProjectileOnExpire;
     [SerializeField,ShowIf(nameof(_concentratedProjectileOnExpire)),Foldout("Concentrated Projectile On Expire")]
 	[InlineProperty]
-	private ConcentratedProjectileSettings _defaultConcentratedSettings ;
+	private ConcentratedProjectileSettings _defaultConcentratedSettings = new();
 	
 	[SerializeField,BoolTitle,Foldout("Projectile Over Time")]
 	private bool _projectileOverTime;
     [SerializeField,ShowIf(nameof(_projectileOverTime)),Foldout("Projectile Over Time")]
 	[InlineProperty]
-	private ProjectileOverTimeSettings _defaultProjectileOverTimeSettings ;
+	private ProjectileOverTimeSettings _defaultProjectileOverTimeSettings = new();
 	
     [SerializeField,BoolTitle,Foldout("Stuck On Entity")]
 	private bool _stuckOnEntity;
@@ -563,24 +563,24 @@ private string GetToolAssignmentSummary()
 	private bool _useCustomTrajectory;
 	[SerializeField,ShowIf(nameof(_useCustomTrajectory)),Foldout("Use Custom Trajectory")]
 	[InlineProperty]
-	private TrajectorySettings _defaultTrajectorySettings ;
+	private TrajectorySettings _defaultTrajectorySettings = new ();
     
     [SerializeField,BoolTitle,Foldout("Return To Sender On Expire")]
 	private bool _returnToSenderOnExpire;
 	[SerializeField,ShowIf(nameof(_returnToSenderOnExpire)),Foldout("Return To Sender On Expire")]
 	[InlineProperty]
-	private ReturnToSenderSettings _defaultReturnToSenderSettings ;
+	private ReturnToSenderSettings _defaultReturnToSenderSettings = new ();
 	
 	[SerializeField,BoolTitle,Foldout("Has Attached Rays")]
 	private bool _hasAttachedRays;
 	[SerializeField,ShowIf(nameof(_hasAttachedRays)),Foldout("Has Attached Rays"),InfoBox("Rays glued to the projectile, following its position, rotation and scale every frame (similar to what EnergyBall does). Select this projectile in the Scene view to display handles allowing to place and orient each ray.")]
-	private List<ProjectileAttachedRaySettings> _attachedRays ;
+	private List<ProjectileAttachedRaySettings> _attachedRays = new ();
 	
     [Title("Particles Properties")]
     [SerializeField,FormerlySerializedAs("_spawnClouds")]
     private bool _spawnParticles;
     [SerializeField,ShowIf(nameof(_spawnParticles))]
-    private ParticleSystemSettings _particleSystemSettings ;
+    private ParticleSystemSettings _particleSystemSettings = new ();
     [SerializeField,ShowIf(nameof(_spawnParticles))]
     private Vector3 _particlePositionOffset;
     [SerializeField,ShowIf(nameof(_spawnParticles)),Space]
@@ -595,13 +595,13 @@ private string GetToolAssignmentSummary()
     [SerializeField]
     private bool _useTrail;
     [SerializeField,ShowIf(nameof(_useTrail))]
-    private PixelTrailData _trailData ;
+    private PixelTrailData _trailData = new ();
     [SerializeField,ShowIf(nameof(_useTrail))]
     private Vector3 _trailPositionOffset;
     [SerializeField,ShowIf(nameof(_useTrail)),Space]
     private bool _useDifferentTrailInOrbit;
     [SerializeField,ShowIf(nameof(_useDifferentTrailInOrbit)),Tooltip("Trail data used when the projectile is orbiting. Replaces the normal trail data during orbit.")]
-    private PixelTrailData _orbitTrailData ;
+    private PixelTrailData _orbitTrailData = new ();
     [SerializeField,Tooltip("The position offset when the projectile orbit around an object"),ShowIf(nameof(_useTrail))]
     private Vector3 _trailOrbitPositionOffset;
     
@@ -613,11 +613,11 @@ private string GetToolAssignmentSummary()
     [SerializeField] private bool _disableEffectParticle;
     
     [Title("Effects")]
-    [SerializeField] private List<StatOverTime> _statsOverTime ;
-    [SerializeField] private List<EffectOnHit> _effectsOnHit ;
-    [SerializeField] private List<AoeOnHit> _aoeOnHit ;
-    [SerializeField] private List<ProjectileOnHit> _projectileOnHit ;
-    [SerializeField] private List<RayOnHit> _rayOnHit ;
+    [SerializeField] private List<StatOverTime> _statsOverTime = new ();
+    [SerializeField] private List<EffectOnHit> _effectsOnHit = new ();
+    [SerializeField] private List<AoeOnHit> _aoeOnHit = new ();
+    [SerializeField] private List<ProjectileOnHit> _projectileOnHit = new ();
+    [SerializeField] private List<RayOnHit> _rayOnHit = new ();
     
     [Title("Orbiting Properties")]
     [SerializeField,Tooltip("Time is the angle in degrees, R is the radius multiplier"),FormerlySerializedAs("_turnAroundRadiusMultiplier")]
@@ -625,7 +625,7 @@ private string GetToolAssignmentSummary()
     [SerializeField,FormerlySerializedAs("_turnAroundRangeOnEnemy")]
     private AnimationCurve _orbitRangeOnEnemy;
     [SerializeField,Tooltip("The angle before it trigger the turn range to an enemy, in degrees"),FormerlySerializedAs("_turnAroundRangeAngleOffset")]
-    private float _orbitingRangeAngleOffset ;
+    private float _orbitingRangeAngleOffset = 5f;
     [SerializeField,Tooltip("Will change its angle to follow the orbit direction, if false it will keep its initial angle")]
     private bool _followOrbitDirection;
     [SerializeField,Tooltip("The added angle to the face target direction, in degrees multiplied by the speed percentage (max 1)"),FormerlySerializedAs("_turnFaceTargetAddedAngle"),HideIf(nameof(_followOrbitDirection))]
@@ -645,11 +645,11 @@ private string GetToolAssignmentSummary()
     [SerializeField] private float _baseSaturation;
     [SerializeField] private bool _useEmissiveMap;
     [SerializeField] private Color _emissiveColor;
-    [SerializeField] private List<Color> _emissiveColorPerLevel ;
+    [SerializeField] private List<Color> _emissiveColorPerLevel = new ();
     
     [Title("Falling properties")]
     [Tooltip("The time it takes to reach the falling point")]
-    [SerializeField] private float _fallingTime ;
+    [SerializeField] private float _fallingTime = 1f;
     
     [Title("Follow Player")]
     [SerializeField,Tooltip("Will follow player and break on it after triggering the OnPlayerContactWithInteractableProjectile")]
@@ -657,9 +657,9 @@ private string GetToolAssignmentSummary()
     [SerializeField,ShowIf(nameof(ShowCircularFollow))]
     private bool _circularFollow;
     [SerializeField,ShowIf(nameof(ShowCircularFollowSettings))]
-    private float _circularInwardStrength ;
+    private float _circularInwardStrength = 5f;
     [SerializeField,ShowIf(nameof(ShowCircularFollowSettings))]
-    private float _circularTangentialStrength ;
+    private float _circularTangentialStrength = 1f;
     
     [Title("Default Properties")]
     [SerializeField] private float _defaultBaseDamage;

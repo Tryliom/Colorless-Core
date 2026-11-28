@@ -467,6 +467,7 @@ public class StatsData
     public static void SetFieldValue(StatFieldInfo info, StatsData instance, float value)
 {throw new System.NotImplementedException();}
     public StatsData() {}
+
     public StatsData(StatsData copyFrom)
 {throw new System.NotImplementedException();}
     public float GetFinalSpeed()

@@ -32,13 +32,13 @@ public enum OnHitSource
 public class AoeOnHit
 {
     [NumberRangeSettings(NumberType.Int, 1f, 50f, 1f)]
-    public NumberRange SpawnNumberRange ;
+    public NumberRange SpawnNumberRange = new (1, NumberType.Int);
     public float RandomRadiusAround;
 	
     [Title("Conditions")]
     public bool AllowAllConditions;
     [HideIf(nameof(AllowAllConditions))]
-    public List<OnHitSource> AllowedHitSources ;
+    public List<OnHitSource> AllowedHitSources = new ();
     
     [Title("Chance")]
     public float Chance;
@@ -54,19 +54,19 @@ public class AoeOnHit
     [FormerlySerializedAs("ProjectileDamageRatio")]
     public float SourceDamageRatio;
 
-    public AoeSettings AoeSettings ;
+    public AoeSettings AoeSettings = new ();
 }
 
 [Serializable]
 public class ProjectileOnHit
 {
 	[NumberRangeSettings(NumberType.Int, 1f, 50f, 1f)]
-	public NumberRange SpawnNumberRange ;
+	public NumberRange SpawnNumberRange = new (1, NumberType.Int);
 	
 	[Title("Conditions")]
 	public bool AllowAllConditions;
 	[HideIf(nameof(AllowAllConditions))]
-	public List<OnHitSource> AllowedHitSources ;
+	public List<OnHitSource> AllowedHitSources = new ();
     
 	[Title("Chance")]
 	public float Chance;
@@ -77,19 +77,19 @@ public class ProjectileOnHit
 	public float LevelRatio;
 	public float SourceDamageRatio;
 	
-	public ProjectileSettings ProjectileSettings ;
+	public ProjectileSettings ProjectileSettings = new ();
 }
 
 [Serializable]
 public class RayOnHit
 {
 	[NumberRangeSettings(NumberType.Int, 1f, 50f, 1f)]
-	public NumberRange SpawnNumberRange ;
+	public NumberRange SpawnNumberRange = new (1, NumberType.Int);
 	
 	[Title("Conditions")]
 	public bool AllowAllConditions;
 	[HideIf(nameof(AllowAllConditions))]
-	public List<OnHitSource> AllowedHitSources ;
+	public List<OnHitSource> AllowedHitSources = new ();
     
 	[Title("Chance")]
 	public float Chance;
@@ -100,7 +100,7 @@ public class RayOnHit
 	public float LevelRatio;
 	public float SourceDamageRatio;
 	
-	public RaySettings RaySettings ;
+	public RaySettings RaySettings = new ();
 }
 
 /**

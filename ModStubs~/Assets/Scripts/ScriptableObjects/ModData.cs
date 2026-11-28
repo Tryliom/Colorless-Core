@@ -92,7 +92,19 @@ public class ModData : ScriptableObject
             System.IO.File.Copy(script, destination);
         }
 
+        // The build floods the console with "Serialization depth limit" errors, caused by the recursive on hit settings
+        ClearConsole();
         Debug.Log($"[ModExport] Mod exported with {scripts.Count} script(s) to {target}");
+    }
+
+    /// <summary>Unity cannot remove specific messages, so the whole console is cleared.</summary>
+    private static void ClearConsole()
+    {
+        // Internal Unity API: nothing happens if it disappears
+        var logEntries = System.Type.GetType("UnityEditor.LogEntries, UnityEditor");
+        var clear = logEntries?.GetMethod("Clear", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+
+        clear?.Invoke(null, null);
     }
 
     /// <summary>Runs the checks of the game, to report the errors before it rejects the mod.</summary>

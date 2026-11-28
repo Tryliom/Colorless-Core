@@ -11,7 +11,7 @@ public class WaterReflection : MonoBehaviour, IPoolable
 	[SerializeField]
 	private bool _useTextureBottomPivot;
     [SerializeField]
-    private float _reflectionOffset ;
+    private float _reflectionOffset = 1f;
     [SerializeField]
     private bool _usePlayerAsParent;
     [SerializeField,Tooltip("If true, the reflection will be static and won't update its position or rotation.")]

@@ -17,9 +17,9 @@ public enum PixelTrailWidthType
 [Serializable]
 public class PixelTrailData
 {
-	public PixelTrailWidthType TrailWidthType ;
+	public PixelTrailWidthType TrailWidthType = PixelTrailWidthType.NormalDot3;
 	[ShowIf(nameof(TrailWidthType), PixelTrailWidthType.Custom)]
-	public AnimationCurve TrailWidth ;
+	public AnimationCurve TrailWidth = new (new Keyframe(0, 0.3f), new Keyframe(1, 0f));
 	public Gradient BaseGradient;
 	
 	public PixelTrailData Clone()

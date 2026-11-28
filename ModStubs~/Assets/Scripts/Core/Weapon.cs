@@ -16,7 +16,7 @@ public class SpawnableEntityDictionary : UnitySerializedDictionary<EnemyId, Spaw
 [Serializable]
 public class SpawnableEntity
 {
-    public int Weight ;
+    public int Weight = 1;
 }
 
 public struct WeaponDamageType
@@ -52,7 +52,7 @@ public enum RayControlType
 public class WeaponRaySettings
 {
     [InlineProperty]
-    public RaySettings Settings ;
+    public RaySettings Settings = new();
 
     public WeaponRaySettings Clone()
 {throw new System.NotImplementedException();}}
@@ -62,7 +62,7 @@ public class WeaponProjectileSettings
 {
     [Title("Main Settings")]
     public ProjectileId Id;
-    public ProjectileModifier ProjectileModifier ;
+    public ProjectileModifier ProjectileModifier = ProjectileModifier.None;
     
     [BoolTitle("Use Multiple"),Foldout("Use Multiple")]
     public bool UseMultiple;
@@ -102,31 +102,31 @@ public class WeaponProjectileSettings
     [BoolTitle("Pull Enemies"),Foldout("Pull Enemies")]
     public bool PullEnemies;
     [ShowIf(nameof(PullEnemies)),Foldout("Pull Enemies"),InlineProperty]
-    public PullEnemiesSettings PullEnemiesSettings ;
+    public PullEnemiesSettings PullEnemiesSettings = new();
     
     [BoolTitle("Trajectory"),Foldout("Trajectory")]
     public bool Trajectory;
     [ShowIf(nameof(Trajectory)),Foldout("Trajectory")]
     [InlineProperty]
-    public TrajectorySettings TrajectorySettings ;
+    public TrajectorySettings TrajectorySettings = new();
     
     [BoolTitle("Concentrated Projectile"),Foldout("Concentrated Projectile")]
     public bool ConcentratedProjectile;
     [ShowIf(nameof(ConcentratedProjectile)),Foldout("Concentrated Projectile")]
     [InlineProperty]
-    public ConcentratedProjectileSettings ConcentratedProjectileSettings ;
+    public ConcentratedProjectileSettings ConcentratedProjectileSettings = new();
     
     [BoolTitle("Projectile Over Time"),Foldout("Projectile Over Time")]
     public bool ProjectileOverTime;
     [ShowIf(nameof(ProjectileOverTime)),Foldout("Projectile Over Time")]
     [InlineProperty]
-    public ProjectileOverTimeSettings ProjectileOverTimeSettings ;
+    public ProjectileOverTimeSettings ProjectileOverTimeSettings = new();
     
     [BoolTitle("Return to Sender"),Foldout("Return to Sender")]
     public bool ReturnToSender;
     [ShowIf(nameof(ReturnToSender)),Foldout("Return to Sender")]
     [InlineProperty]
-    public ReturnToSenderSettings ReturnToSenderSettings ;
+    public ReturnToSenderSettings ReturnToSenderSettings = new();
 
     public ProjectileId GetProjectileId()
     {
@@ -138,7 +138,7 @@ public class WeaponProjectileSettings
 public class WeaponAoeSettings
 {
     [InlineProperty]
-    public AoeSettings Settings ;
+    public AoeSettings Settings = new();
 }
 
 [Serializable]
@@ -150,26 +150,26 @@ public class WeaponMeleeSettings
     [BoolTitle]
     public bool OverrideDamageType;
     [ShowIf(nameof(OverrideDamageType))]
-    public DamageType DamageType ;
+    public DamageType DamageType = DamageType.Normal;
     [Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect))]
     public float ChanceToApplyEffect;
     [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect))]
-    public int EffectStacks ;
+    public int EffectStacks = 1;
     
     [Title("Settings"),Tooltip("This is the percentage of the damage of the weapon that will be applied to the melee projectile")]
-    public float DamagePercentage ;
-    public float MinimumLifetime ;
+    public float DamagePercentage = 1f;
+    public float MinimumLifetime = 0.3f;
     public float FixedLifetime;
     public bool SyncProjectileXWithWeapon;
     public float Knockback;
     [FormerlySerializedAs("AdditionalStats")] public StatsData Stats;
     
     [Title("Effects")]
-    public List<StatOverTime> StatsOverTime ;
-    public List<EffectOnHit> EffectsOnHit ;
-    public List<AoeOnHit> AoeOnHit ;
-    public List<ProjectileOnHit> ProjectileOnHit ;
-    public List<RayOnHit> RayOnHit ;
+    public List<StatOverTime> StatsOverTime = new ();
+    public List<EffectOnHit> EffectsOnHit = new ();
+    public List<AoeOnHit> AoeOnHit = new ();
+    public List<ProjectileOnHit> ProjectileOnHit = new ();
+    public List<RayOnHit> RayOnHit = new ();
 
     public WeaponMeleeSettings Clone()
 {throw new System.NotImplementedException();}    
@@ -185,7 +185,7 @@ public class WeaponMeleeSettings
 [Serializable]
 public class MultipleProjectileSettings
 {
-    public List<ProjectileId> Ids ;
+    public List<ProjectileId> Ids = new();
     public IReadOnlyList<ProjectileId> GetProjectileIds()
 {throw new System.NotImplementedException();}    
     public MultipleProjectileSettings Clone()
@@ -194,7 +194,7 @@ public class MultipleProjectileSettings
 [Serializable]
 public class SummonSettings
 {
-    public SpawnableEntityDictionary Entities ;
+    public SpawnableEntityDictionary Entities = new ();
 }
 
 public enum WeaponSpriteAnimationType
@@ -262,14 +262,14 @@ public class WeaponShootSettings
 
     [Foldout("Conditions"),InfoBox("The number of shots that will use the shoot settings until the next shoot settings are applied")]
     [NumberRangeSettings(NumberType.Int, 0, 100)]
-    public NumberRange ShootCount ;
+    public NumberRange ShootCount = new NumberRange(1, 1, NumberType.Int);
     [Foldout("Conditions"),InfoBox("The chance to use the shoot settings, 1 means 100% chance, 0 means 0% chance"),Range(0f, 1f)]
-    public float ChanceToUse ;
+    public float ChanceToUse = 1f;
 
     [Foldout("On Switch Settings")]
-    public bool ResetRotationOrder ;
+    public bool ResetRotationOrder = true;
     [Foldout("On Switch Settings")]
-    public Vector3 ShootingPositionOffset ;
+    public Vector3 ShootingPositionOffset = Vector3.zero;
     
     [Tooltip("If the last shoot will have a different APS, to induce a cooldown"),ShowIf(nameof(HasMoreThanOneShoot))]
     [HorizontalGroup("Last Aps")]
@@ -277,7 +277,7 @@ public class WeaponShootSettings
     [ShowIf(nameof(ApsOnLastShoot)),Tooltip("The APS used for the last shoot")]
     [HideLabel]
     [HorizontalGroup("Last Aps")]
-    public float LastShootAps ;
+    public float LastShootAps = 1f;
     
     [BoolTitle,Tooltip("If true, will shot automatically all the left shots. If previous one was also true and this one not charged, will continue.")]
     public bool UseAllShots;
@@ -285,14 +285,14 @@ public class WeaponShootSettings
     [BoolTitle,Tooltip("If this shoot settings use ammo, can be reloaded and which magazine it uses")]
     public bool UseAmmo;
     [ShowIf(nameof(UseAmmo)),Tooltip("Will increase the shoot number based on the ammo capacity of the weapon")]
-    public bool AffectedByAmmoCapacity ;
+    public bool AffectedByAmmoCapacity = true;
     [ShowIf(nameof(UseAmmo)),Tooltip("Used to combine multiple shoot settings using the same magazine")]
     public int MagazineNumber;
 
     [Title("Shoot Type"),Tooltip("Type of shooting mechanic used by the weapon")]
     public WeaponShootType WeaponShootType;
     [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("Time to fully charge the weapon in proportion of the attack speed")]
-    public float ChargeTimeRatio ;
+    public float ChargeTimeRatio = 1f;
     [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("Will only charge the first shot, the rest will be normal shots")]
     public bool OnlyChargeOnce;
     [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("Allow the weapon to be fired before being fully charged with boosted stats (in WeaponData)")]
@@ -300,7 +300,7 @@ public class WeaponShootSettings
     
     [Foldout("Settings")]
     [InlineProperty]
-    public ShootSettings ShootSettings ;
+    public ShootSettings ShootSettings = new ();
     
     // Inspector
     private bool HasMoreThanOneShoot => ShootCount.Max > 1;
@@ -311,9 +311,9 @@ public class ShootSettings
 {
     [OnValueChanged(nameof(UpdateDamageTypeDescription))]
     [Tab("Projectile type")]
-    public WeaponProjectileType WeaponProjectileType ;
+    public WeaponProjectileType WeaponProjectileType = WeaponProjectileType.None;
     [Tab("Projectile type")]
-    public WeaponSelfKnockbackType SelfKnockbackType ;
+    public WeaponSelfKnockbackType SelfKnockbackType = WeaponSelfKnockbackType.None;
     
     [Tab("Projectile type")]
     public bool OverrideWeaponSound;
@@ -333,32 +333,32 @@ public class ShootSettings
     [Tab("Projectile type")]
     private string _damageType;
     [ShowIf(nameof(OverrideDamageType)),Foldout("Projectile type")]
-    public DamageType DamageType ;
+    public DamageType DamageType = DamageType.Normal;
     [Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect)),Foldout("Projectile type")]
     public float ChanceToApplyEffect;
     [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect)),Foldout("Projectile type")]
-    public int EffectStacks ;
+    public int EffectStacks = 1;
     
     [Tab("Rotation Animation")]
-    public WeaponRotationAnimationType RotationAnimationType ;
+    public WeaponRotationAnimationType RotationAnimationType = WeaponRotationAnimationType.None;
     [Tooltip("If true, the weapon will start with the rotation of the attack rotation curve, otherwise it will start with the reverse rotation")]
     [Tab("Rotation Animation")]
-    public bool UseStartRotationByDefault ;
+    public bool UseStartRotationByDefault = true;
     [ShowIf(nameof(IsCustomRotation)),Foldout("Rotation Animation"),Tooltip("This will be used to rotate the weapon when attacking, then do it at reverse the second time")]
     public AnimationCurve AttackRotationCurve;
     [ShowIf(nameof(IsCustomRotation)),Foldout("Rotation Animation")]
     public float InAnimationRadiusMultiplier;
     
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tab("On-hit effects", LabelMethod = nameof(GetOnHitEffectsLabel))]
-    public List<StatOverTime> StatsOverTime ;
+    public List<StatOverTime> StatsOverTime = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tab("On-hit effects")]
-    public List<EffectOnHit> EffectsOnHit ;
+    public List<EffectOnHit> EffectsOnHit = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tab("On-hit effects")]
-    public List<AoeOnHit> AoeOnHit ;
+    public List<AoeOnHit> AoeOnHit = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tab("On-hit effects")]
-    public List<ProjectileOnHit> ProjectileOnHit ;
+    public List<ProjectileOnHit> ProjectileOnHit = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tab("On-hit effects")]
-    public List<RayOnHit> RayOnHit ;
+    public List<RayOnHit> RayOnHit = new ();
     
     [BoolTitle("Spawn at mouse position"),ShowIf(nameof(IsNotMeleeWeaponOnly))]
     [Foldout("ShootNearMouse")]
@@ -374,38 +374,38 @@ public class ShootSettings
     public bool NearMouseForceExteriorRadius;
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tooltip("List of angle range from the direction of the player to the mouse position, used to spawn projectiles in a specific angle range")]
     [Foldout("ShootNearMouse")]
-    public List<Vector2> NearMouseAngleRangeFromDirection ;
+    public List<Vector2> NearMouseAngleRangeFromDirection = new ();
     
     [ShowIf(nameof(UseMelee)),Foldout("Melee Settings")]
     [InlineProperty]
-    public WeaponMeleeSettings MeleeSettings ;
+    public WeaponMeleeSettings MeleeSettings = new ();
     [ShowIf(nameof(IsProjectileWeapon)),Foldout("Projectile Settings"),OnValueChanged(nameof(UpdateDamageTypeDescription))]
     [InlineProperty]
-    public WeaponProjectileSettings ProjectileSettings ;
+    public WeaponProjectileSettings ProjectileSettings = new ();
     [ShowIf(nameof(IsRayWeapon)),Foldout("Ray Settings"),OnValueChanged(nameof(UpdateDamageTypeDescription))]
     [InlineProperty]
-    public WeaponRaySettings RaySettings ;
+    public WeaponRaySettings RaySettings = new ();
     [ShowIf(nameof(IsAoeWeapon)),Foldout("Aoe Settings"),OnValueChanged(nameof(UpdateDamageTypeDescription))]
     [InlineProperty]
-    public WeaponAoeSettings AoeSettings ;
+    public WeaponAoeSettings AoeSettings = new ();
     [ShowIf(nameof(IsSummonWeapon)),Foldout("Summon Settings")]
     [InlineProperty]
-    public SummonSettings SummonSettings ;
+    public SummonSettings SummonSettings = new ();
 
     [Title("Stats")]
-    public float DamageRatio ;
-    public float AttackSpeedRatio ;
+    public float DamageRatio = 1f;
+    public float AttackSpeedRatio = 1f;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public float CriticalChance;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     [NumberRangeSettings(NumberType.Int, 1, 50, 1)]
-    public NumberRange ProjectileNumberRange ;
+    public NumberRange ProjectileNumberRange = new (1f, NumberType.Int);
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     [NumberRangeSettings(NumberType.Float, 0, 50, 0.5f)]
-    public NumberRange ProjectileSpeedRange ;
+    public NumberRange ProjectileSpeedRange = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     [NumberRangeSettings(NumberType.Float, 0f, 20, 0.25f)]
-    public NumberRange LifeTimeRange ;
+    public NumberRange LifeTimeRange = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public float Knockback;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
@@ -413,7 +413,7 @@ public class ShootSettings
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public float SpreadAnglePerProjectile;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
-    public bool RandomSpread ;
+    public bool RandomSpread = true;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public StatsData AdditionalStats;
     
@@ -492,7 +492,7 @@ public class Weapon : MonoBehaviour
 {
     
     [SerializeField,Foldout("Static References")]
-    private WeaponRotationDictionary _rotationAnimationCurves ;
+    private WeaponRotationDictionary _rotationAnimationCurves = new ();
     [SerializeField,Foldout("Static References")]
     private List<SpriteRenderer> _spritesPerLevel;
     [SerializeField,Foldout("Static References")]
@@ -589,7 +589,7 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     [SerializeField,ShowIf(nameof(_rarity), Rarity.Unique)]
     private ThemeColor _weaponTypeColor;
     [SerializeField,ValueDropdown("SoundEnumDropdown.GetValues")] private SoundEnum _weaponSound;
-    [SerializeField] private List<StatName> _statsPerLevel ;
+    [SerializeField] private List<StatName> _statsPerLevel = new() {StatName.WeaponDamagePercentage};
     // Add auto tags based on weapon properties, like the type of weapon, if it has piercing, homing, etc.
     [SerializeField,Tooltip("Get automatically the tags based on the weapon properties, should add more if a projectile/aoe/ray/summon has special properties")]
     private List<Tag> _tags;
@@ -599,26 +599,26 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     [SerializeField] private bool _isEnergyWeapon;
     [SerializeField,ShowIf(nameof(_isEnergyWeapon)),StepRange(0f, 100f, 1),Foldout("Energy Weapon")]
     [Tooltip("Energy gained per shot (max 100)")]
-    private float _energyGainPerShot ;
+    private float _energyGainPerShot = 10f;
     [SerializeField,ShowIf(nameof(_isEnergyWeapon)),Foldout("Energy Weapon")]
     [Tooltip("Shoot settings used in sequence when energy is full; energy is consumed after the last one")]
-    private List<WeaponShootSettings> _energyShootSettings ;
+    private List<WeaponShootSettings> _energyShootSettings = new ();
     
     [BoolTitle("Mana Weapon"),Foldout("Mana Weapon")]
     [SerializeField] private bool _isManaWeapon;
     [SerializeField,ShowIf(nameof(_isManaWeapon)),StepRange(0f, 100f, 1f),Foldout("Mana Weapon")] 
     [Tooltip("Mana consumed per shot (weapon fires with reduced damage if not enough mana)")]
-    private float _manaCostPerShot ;
+    private float _manaCostPerShot = 10f;
     [SerializeField,ShowIf(nameof(_isManaWeapon)),Foldout("Mana Weapon")]
     [Tooltip("Shoot settings used in sequence when mana is full (overcharge); mana is consumed after the last one")]
-    private List<WeaponShootSettings> _manaOverchargeShootSettings ;
+    private List<WeaponShootSettings> _manaOverchargeShootSettings = new ();
 
     [Title("Shoot Settings")]
-    [SerializeField] private List<WeaponShootSettings> _shootSettings ;
+    [SerializeField] private List<WeaponShootSettings> _shootSettings = new ();
 
     [Title("Stats")]
     [SerializeField,NumberRangeSettings(NumberType.Int, 1, 200)]
-    private NumberRange _damage ;
+    private NumberRange _damage = new (1, 10, NumberType.Int);
     [SerializeField] private float _attackSpeed;
 
     [Title("Other parameters")]
