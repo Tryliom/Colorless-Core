@@ -510,15 +510,76 @@ public class Weapon : MonoBehaviour
 
     private bool HasCustomMaterial => _materialType is EffectMaterialType.Custom;
 
-    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _idleAnimation ;
-    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _attackAnimation ;
+    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _idleAnimation = new ();
+    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _attackAnimation = new ();
     [Tooltip("Played once the attack animation is finished, before going back to idle. If empty, idle is played directly after the attack.")]
-    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _postAttackAnimation ;
+    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _postAttackAnimation = new ();
 
     [Tooltip("Used instead of Attack Animation while a Charged weapon is charging (driven by the charge percentage, not by delta time). Falls back to Attack Animation if empty.")]
-    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedAttackAnimation ;
+    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedAttackAnimation = new ();
     [Tooltip("Used instead of Post Attack Animation once a Charged weapon has fired. Falls back to Post Attack Animation if empty.")]
-    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedPostAttackAnimation ;
+    [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedPostAttackAnimation = new ();
+    
+	
+#if UNITY_EDITOR
+[VerticalGroup("Sprite Animations")]
+    [Title("Sprite Animation Tool"),Tooltip("Which animation list the entries below will be assigned to.")]
+    [SerializeField,Foldout("Sprite Animations")] private WeaponSpriteAnimationTarget _toolAnimationType;
+
+#endif
+
+    
+#if UNITY_EDITOR
+[Foldout("Sprite Animations")]
+    [InfoBox("One entry per color layer, in order (entry 0 = layer 1, entry 1 = layer 2, etc.). Drag & drop " +
+             "either a single sprite (one animation frame) or a texture/sprite using the Multiple sprite import " +
+             "mode: in that case every one of its sub-sprites is used as that layer's animation frames, in " +
+             "their sheet-defined order (avoids issues when sub-sprites share the same name across layers).")]
+    [SerializeField] private List<UnityEngine.Object> _toolLayerSources = new ();
+
+#endif
+
+    
+#if UNITY_EDITOR
+[Foldout("Sprite Animations"),InfoBox("$GetToolAssignmentSummary")]
+    [Button("Assign Sprites To Animation"),PropertySpace(4)]
+    private void AssignToolSpritesToAnimation()
+    {
+        var layerCount = _rarity.GetMaxColorsInfused();
+
+        SpriteAnimationToolUtility.AssignSpritesToAnimation(gameObject, layerCount, _toolLayerSources, GetToolTargetAnimationList());
+    }
+
+#endif
+
+    // Inspector
+    
+#if UNITY_EDITOR
+private string GetToolAssignmentSummary()
+    {
+        var layerCount = _rarity.GetMaxColorsInfused();
+
+        return SpriteAnimationToolUtility.GetAssignmentSummary(layerCount, _toolLayerSources, _toolAnimationType.ToString());
+    }
+
+#endif
+
+    
+#if UNITY_EDITOR
+private List<TraditionalAnimation> GetToolTargetAnimationList()
+    {
+        return _toolAnimationType switch
+        {
+            WeaponSpriteAnimationTarget.Idle => _idleAnimation,
+            WeaponSpriteAnimationTarget.Attack => _attackAnimation,
+            WeaponSpriteAnimationTarget.PostAttack => _postAttackAnimation,
+            WeaponSpriteAnimationTarget.ChargedAttack => _chargedAttackAnimation,
+            WeaponSpriteAnimationTarget.ChargedPostAttack => _chargedPostAttackAnimation,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
+#endif
     
     [Title("Information")]
     [SerializeField] private WeaponId _weaponId;
@@ -632,7 +693,24 @@ public class Weapon : MonoBehaviour
 {throw new System.NotImplementedException();}
     /// <summary>Returns the material of the weapon sprites. Also usable on a prefab asset, e.g. to display it in a shop.</summary>
     public Material ResolveMaterial()
-{throw new System.NotImplementedException();}    
+    {
+        return CombatMaterials.ResolveWeapon(_materialType, _customMaterial, this);
+    }
+
+    [Button]
+    private void ApplyMaterial()
+    {
+        var material = ResolveMaterial();
+
+        foreach (var spriteRenderer in _spritesPerLevel)
+        {
+            if (spriteRenderer)
+            {
+                spriteRenderer.sharedMaterial = material;
+            }
+        }
+    }
+    
     /**
      * Set the class target instance to save and load its data using [SaveData] attribute on the fields of the class between rooms
      */

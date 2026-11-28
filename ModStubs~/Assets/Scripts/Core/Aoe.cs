@@ -192,6 +192,33 @@ public class Aoe : MonoBehaviour, IPoolable
     // Inspector
     private bool HasDamageTypeAnEffect => _damageType != DamageType.Typeless && _damageType != DamageType.Normal && _damageType != DamageType.Soul;
     private bool HasCustomMaterial => _materialType is EffectMaterialType.Custom;
+
+    [Button]
+    private void ApplyMaterial()
+    {
+        _spriteRenderer.sharedMaterial = CombatMaterials.ResolveAoe(_materialType, _customMaterial, this);
+    }
+
+    [Button]
+    private void SetDurationsFromAnimations()
+    {
+        var timePerFrame = 1f / _animationFramesPerSecond;
+        
+        if (_apparitionAnimation.Enabled && _apparitionAnimation.Animation != null)
+        {
+            _apparitionDuration = _apparitionAnimation.Animation.Sprites.Count * timePerFrame;
+        }
+        
+        if (_idleAnimation.Enabled && _idleAnimation.Animation != null)
+        {
+            _idleDuration = _idleAnimation.Animation.Sprites.Count * timePerFrame;
+        }
+        
+        if (_disparitionAnimation.Enabled && _disparitionAnimation.Animation != null)
+        {
+            _disparitionDuration = _disparitionAnimation.Animation.Sprites.Count * timePerFrame;
+        }
+    }
     
     // Current damage type
     private DamageType _currentDamageType;

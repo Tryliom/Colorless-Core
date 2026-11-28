@@ -13,7 +13,18 @@ public static class RarityExtension
     public static Color ToColor(this Rarity rarity)
 {throw new System.NotImplementedException();}
     public static int GetMaxColorsInfused(this Rarity rarity)
-{throw new System.NotImplementedException();}    
+    {
+        return rarity switch
+        {
+            Rarity.Common => 2,
+            Rarity.Rare => 3,
+            Rarity.Epic => 4,
+            Rarity.Legendary => 5,
+            Rarity.Unique => 5,
+            _ => 0
+        };
+    }
+    
     public static Icon ToIcon(this Rarity rarity)
 {throw new System.NotImplementedException();}}
 

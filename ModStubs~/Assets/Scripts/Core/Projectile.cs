@@ -36,15 +36,31 @@ internal class LightData
 [Serializable]
 public class PullEnemiesSettings
 {
-    public float PullingDuration ;
-    public float PullingForce ;
-    public float SpeedThreshold ;
-    public float ForceMultiplierWithSize ;
+    public float PullingDuration = 0.3f;
+    public float PullingForce = 5f;
+    public float SpeedThreshold = 15f;
+    public float ForceMultiplierWithSize = 0.5f;
     [Range(0f, 1f)]
-    public float CenterPullWeight ;
-    public float BackForceBoost ;
-    public float FrontForceReduction ;
+    public float CenterPullWeight = 0.5f;
+    public float BackForceBoost = 1f;
+    public float FrontForceReduction = 0.5f;
 
+    /// <summary>Resets all fields to their default values.</summary>
+    
+#if UNITY_EDITOR
+[Button("Reset to Defaults")]
+    private void ResetToDefaults()
+    {
+        PullingDuration = 0.3f;
+        PullingForce = 5f;
+        SpeedThreshold = 15f;
+        ForceMultiplierWithSize = 0.5f;
+        CenterPullWeight = 0.5f;
+        BackForceBoost = 1f;
+        FrontForceReduction = 0.5f;
+    }
+
+#endif
 
     /// <summary>Returns a shallow copy of these settings.</summary>
     public PullEnemiesSettings Clone()
@@ -79,14 +95,27 @@ public class PullEnemiesSettings
 public class ReturnToSenderSettings
 {
     [Tooltip("Additive strength pulling the projectile straight toward the sender")]
-    public float InwardStrength ;
+    public float InwardStrength = 5f;
     [Tooltip("Additive strength making the projectile curve around the sender instead of going straight to it")]
-    public float TangentialStrength ;
+    public float TangentialStrength = 1f;
     [Tooltip("Distance to the sender at which the projectile is considered to have returned and is destroyed")]
-    public float MinDistanceToSender ;
+    public float MinDistanceToSender = 0.5f;
     [Tooltip("If greater than 0, the projectile speed is overridden to this value while returning to the sender")]
-    public float OverrideSpeed ;
+    public float OverrideSpeed = 0f;
 
+    /// <summary>Resets all fields to their default values.</summary>
+    
+#if UNITY_EDITOR
+[Button("Reset to Defaults")]
+    private void ResetToDefaults()
+    {
+	    InwardStrength = 5f;
+	    TangentialStrength = 1f;
+	    MinDistanceToSender = 0.5f;
+	    OverrideSpeed = 0f;
+    }
+
+#endif
     
     /// <summary>Returns a copy of these settings.</summary>
     public ReturnToSenderSettings Clone()
@@ -431,6 +460,38 @@ public class Projectile : MonoBehaviour, IPoolable
     [SerializeField,Foldout("Sprite & Animation")] private AnimationCurve _alphaOverTime;
     
     
+#if UNITY_EDITOR
+[Foldout("Sprite Animation Tool")]
+    [InfoBox("One entry per color layer, in order (entry 0 = layer 1, entry 1 = layer 2, etc.). Drag & drop " +
+             "either a single sprite (one animation frame) or a texture/sprite using the Multiple sprite import " +
+             "mode: in that case every one of its sub-sprites is used as that layer's animation frames, in " +
+             "their sheet-defined order (avoids issues when sub-sprites share the same name across layers). " +
+             "Projectiles only have a single animation (no Idle/Attack/PostAttack), so it is assigned directly.")]
+    [SerializeField] private List<UnityEngine.Object> _toolLayerSources = new ();
+
+#endif
+
+    
+#if UNITY_EDITOR
+[Foldout("Sprite Animation Tool"),InfoBox("$GetToolAssignmentSummary")]
+    [Button("Assign Sprites To Animation"),PropertySpace(4)]
+    private void AssignToolSpritesToAnimation()
+    {
+        SpriteAnimationToolUtility.AssignSpritesToAnimation(gameObject, Mathf.Min(_toolLayerSources.Count, _spritesPerLevel.Count), _toolLayerSources, _animationLevels);
+    }
+
+#endif
+
+    // Inspector
+    
+#if UNITY_EDITOR
+private string GetToolAssignmentSummary()
+    {
+        return SpriteAnimationToolUtility.GetAssignmentSummary(_spritesPerLevel.Count, _toolLayerSources, "Projectile");
+    }
+
+#endif
+    
     [SerializeField,Foldout("Other")] private BurstExplosionSettings _explosionOnExpireSettings;
     
     [SerializeField,Foldout("Setup Tools")]
@@ -625,6 +686,16 @@ public class Projectile : MonoBehaviour, IPoolable
     private ReturnToSenderSettings _returnToSenderActiveSettings;
     
     private Transform _senderTransform;
+
+    private void AssignMaterial()
+    {
+        var material = CombatMaterials.ResolveProjectile(_projectileMaterialType, _customMaterial, this);
+
+        foreach (var sprite in _spritesPerLevel)
+        {
+            sprite.sharedMaterial = material;
+        }
+    }
 
     public void Reset()
 {throw new System.NotImplementedException();}    
@@ -933,4 +1004,18 @@ public class Projectile : MonoBehaviour, IPoolable
      * Copy settings from a projectile like LatentStaticHoming, colors, stats, modifier, etc.
      */
     public void CopyFrom(Projectile projectile)
-{throw new System.NotImplementedException();}}
+{throw new System.NotImplementedException();}    
+    // Setup tools
+
+    [Button]
+    private void ApplyMaterial()
+    {
+	    AssignMaterial();
+
+	    // A custom material keeps the saturation set by hand
+	    if (!HasCustomMaterial)
+	    {
+		    _baseSaturation = _projectileMaterialType is ProjectileMaterialType.Default ? 0f : 1f;
+	    }
+    }
+}

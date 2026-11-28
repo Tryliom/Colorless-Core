@@ -71,9 +71,9 @@ public class RaySettings
 public class Ray : MonoBehaviour, IPoolable
 {
 	[SerializeField,Foldout("Internal References")] private BoxCollider2D _hitCollider;
-    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _spritesPerLevel ;
-    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _startRay ;
-    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _endRay ;
+    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _spritesPerLevel = new ();
+    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _startRay = new ();
+    [SerializeField,Foldout("Internal References")] private List<SpriteRenderer> _endRay = new ();
 
     [SerializeField,Foldout("Setup Tools")]
     private EffectMaterialType _bodyMaterialType;
@@ -138,6 +138,25 @@ public class Ray : MonoBehaviour, IPoolable
 
     public void Deactivate()
 {throw new System.NotImplementedException();}
+    [Button]
+    private void ApplyMaterials()
+    {
+        var bodyMaterial = CombatMaterials.ResolveRayBody(_bodyMaterialType, _customBodyMaterial, this);
+        var startEndMaterial = CombatMaterials.ResolveRayStartEnd(_startEndMaterialType, _customStartEndMaterial, this);
+
+        SetMaterial(_spritesPerLevel, bodyMaterial);
+        SetMaterial(_startRay, startEndMaterial);
+        SetMaterial(_endRay, startEndMaterial);
+    }
+
+    private static void SetMaterial(List<SpriteRenderer> sprites, Material material)
+    {
+        foreach (var sprite in sprites)
+        {
+            sprite.sharedMaterial = material;
+        }
+    }
+
     public void OnTakenFromPool()
 {throw new System.NotImplementedException();}
     public void Reset()
