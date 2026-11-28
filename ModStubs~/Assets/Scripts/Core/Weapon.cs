@@ -627,7 +627,11 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     [Tooltip("Offset from player applied ignoring the weapon rotation")]
     public Vector2 FixedOffsetFromPlayer;
     
-    [HideInInspector] public float AnimatorRadiusOffset;
+    [SerializeField,Foldout("Motion"),InlineProperty]
+    private WeaponMotionSettings _motionSettings = new ();
+
+    /// <summary>Distance added to the radius of the weapon around the player, driven by its motion.</summary>
+    [HideInInspector] public float RecoilOffset;
 
     /// <summary>
     /// When true, the weapon never rotates its sprites with its own rotation animation (the rotation is driven by the player animation).
@@ -745,10 +749,6 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     public bool OnActiveManaAttackPressed()
 {throw new System.NotImplementedException();}
     public void ShootFromWeaponController(bool perfectTiming)
-{throw new System.NotImplementedException();}
-    public void ShootFromAnimation()
-{throw new System.NotImplementedException();}
-    public void OnEndShootAnimation()
 {throw new System.NotImplementedException();}
     public void Shoot(Vector2 shootDirection = default, bool noAnimation = false)
 {throw new System.NotImplementedException();}
