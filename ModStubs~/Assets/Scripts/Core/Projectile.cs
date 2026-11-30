@@ -131,6 +131,44 @@ public class ReturnToSenderSettings
 }
 
 /// <summary>
+/// Aoes spawned once by a projectile, evenly spread around it and rotating, independent from the aoe line spawner.
+/// </summary>
+[Serializable]
+public class RotatingAoeSpawnerSettings
+{
+    [SerializeField] private AoeId _aoeId;
+    public AoeId AoeType { get =>throw null;set =>throw null;}
+    [Tooltip("Number of aoes evenly spread around the projectile")]
+    public int Count = 3;
+    public float Radius = 1.5f;
+    [Tooltip("Percentage of the projectile base damage dealt by each aoe")]
+    public float DamagePercentage = 1f;
+    [Tooltip("0 = scale of the aoe prefab")]
+    public float Scale;
+    [Tooltip("0 = default duration of the aoe")]
+    public float DurationBeforeLaunch;
+    [Tooltip("By default the aoes turn around the projectile (Source) and last as long as it does")]
+    [InlineProperty]
+    public RotationAroundSettings Rotation = new ()
+    {
+        Pivot = RotationPivot.Source,
+        AnglePerSecond = 180f,
+        WaitForLaunch = false,
+        SustainAoe = true
+    };
+
+    /// <summary>Returns a copy of these settings.</summary>
+    public RotatingAoeSpawnerSettings Clone()
+    {
+        var clone = (RotatingAoeSpawnerSettings) MemberwiseClone();
+
+        clone.Rotation = Rotation?.Clone();
+
+        return clone;
+    }
+}
+
+/// <summary>
 /// All configurable settings that can be applied to a spawned projectile.
 /// Speed, LifeTime, Knockback and BaseDamage are only applied when greater than 0 so they can be left at 0 to inherit from the source.
 /// </summary>
@@ -186,6 +224,12 @@ public class ProjectileSettings
     [ShowIf(nameof(AoeLineSpawner)),Foldout("AoeLineSpawner")]
     [Tooltip("Delay before each spawned aoe activates. 0 = use the aoe default.")]
     public float AoeLineDurationBeforeLaunch;
+
+    [BoolTitle,Foldout("RotatingAoeSpawner")]
+    public bool RotatingAoeSpawner;
+    [ShowIf(nameof(RotatingAoeSpawner)),Foldout("RotatingAoeSpawner")]
+    [InlineProperty]
+    public RotatingAoeSpawnerSettings RotatingAoeSpawnerSettings = new();
 
     [BoolTitle,Foldout("PullEnemies")]
     public bool PullEnemies;
@@ -255,6 +299,8 @@ public class ProjectileSettings
             AoeLineSpawner = AoeLineSpawner,
             AoeType = AoeType,
             AoeLineDurationBeforeLaunch = AoeLineDurationBeforeLaunch,
+            RotatingAoeSpawner = RotatingAoeSpawner,
+            RotatingAoeSpawnerSettings = RotatingAoeSpawnerSettings?.Clone(),
             PullEnemies = PullEnemies,
             PullEnemiesSettings = PullEnemiesSettings?.Clone(),
             Trajectory = Trajectory,
@@ -970,6 +1016,8 @@ private string GetToolAssignmentSummary()
     public bool IsReturnToSenderActive()
 {throw new System.NotImplementedException();}
     public Transform GetSenderTransform()
+{throw new System.NotImplementedException();}
+    public void SetupRotatingAoeSpawner(RotatingAoeSpawnerSettings settings)
 {throw new System.NotImplementedException();}
     public void SetupAoeLineSpawner(AoeId aoeType, float durationBeforeLaunch = 0f)
 {throw new System.NotImplementedException();}

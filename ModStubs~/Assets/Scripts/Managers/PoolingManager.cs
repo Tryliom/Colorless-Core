@@ -32,10 +32,25 @@ public class SpriteRendererData
 
 public class PoolingManager : MonoBehaviour
 {
-    private class ProjectileData
+    /// <summary>
+    /// A deactivated object is only made available again after a delay, so everything referencing it
+    /// has the time to see it deactivated and forget it before it is reused for something else.
+    /// </summary>
+    private struct ReuseDelay
     {
-        public Projectile Projectile;
-        public float DisabledTimer;
+
+        public void Start()
+{throw new System.NotImplementedException();}
+        /// <summary>
+        /// To call every frame while the object is deactivated. Returns true once, when it can be reused.
+        /// </summary>
+        public bool Tick(float deltaTime)
+{throw new System.NotImplementedException();}    }
+
+    private class PooledInstance<T> where T : Component
+    {
+        public T Instance;
+        public ReuseDelay ReuseDelay;
     }
 
     /// <summary>Creates the pools of the loaded mod. To call after a mod is loaded.</summary>
@@ -85,13 +100,13 @@ public class PoolingManager : MonoBehaviour
     public void PrewarmAoe(AoeId type, int count)
 {throw new System.NotImplementedException();}
     public Aoe CreateAoe(AoeId type, Vector3 position, bool playerTeam)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public Projectile CreateProjectile(ProjectileId type, Vector3 position, bool playerTeam)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public Ray CreateRay(RayId type, Vector3 position, bool playerTeam)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public DangerCircle CreateDangerCircle(Vector3 position, DangerType type, float duration = 0f)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public AfterImage CreateAfterImage(SpriteRenderer fromSpriteRenderer, bool scaleOverTime)
 {throw new System.NotImplementedException();}
     /**

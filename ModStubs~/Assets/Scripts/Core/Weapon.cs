@@ -99,6 +99,11 @@ public class WeaponProjectileSettings
     [SerializeField] private AoeId _aoeTypeId;
     public AoeId AoeType { get =>throw null;set =>throw null;}
     
+    [BoolTitle("Rotating Aoe Spawner"),Foldout("Rotating Aoe Spawner")]
+    public bool RotatingAoeSpawner;
+    [ShowIf(nameof(RotatingAoeSpawner)),Foldout("Rotating Aoe Spawner"),InlineProperty]
+    public RotatingAoeSpawnerSettings RotatingAoeSpawnerSettings = new();
+
     [BoolTitle("Pull Enemies"),Foldout("Pull Enemies")]
     public bool PullEnemies;
     [ShowIf(nameof(PullEnemies)),Foldout("Pull Enemies"),InlineProperty]

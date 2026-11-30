@@ -78,6 +78,21 @@ public class DangerCircle : MonoBehaviour
 {throw new System.NotImplementedException();}
     public void OnUpdate(float deltaTime)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Keeps the danger visible once filled, until <see cref="Release"/> is called by its owner.
+    /// </summary>
+    public void Hold()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Ends the hold: the danger disappears right away.
+    /// </summary>
+    public void Release()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Restarts the filling of a held danger over a new duration.
+    /// </summary>
+    public void Restart(float duration)
+{throw new System.NotImplementedException();}
     public void Setup(DangerType dangerType)
 {throw new System.NotImplementedException();}    
     public void SetScale(float scale)

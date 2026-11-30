@@ -16,7 +16,81 @@ public class ModData : ScriptableObject
     public List<Aoe> Aoes = new();
 
 #if UNITY_EDITOR
-    [Foldout("Tools"),Button("Export to TestMod")]
+    [Button("Add all prefabs of the mod folder")]
+    [InfoBox("Adds every Projectile, Ray, Aoe and Weapon prefab of the folder of this ModData whose id is not none.")]
+    private void AddAllPrefabs()
+    {
+        var modFolder = GetModFolder();
+
+        if (modFolder == null)
+        {
+            return;
+        }
+
+        UnityEditor.Undo.RecordObject(this, "Add all prefabs of the mod folder");
+
+        foreach (var guid in UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { modFolder }))
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+
+            if (!prefab)
+            {
+                continue;
+            }
+
+            if (prefab.TryGetComponent(out Projectile projectile))
+            {
+	            TryAdd(Projectiles, projectile, projectile.GetProjectileId().Value);
+            }
+
+            if (prefab.TryGetComponent(out Weapon weapon))
+            {
+                TryAdd(Weapons, weapon, weapon.WeaponName.Value);
+            }
+
+            if (prefab.TryGetComponent(out Ray ray))
+            {
+                TryAdd(Rays, ray, ray.GetRayType().Value);
+            }
+
+            if (prefab.TryGetComponent(out Aoe aoe))
+            {
+                TryAdd(Aoes, aoe, aoe.AoeType.Value);
+            }
+        }
+
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+    
+    private static void TryAdd<T>(List<T> list, T item, string id) where T : Component
+    {
+        // The ids are namespaced once their registry has been initialized, ex: colorless_odyssey:none
+        if (string.IsNullOrEmpty(id) || id == "none" || id.EndsWith(":none", System.StringComparison.Ordinal) || list.Contains(item))
+        {
+	        return;
+        }
+
+        list.Add(item);
+    }
+
+    /// <summary>Folder of the ModData asset, null when it is directly in Assets.</summary>
+    private string GetModFolder()
+    {
+        var assetPath = UnityEditor.AssetDatabase.GetAssetPath(this);
+        var modFolder = System.IO.Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+
+        if (!string.IsNullOrEmpty(modFolder) && modFolder != "Assets")
+        {
+            return modFolder;
+        }
+
+        Debug.LogError("[ModExport] Put the ModData in its own folder, along with the scripts of the mod.", this);
+
+        return null;
+    }
+
+    [PropertySpace]
+    [Button("Export to TestMod")]
     [InfoBox("Exports this ModData, its dependencies and the scripts of its folder (Editor folders excluded) to the TestMod folder of the game. Reload it in game with ctrl + F1.")]
     private void ExportToTestMod()
     {
@@ -27,11 +101,10 @@ public class ModData : ScriptableObject
     private void Export()
     {
         var assetPath = UnityEditor.AssetDatabase.GetAssetPath(this);
-        var modFolder = System.IO.Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+        var modFolder = GetModFolder();
 
-        if (string.IsNullOrEmpty(modFolder) || modFolder == "Assets")
+        if (modFolder == null)
         {
-            Debug.LogError("[ModExport] Put the ModData in its own folder, along with the scripts of the mod.", this);
             return;
         }
 
@@ -168,12 +241,12 @@ public class ModData : ScriptableObject
 
     private const string IdValueField = "_value";
 
-    [Foldout("Tools"),ShowNonSerializedField,InfoBox("Rewrites the namespace of the ids (Projectile, Weapon, Ray, Aoe) serialized in the prefabs listed above. Use the snake_case namespace, ex: colorless_odyssey")]
+    [Foldout("Namespace Renaming"),ShowNonSerializedField,InfoBox("Rewrites the namespace of the ids (Projectile, Weapon, Ray, Aoe) serialized in the prefabs listed above. Use the snake_case namespace, ex: colorless_odyssey")]
     private string _oldNamespace;
-    [Foldout("Tools"),ShowNonSerializedField]
+    [Foldout("Namespace Renaming"),ShowNonSerializedField]
     private string _newNamespace;
 
-    [Foldout("Tools"),Button("Rename ids namespace")]
+    [Foldout("Namespace Renaming"),Button("Rename ids namespace")]
     private void RenameIdsNamespace()
     {
         if (string.IsNullOrWhiteSpace(_oldNamespace) || string.IsNullOrWhiteSpace(_newNamespace))

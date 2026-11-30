@@ -68,11 +68,17 @@ public class AoeSettings
     [InlineProperty]
     public PullEnemiesSettings PullEnemiesSettings = new();
 
+    [BoolTitle,Foldout("RotateAround")]
+    public bool RotateAround;
+    [ShowIf(nameof(RotateAround)),Foldout("RotateAround")]
+    [InlineProperty]
+    public RotationAroundSettings RotateAroundSettings = new();
+
     /// <summary>
     /// Applies all non-zero settings to the given aoe.
     /// <paramref name="radiusDistance"/> is the distance from the spawn center, only used when <see cref="ScaleDurationWithRadius"/> is enabled.
     /// </summary>
-    public void ApplyTo(Aoe aoe, float radiusDistance = 0f)
+    public void ApplyTo(Aoe aoe, float radiusDistance = 0f, RotationContext rotationContext = default)
 {throw new System.NotImplementedException();}
     /// <summary>Returns a copy of these settings.</summary>
     public AoeSettings Clone()
@@ -235,6 +241,18 @@ public class Aoe : MonoBehaviour, IPoolable
     public void OnTakenFromPool()
 {throw new System.NotImplementedException();}
     public void Reset()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Makes this aoe rotate around the pivot defined by the settings.
+    /// </summary>
+    public void SetRotationAround(RotationAroundSettings settings, RotationContext context = default)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Makes this aoe rotate around any transform: entity, projectile, aoe, ray...
+    /// </summary>
+    public void SetRotationAround(RotationAroundSettings settings, Transform pivot)
+{throw new System.NotImplementedException();}
+    public void StopRotationAround()
 {throw new System.NotImplementedException();}
     // Update is called once per frame
     public void OnUpdate(float deltaTime)

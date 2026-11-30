@@ -33,6 +33,11 @@ public class PlayerHealthManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     public bool IsFalling()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// False once the player has been falling for too long to be saved by a dash.
+    /// </summary>
+    public bool CanDash()
+{throw new System.NotImplementedException();}
     public void TakeDamage(PlayerDamage playerDamage)
 {throw new System.NotImplementedException();}
     public void Die(PlayerDamage playerDamage)
