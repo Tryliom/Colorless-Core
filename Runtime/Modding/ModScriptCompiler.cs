@@ -72,7 +72,7 @@ namespace ColorlessOdyssey.Modding
             return null;
         }
 
-        private static List<MetadataReference> GetReferences()
+        internal static List<MetadataReference> GetReferences()
         {
             var references = new List<MetadataReference>();
             var names = new HashSet<string>(StringComparer.Ordinal);
