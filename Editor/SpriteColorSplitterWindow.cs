@@ -9,7 +9,8 @@ using UnityEngine;
 /// <summary>
 /// Editor window that splits one or several sprites (e.g. every frame of an animation)
 /// into multiple sub-sprites by clustering their pixels by color similarity (a simple
-/// k-means implementation running either in RGB space or in a hue-weighted HSV space).
+/// k-means implementation running either in RGB space or in a hue-weighted HSV space),
+/// optionally taking their transparency into account.
 /// Useful to split a weapon sprite into its main color parts (e.g. the brown wood, the
 /// white string, the grey arrowhead) so each part can later be recolored independently.
 /// </summary>
@@ -22,6 +23,32 @@ public class SpriteColorSplitterWindow : EditorWindow
     {
         RgbEuclidean,
         HsvWeighted
+    }
+
+    /// <summary>
+    /// Position of a pixel in the clustering space: its color features and its weighted alpha.
+    /// </summary>
+    private struct PixelFeature
+    {
+        public Vector4 Color;
+        public float Alpha;
+
+        public static float SqrDistance(PixelFeature a, PixelFeature b)
+        {
+            var alphaDifference = a.Alpha - b.Alpha;
+
+            return (a.Color - b.Color).sqrMagnitude + alphaDifference * alphaDifference;
+        }
+
+        public static PixelFeature operator +(PixelFeature a, PixelFeature b)
+        {
+            return new PixelFeature { Color = a.Color + b.Color, Alpha = a.Alpha + b.Alpha };
+        }
+
+        public static PixelFeature operator /(PixelFeature a, float divisor)
+        {
+            return new PixelFeature { Color = a.Color / divisor, Alpha = a.Alpha / divisor };
+        }
     }
 
     /// <summary>
@@ -90,6 +117,8 @@ public class SpriteColorSplitterWindow : EditorWindow
     private float _hueWeight = 1f;
     private float _saturationWeight = 0.35f;
     private float _valueWeight = 0.35f;
+    private bool _useTransparency;
+    private float _transparencyWeight = 1f;
     private string _outputBaseName = "";
 
     // -------------------------------------------------------------------------
@@ -133,6 +162,15 @@ public class SpriteColorSplitterWindow : EditorWindow
             _hueWeight = EditorGUILayout.Slider("Hue Weight", _hueWeight, 0f, 2f);
             _saturationWeight = EditorGUILayout.Slider("Saturation Weight", _saturationWeight, 0f, 2f);
             _valueWeight = EditorGUILayout.Slider("Value Weight", _valueWeight, 0f, 2f);
+        }
+
+        _useTransparency = EditorGUILayout.Toggle(
+            new GUIContent("Split By Transparency", "Also separate the pixels by their alpha, in addition to their color"),
+            _useTransparency);
+
+        if (_useTransparency)
+        {
+            _transparencyWeight = EditorGUILayout.Slider("Transparency Weight", _transparencyWeight, 0f, 5f);
         }
 
         _alphaThreshold = EditorGUILayout.Slider("Alpha Threshold", _alphaThreshold, 0f, 1f);
@@ -538,9 +576,9 @@ public class SpriteColorSplitterWindow : EditorWindow
     /// Picks initial cluster centers using a k-means++ style weighted selection,
     /// so the initial centers already tend to be spread across distinct colors.
     /// </summary>
-    private Vector4[] InitializeCenters(Color[] pixels, List<int> opaqueIndices, int clusterCount, System.Random random)
+    private PixelFeature[] InitializeCenters(Color[] pixels, List<int> opaqueIndices, int clusterCount, System.Random random)
     {
-        var centers = new Vector4[clusterCount];
+        var centers = new PixelFeature[clusterCount];
         var firstIndex = opaqueIndices[random.Next(opaqueIndices.Count)];
 
         centers[0] = ToFeatureVector(pixels[firstIndex]);
@@ -557,7 +595,7 @@ public class SpriteColorSplitterWindow : EditorWindow
 
                 for (var c2 = 0; c2 < c; c2++)
                 {
-                    var distance = (feature - centers[c2]).sqrMagnitude;
+                    var distance = PixelFeature.SqrDistance(feature, centers[c2]);
 
                     if (distance < minDistance)
                     {
@@ -608,7 +646,7 @@ public class SpriteColorSplitterWindow : EditorWindow
     private void RunKMeans(
         Color[] pixels,
         List<int> opaqueIndices,
-        Vector4[] centers,
+        PixelFeature[] centers,
         int[] assignments,
         out int[] clusterPixelCounts)
     {
@@ -627,7 +665,7 @@ public class SpriteColorSplitterWindow : EditorWindow
 
                 for (var c = 0; c < clusterCount; c++)
                 {
-                    var distance = (feature - centers[c]).sqrMagnitude;
+                    var distance = PixelFeature.SqrDistance(feature, centers[c]);
 
                     if (distance < bestDistance)
                     {
@@ -643,7 +681,7 @@ public class SpriteColorSplitterWindow : EditorWindow
                 }
             }
 
-            var sums = new Vector4[clusterCount];
+            var sums = new PixelFeature[clusterCount];
             var counts = new int[clusterCount];
 
             foreach (var pixelIndex in opaqueIndices)
@@ -678,10 +716,22 @@ public class SpriteColorSplitterWindow : EditorWindow
 
     /// <summary>
     /// Converts a pixel color into the feature space used for distance comparisons.
+    /// The alpha only weighs in the distance when the transparency split is enabled.
+    /// </summary>
+    private PixelFeature ToFeatureVector(Color color)
+    {
+        return new PixelFeature
+        {
+            Color = ToColorFeature(color),
+            Alpha = _useTransparency ? color.a * _transparencyWeight : 0f
+        };
+    }
+
+    /// <summary>
     /// In HSV mode, hue is embedded as a point on a unit circle (cos/sin) so its
     /// circular nature is naturally handled by a plain Euclidean distance.
     /// </summary>
-    private Vector4 ToFeatureVector(Color color)
+    private Vector4 ToColorFeature(Color color)
     {
         if (_distanceMode == ColorDistanceMode.RgbEuclidean)
         {
