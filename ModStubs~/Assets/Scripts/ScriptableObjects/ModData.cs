@@ -91,7 +91,7 @@ public class ModData : ScriptableObject
 
     [PropertySpace]
     [Button("Export to TestMod")]
-    [InfoBox("Exports this ModData, its dependencies and the scripts they need to the TestMod folder of the game. The scripts are found from the classes written in the ModScriptHost of the prefabs. Reload the mod in game with ctrl + F1.")]
+    [InfoBox("Exports this ModData, its dependencies and the scripts they need to the TestMod folder of the game. The mod scripts of the prefabs are temporarily replaced by a ModScriptHost, which keeps their values. Reload the mod in game with ctrl + F1.")]
     private void ExportToTestMod()
     {
         // A bundle cannot be built while the inspector is being drawn
@@ -112,13 +112,28 @@ public class ModData : ScriptableObject
         UnityEditor.AssetDatabase.SaveAssets();
 
         var rootTypeNames = new HashSet<string>();
+        var prefabsToBake = new List<string>();
 
-        if (!AreDependenciesValid(assetPath, scriptsRoot, rootTypeNames))
+        if (!AreDependenciesValid(assetPath, scriptsRoot, rootTypeNames, prefabsToBake))
         {
             return;
         }
 
-        var scripts = FindScripts(scriptsRoot, rootTypeNames);
+        var managedTypeNames = new HashSet<string>();
+        var errors = new List<string>();
+
+        // The mod scripts of the prefabs are replaced until the end of the export
+        using var baker = ColorlessOdyssey.ModPrefabBaker.Bake(prefabsToBake,
+            behaviour => IsModBehaviour(behaviour, scriptsRoot), rootTypeNames, managedTypeNames, errors);
+
+        if (baker == null)
+        {
+            LogErrors(errors);
+
+            return;
+        }
+
+        var scripts = FindScripts(scriptsRoot, rootTypeNames, managedTypeNames);
 
         if (scripts == null || !AreScriptsValid(scripts))
         {
@@ -196,9 +211,9 @@ public class ModData : ScriptableObject
     }
 
     /// <summary>Returns the scripts needed by the root classes, null if one of them is not found.</summary>
-    private static List<string> FindScripts(string scriptsRoot, HashSet<string> rootTypeNames)
+    private static List<string> FindScripts(string scriptsRoot, HashSet<string> rootTypeNames, HashSet<string> managedTypeNames)
     {
-        if (rootTypeNames.Count == 0)
+        if (rootTypeNames.Count == 0 && managedTypeNames.Count == 0)
         {
             return new List<string>();
         }
@@ -216,19 +231,24 @@ public class ModData : ScriptableObject
         }
 
         var errors = new List<string>();
-        var scripts = ColorlessOdyssey.Modding.ModScriptDependencies.Find(candidates, rootTypeNames, errors);
+        var scripts = ColorlessOdyssey.Modding.ModScriptDependencies.Find(candidates, rootTypeNames, errors, managedTypeNames);
 
         if (errors.Count == 0)
         {
             return scripts;
         }
 
+        LogErrors(errors);
+
+        return null;
+    }
+
+    private static void LogErrors(List<string> errors)
+    {
         foreach (var error in errors)
         {
             Debug.LogError($"[ModExport] {error}");
         }
-
-        return null;
     }
 
     /// <summary>Unity cannot remove specific messages, so the whole console is cleared.</summary>
@@ -256,19 +276,17 @@ public class ModData : ScriptableObject
             return true;
         }
 
-        foreach (var error in errors)
-        {
-            Debug.LogError($"[ModExport] {error}");
-        }
+        LogErrors(errors);
 
         return false;
     }
 
     /// <summary>
-    /// Checks every prefab and ScriptableObject that goes in the bundle, referenced directly or not,
-    /// and collects the classes of their ModScriptHost.
+    /// Checks every prefab and ScriptableObject that goes in the bundle, referenced directly or not. Lists the prefabs that
+    /// have mod scripts, and collects the classes written in their ModScriptHost.
     /// </summary>
-    private static bool AreDependenciesValid(string assetPath, string scriptsRoot, HashSet<string> rootTypeNames)
+    private static bool AreDependenciesValid(string assetPath, string scriptsRoot, HashSet<string> rootTypeNames,
+        List<string> prefabsToBake)
     {
         var isValid = true;
 
@@ -278,19 +296,61 @@ public class ModData : ScriptableObject
             {
                 var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
 
-                if (prefab && !IsPrefabValid(prefab, scriptsRoot, rootTypeNames))
+                if (!prefab)
                 {
-                    isValid = false;
+                    continue;
+                }
+
+                var hasModScript = false;
+
+                foreach (var behaviour in prefab.GetComponentsInChildren<MonoBehaviour>(true))
+                {
+                    if (!behaviour)
+                    {
+                        Debug.LogError($"[ModExport] {prefab.name} has a missing script.", prefab);
+                        isValid = false;
+                        continue;
+                    }
+
+                    if (IsModBehaviour(behaviour, scriptsRoot))
+                    {
+                        hasModScript = true;
+                        continue;
+                    }
+
+                    if (behaviour is ColorlessOdyssey.ModScriptHost)
+                    {
+                        AddHostedTypeNames(behaviour, rootTypeNames);
+                    }
+
+                    if (ReferencesModScript(behaviour, scriptsRoot))
+                    {
+                        isValid = false;
+                    }
+                }
+
+                if (hasModScript)
+                {
+                    prefabsToBake.Add(path);
                 }
             }
             else if (path.EndsWith(".asset", System.StringComparison.OrdinalIgnoreCase))
             {
                 var data = UnityEditor.AssetDatabase.LoadMainAssetAtPath(path) as ScriptableObject;
 
-                if (data && IsModScript(GetScriptPath(UnityEditor.MonoScript.FromScriptableObject(data)), scriptsRoot))
+                if (!data)
+                {
+                    continue;
+                }
+
+                if (IsModScript(GetScriptPath(UnityEditor.MonoScript.FromScriptableObject(data)), scriptsRoot))
                 {
                     Debug.LogError($"[ModExport] {data.name} is a {data.GetType().Name}, declared by the mod: the game cannot " +
                                    "load it.", data);
+                    isValid = false;
+                }
+                else if (ReferencesModScript(data, scriptsRoot))
+                {
                     isValid = false;
                 }
             }
@@ -299,34 +359,31 @@ public class ModData : ScriptableObject
         return isValid;
     }
 
-    private static bool IsPrefabValid(GameObject prefab, string scriptsRoot, HashSet<string> rootTypeNames)
+    private static bool IsModBehaviour(MonoBehaviour behaviour, string scriptsRoot)
     {
-        var isValid = true;
+        return IsModScript(GetScriptPath(UnityEditor.MonoScript.FromMonoBehaviour(behaviour)), scriptsRoot);
+    }
 
-        foreach (var behaviour in prefab.GetComponentsInChildren<MonoBehaviour>(true))
+    /// <summary>
+    /// A component or data of the game cannot reference a mod script, as it only exists once the prefab is instantiated.
+    /// </summary>
+    private static bool ReferencesModScript(UnityEngine.Object owner, string scriptsRoot)
+    {
+        var property = new UnityEditor.SerializedObject(owner).GetIterator();
+
+        while (property.Next(true))
         {
-            if (!behaviour)
+            if (property.propertyType == UnityEditor.SerializedPropertyType.ObjectReference
+                && property.objectReferenceValue is MonoBehaviour behaviour && IsModBehaviour(behaviour, scriptsRoot))
             {
-                Debug.LogError($"[ModExport] {prefab.name} has a missing script.", prefab);
-                isValid = false;
-                continue;
-            }
+                Debug.LogError($"[ModExport] {owner.name}: {property.propertyPath} of {owner.GetType().Name} references the mod " +
+                               $"script {behaviour.GetType().Name}, this is not supported.", owner);
 
-            if (IsModScript(GetScriptPath(UnityEditor.MonoScript.FromMonoBehaviour(behaviour)), scriptsRoot))
-            {
-                Debug.LogError($"[ModExport] {prefab.name} uses the mod script {behaviour.GetType().Name} directly, the game " +
-                               "cannot load it. Add a ModScriptHost and write the full name of the class in it.", prefab);
-                isValid = false;
-                continue;
-            }
-
-            if (behaviour is ColorlessOdyssey.ModScriptHost)
-            {
-                AddHostedTypeNames(behaviour, rootTypeNames);
+                return true;
             }
         }
 
-        return isValid;
+        return false;
     }
 
     private static string GetScriptPath(UnityEditor.MonoScript script)

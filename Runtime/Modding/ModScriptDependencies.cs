@@ -18,7 +18,9 @@ namespace ColorlessOdyssey.Modding
         /// <param name="candidatePaths">C# files that can be part of the mod.</param>
         /// <param name="rootTypeNames">Full names (namespace included) of the classes used by the mod.</param>
         /// <param name="errors">Filled with the root classes that no candidate declares.</param>
-        public static List<string> Find(IReadOnlyList<string> candidatePaths, IEnumerable<string> rootTypeNames, List<string> errors)
+        /// <param name="optionalTypeNames">Other classes to include if a candidate declares them, as they may come from the game.</param>
+        public static List<string> Find(IReadOnlyList<string> candidatePaths, IEnumerable<string> rootTypeNames, List<string> errors,
+            IEnumerable<string> optionalTypeNames = null)
         {
             var parseOptions = new CSharpParseOptions(LanguageVersion.CSharp9);
             var trees = new List<SyntaxTree>(candidatePaths.Count);
@@ -45,6 +47,16 @@ namespace ColorlessOdyssey.Modding
                 }
 
                 AddDeclarations(type, found, pending);
+            }
+
+            foreach (var typeName in optionalTypeNames ?? Array.Empty<string>())
+            {
+                var type = compilation.Assembly.GetTypeByMetadataName(typeName);
+
+                if (type != null)
+                {
+                    AddDeclarations(type, found, pending);
+                }
             }
 
             while (pending.Count > 0)
