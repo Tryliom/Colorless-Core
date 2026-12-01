@@ -9,6 +9,12 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ModData", menuName = "ScriptableObjects/ModData")]
 public class ModData : ScriptableObject
 {
+	[InfoBox("The name of the mod, used only for display. The namespace only is used to identify the mod.")]
+	public string ModName;
+
+	/// <summary>Name shown in the logs, the asset name when the mod name is empty.</summary>
+	public string DisplayName => string.IsNullOrWhiteSpace(ModName) ? name : ModName.Trim();
+	
 	[InfoBox("All the prefabs of the mod must be added here, otherwise they won't be exported. This is the entry point for the mod export process.")]
     public List<Projectile> Projectiles = new();
     public List<Weapon> Weapons = new();
@@ -95,17 +101,100 @@ public class ModData : ScriptableObject
     private void ExportToTestMod()
     {
         // A bundle cannot be built while the inspector is being drawn
-        UnityEditor.EditorApplication.delayCall += Export;
+        UnityEditor.EditorApplication.delayCall += () => RunExport(ColorlessOdyssey.ModPaths.TestModFolder);
     }
 
-    private void Export()
+    [Button("Export Mod")]
+    [InfoBox("Exports the mod to a folder named after the mod name, created in the folder you choose.")]
+    private void ExportMod()
+    {
+        // Neither the folder panel nor the bundle build can run while the inspector is being drawn
+        UnityEditor.EditorApplication.delayCall += ExportToChosenFolder;
+    }
+
+    private void ExportToChosenFolder()
+    {
+        var folderName = GetExportFolderName();
+
+        if (string.IsNullOrEmpty(folderName))
+        {
+            Debug.LogError("[ModExport] Fill the mod name before exporting the mod.", this);
+
+            return;
+        }
+
+        var parentFolder = UnityEditor.EditorUtility.OpenFolderPanel($"Export {DisplayName}", string.Empty, string.Empty);
+
+        if (string.IsNullOrEmpty(parentFolder))
+        {
+            return;
+        }
+
+        var target = System.IO.Path.GetFullPath(System.IO.Path.Combine(parentFolder, folderName));
+        var projectFolder = System.IO.Path.GetFullPath(".") + System.IO.Path.DirectorySeparatorChar;
+
+        // The export deletes the Scripts folder of the target, which must never be one of the project
+        if ((target + System.IO.Path.DirectorySeparatorChar).StartsWith(projectFolder, System.StringComparison.OrdinalIgnoreCase))
+        {
+            Debug.LogError($"[ModExport] Choose a folder outside of the Unity project to export {DisplayName}.", this);
+
+            return;
+        }
+
+        // Only the Scripts folder of a previous export can be deleted
+        if (System.IO.Directory.Exists(System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.ScriptsFolderName))
+            && !System.IO.File.Exists(System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.BundleFileName)))
+        {
+            Debug.LogError($"[ModExport] {target} has a Scripts folder but is not a mod export, choose another folder.", this);
+
+            return;
+        }
+
+        if (RunExport(target))
+        {
+            UnityEditor.EditorUtility.RevealInFinder(System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.BundleFileName));
+        }
+    }
+
+    /// <summary>Mod name without the characters forbidden in a folder name, empty if nothing is left.</summary>
+    private string GetExportFolderName()
+    {
+        if (string.IsNullOrWhiteSpace(ModName))
+        {
+            return string.Empty;
+        }
+
+        var folderName = ModName;
+
+        foreach (var invalidChar in System.IO.Path.GetInvalidFileNameChars())
+        {
+            folderName = folderName.Replace(invalidChar, '_');
+        }
+
+        // Windows ignores the trailing dots and spaces, and ".." would target the parent folder
+        return folderName.Trim().TrimEnd('.', ' ');
+    }
+
+    private bool RunExport(string target)
+    {
+        if (Export(target))
+        {
+            return true;
+        }
+
+        Debug.LogError($"[ModExport] The export of {DisplayName} failed.", this);
+
+        return false;
+    }
+
+    private bool Export(string target)
     {
         var assetPath = UnityEditor.AssetDatabase.GetAssetPath(this);
         var scriptsRoot = GetScriptsRoot();
 
         if (scriptsRoot == null)
         {
-            return;
+            return false;
         }
 
         // The dependencies are read from the saved assets
@@ -116,7 +205,7 @@ public class ModData : ScriptableObject
 
         if (!AreDependenciesValid(assetPath, scriptsRoot, rootTypeNames, prefabsToBake))
         {
-            return;
+            return false;
         }
 
         var managedTypeNames = new HashSet<string>();
@@ -130,14 +219,14 @@ public class ModData : ScriptableObject
         {
             LogErrors(errors);
 
-            return;
+            return false;
         }
 
         var scripts = FindScripts(scriptsRoot, rootTypeNames, managedTypeNames);
 
         if (scripts == null || !AreScriptsValid(scripts))
         {
-            return;
+            return false;
         }
 
         var buildFolder = System.IO.Path.GetFullPath("Temp/ModExport");
@@ -153,10 +242,9 @@ public class ModData : ScriptableObject
         if (!manifest)
         {
             Debug.LogError("[ModExport] The bundle build failed.", this);
-            return;
+            return false;
         }
 
-        var target = ColorlessOdyssey.ModPaths.TestModFolder;
         var scriptsTarget = System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.ScriptsFolderName);
 
         System.IO.Directory.CreateDirectory(target);
@@ -181,7 +269,9 @@ public class ModData : ScriptableObject
 
         // The build floods the console with "Serialization depth limit" errors, caused by the recursive on hit settings
         ClearConsole();
-        Debug.Log($"[ModExport] Mod exported with {scripts.Count} script(s) to {target}\n{string.Join("\n", scripts)}");
+        Debug.Log($"[ModExport] {DisplayName} exported with {scripts.Count} script(s) to {target}\n{string.Join("\n", scripts)}");
+
+        return true;
     }
 
     private const string AssetsRoot = "Assets/";
