@@ -232,7 +232,10 @@ public class Ray : MonoBehaviour, IPoolable
     public float GetTimeAlive()
 {throw new System.NotImplementedException();}    
     public RayId GetRayType()
-{throw new System.NotImplementedException();}    
+    {
+        return _rayId;
+    }
+    
     public float GetMaxLifetime()
 {throw new System.NotImplementedException();}    
     public List<SpriteRenderer> GetSpritesPerLevel()

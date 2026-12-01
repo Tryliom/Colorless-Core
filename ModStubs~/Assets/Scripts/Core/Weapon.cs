@@ -665,7 +665,7 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     
     public List<StatName> ScalingStats =>throw null;
 
-    public WeaponId WeaponName =>throw null;
+    public WeaponId WeaponName => _weaponId;
     public ThemeColor WeaponTypeColor =>throw null;
 
     public StatsData StatsGainPerLevel

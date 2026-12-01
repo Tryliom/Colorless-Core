@@ -885,7 +885,10 @@ private string GetToolAssignmentSummary()
     public void DisableHitColliderFor(float time)
 {throw new System.NotImplementedException();}    
     public ProjectileId GetProjectileId()
-{throw new System.NotImplementedException();}    
+    {
+        return _projectileId;
+    }
+    
     public void SetRandomSign(int sign)
 {throw new System.NotImplementedException();}    
     public float GetRandomSign()

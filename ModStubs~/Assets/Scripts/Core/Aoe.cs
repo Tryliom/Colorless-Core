@@ -231,7 +231,7 @@ public class Aoe : MonoBehaviour, IPoolable
     private float _currentChanceToApplyEffect;
     private int _currentEffectStacks;
     
-    public AoeId AoeType =>throw null;
+    public AoeId AoeType => _aoeId;
 
     // Fires when this aoe gets deactivated to return it to the pool. Cleared in Reset() to avoid stale subscriptions.
     public event Action<Aoe> OnDeactivated;
