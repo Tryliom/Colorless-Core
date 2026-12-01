@@ -43,8 +43,8 @@ public class SpriteSortingZ : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public bool IsLinkedTo(SpriteSortingZ other)
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool() {throw new System.NotImplementedException();}
-    public void OnPoolStart()
+    public void OnAwake() {throw new System.NotImplementedException();}
+    public void OnStart()
 {throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnRelease()
 {throw new System.NotImplementedException();}}

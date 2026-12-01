@@ -11,15 +11,15 @@ public interface IPoolable
     /// Called right when the object is taken back from the pool, before the caller sets it up.
     /// Equivalent of Awake for a reused object: restore what Awake initialized.
     /// </summary>
-    void OnTakenFromPool();
+    void OnAwake();
 
     /// <summary>
     /// Called once the caller finished setting up a reused object, at the moment Unity would have called Start
     /// on a new instance. Equivalent of Start for a reused object. Not called for a new instance (Unity calls Start).
     /// </summary>
-    void OnPoolStart() {throw new System.NotImplementedException();}
+    void OnStart() {throw new System.NotImplementedException();}
     /// <summary>
     /// Called when the object goes back to the pool: release event subscriptions and external references,
     /// and reset the runtime state so the object is clean for its next use.
     /// </summary>
-    void OnReturnedToPool() {throw new System.NotImplementedException();}}
+    void OnRelease() {throw new System.NotImplementedException();}}

@@ -121,10 +121,10 @@ public class EnemyPattern : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void AddSummonedEnemy(EnemyComponents enemy)
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool() {throw new System.NotImplementedException();}
-    public void OnPoolStart()
+    public void OnAwake() {throw new System.NotImplementedException();}
+    public void OnStart()
 {throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnRelease()
 {throw new System.NotImplementedException();}    
     public List<EnemyComponents> GetSummonedEnemies()
 {throw new System.NotImplementedException();}    

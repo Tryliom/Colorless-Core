@@ -199,13 +199,13 @@ public class Aoe : MonoBehaviour, IPoolable
     private bool HasDamageTypeAnEffect => _damageType != DamageType.Typeless && _damageType != DamageType.Normal && _damageType != DamageType.Soul;
     private bool HasCustomMaterial => _materialType is EffectMaterialType.Custom;
 
-    [Button]
+    [Button,Foldout("Setup Tools")]
     private void ApplyMaterial()
     {
         _spriteRenderer.sharedMaterial = CombatMaterials.ResolveAoe(_materialType, _customMaterial, this);
     }
 
-    [Button]
+    [Button,Foldout("Sprite & Animation")]
     private void SetDurationsFromAnimations()
     {
         var timePerFrame = 1f / _animationFramesPerSecond;
@@ -238,7 +238,7 @@ public class Aoe : MonoBehaviour, IPoolable
 
     public void Deactivate()
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool()
+    public void OnAwake()
 {throw new System.NotImplementedException();}
     public void Reset()
 {throw new System.NotImplementedException();}

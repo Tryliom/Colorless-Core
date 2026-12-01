@@ -157,7 +157,7 @@ public class Ray : MonoBehaviour, IPoolable
         }
     }
 
-    public void OnTakenFromPool()
+    public void OnAwake()
 {throw new System.NotImplementedException();}
     public void Reset()
 {throw new System.NotImplementedException();}

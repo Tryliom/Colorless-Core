@@ -75,10 +75,10 @@ public class Enemy : MonoBehaviour, IPoolable
     /// </summary>
     public void DestroyObject(bool countsAsKill = true)
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool() {throw new System.NotImplementedException();}
-    public void OnPoolStart()
+    public void OnAwake() {throw new System.NotImplementedException();}
+    public void OnStart()
 {throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnRelease()
 {throw new System.NotImplementedException();}
     public void Flip(bool flip)
 {throw new System.NotImplementedException();}

@@ -134,9 +134,9 @@ internal class EnemyContactCooldown
 public class EnemyHealthManager : MonoBehaviour, IPoolable
 {
 
-    public void OnTakenFromPool()
+    public void OnAwake()
 {throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnRelease()
 {throw new System.NotImplementedException();}    
     public void FinishDying()
 {throw new System.NotImplementedException();}    

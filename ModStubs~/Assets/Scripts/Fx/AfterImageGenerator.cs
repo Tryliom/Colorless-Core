@@ -4,8 +4,8 @@ using UnityEngine;
 public class AfterImageGenerator : MonoBehaviour, IPoolable
 {
     
-    public void OnTakenFromPool() {throw new System.NotImplementedException();}
-    public void OnPoolStart()
-{throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnStart()
+{throw new System.NotImplementedException();}    
+    public void OnAwake() {throw new System.NotImplementedException();}    
+    public void OnRelease()
 {throw new System.NotImplementedException();}}

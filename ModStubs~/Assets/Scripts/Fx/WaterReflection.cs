@@ -23,9 +23,9 @@ public class WaterReflection : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void SetStatic(bool isStatic)
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool()
+    public void OnAwake()
 {throw new System.NotImplementedException();}
-    public void OnPoolStart()
+    public void OnStart()
 {throw new System.NotImplementedException();}
-    public void OnReturnedToPool()
+    public void OnRelease()
 {throw new System.NotImplementedException();}}

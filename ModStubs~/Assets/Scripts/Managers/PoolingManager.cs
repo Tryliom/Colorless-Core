@@ -61,7 +61,7 @@ public class PoolingManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Returns an object of the generic pool <paramref name="id"/>, or instantiates <paramref name="prefab"/> if none is available.
-    /// A reused object gets <see cref="IPoolable.OnPoolStart"/> before its next update, a new one gets Start from Unity.
+    /// A reused object gets <see cref="IPoolable.OnStart"/> before its next update, a new one gets Start from Unity.
     /// </summary>
     public T CreatePoolable<T>(string id, T prefab, Vector3 position) where T : Component, IPoolable
 {throw new System.NotImplementedException();}

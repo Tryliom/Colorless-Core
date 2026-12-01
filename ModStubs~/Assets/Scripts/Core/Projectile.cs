@@ -953,7 +953,7 @@ private string GetToolAssignmentSummary()
 {throw new System.NotImplementedException();}    
     public void AddEnemyToIgnore(EnemyComponents enemy)
 {throw new System.NotImplementedException();}
-    public void OnTakenFromPool()
+    public void OnAwake()
 {throw new System.NotImplementedException();}    
     public float GetFinalSpeed()
 {throw new System.NotImplementedException();}    

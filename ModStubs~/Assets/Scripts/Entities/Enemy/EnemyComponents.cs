@@ -133,11 +133,11 @@ public class EnemyComponents : MonoBehaviour, IPoolable
 	/// </summary>
 	public void ReturnToPool()
 {throw new System.NotImplementedException();}
-	public void OnTakenFromPool()
+	public void OnAwake()
 {throw new System.NotImplementedException();}
-	public void OnPoolStart()
+	public void OnStart()
 {throw new System.NotImplementedException();}
-	public void OnReturnedToPool()
+	public void OnRelease()
 {throw new System.NotImplementedException();}
 	/**
 	 * Converts this enemy to an ally, changing its tag and layer, and updating the EntityManager.
