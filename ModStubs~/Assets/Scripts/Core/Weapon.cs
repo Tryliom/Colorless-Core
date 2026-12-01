@@ -642,12 +642,14 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     /// When true, the weapon never rotates its sprites with its own rotation animation (the rotation is driven by the player animation).
     /// </summary>
     [HideInInspector] public bool DisableRotationAnimation;
+    
     [NonSerialized] public readonly StatsData OuterStats ;
     [NonSerialized] public readonly StatsData TempStats ;
     /**
      * Total stats of the weapon calculated for the frame, reset every frame
      */
     [NonSerialized] public readonly StatsData FinalStats ;
+    [NonSerialized] public readonly StatsData AdditionalStats ;
     
     public int CurrentShootSettingsIndex { get; private set; }     public int CurrentShootNumber { get; private set; }
     public int CurrentMaxShootNumber { get; private set; }
@@ -688,6 +690,7 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 
     /**
      * This is all the stats owned only by the weapon, not including outer stats (included themselves in the RunData final stats)
+     * Readonly, should not be modified directly, use the OuterStats and TempStats to modify the stats of the weapon
      */
     public StatsData InsideWeaponStats
     {
@@ -788,7 +791,10 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
      */
     public void SetSpritesEnabled(bool spritesEnabled)
 {throw new System.NotImplementedException();}
-    public void UpdateStats()
+    /// <summary>
+    /// Initializes the weapon stats based on the theme colors and level of the weapon.
+    /// </summary>
+    public void InitStats()
 {throw new System.NotImplementedException();}    
     public float GetMaxCooldown()
 {throw new System.NotImplementedException();}
