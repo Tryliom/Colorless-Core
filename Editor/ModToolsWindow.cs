@@ -1,9 +1,15 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
+using Process = System.Diagnostics.Process;
+using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 
 namespace ColorlessOdyssey
 {
@@ -14,6 +20,8 @@ namespace ColorlessOdyssey
 
 		private const string BranchPackageName = "com.tryliom.colorless-core";
 		private const string BranchPlaceholder = "0.7.0";
+		private const string BranchListPrefKey = "ModToolsWindow.BranchList.";
+		private const float BranchButtonWidth = 60f;
 
 		private static readonly string[] PackageNames = { "com.tryliom.colorless-core", "com.tryliom.my-inspector" };
 
@@ -22,6 +30,11 @@ namespace ColorlessOdyssey
 
 		private AddRequest _request;
 		private string _requestPackage;
+
+		private string[] _remoteBranches;
+		private Process _fetch;
+		private Task<string> _fetchOutput;
+		private Task<string> _fetchError;
 
 		[MenuItem("Tools/Colorless Core/Mod Tools", priority = 0)]
 		public static void Open()
@@ -34,6 +47,9 @@ namespace ColorlessOdyssey
 		{
 			EditorApplication.update -= PollRequest;
 
+			_remoteBranches = EditorPrefs.GetString(BranchListPrefKey + BranchPackageName, string.Empty)
+				.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
 			if (_request != null)
 			{
 				EditorApplication.update += PollRequest;
@@ -43,6 +59,7 @@ namespace ColorlessOdyssey
 		private void OnDisable()
 		{
 			EditorApplication.update -= PollRequest;
+			StopFetch();
 		}
 
 		private void OnGUI()
@@ -91,28 +108,7 @@ namespace ColorlessOdyssey
 
 			if (packageName == BranchPackageName)
 			{
-				EditorGUI.BeginChangeCheck();
-
-				var controlName = "ModToolsBranch";
-				var rect = EditorGUILayout.GetControlRect();
-
-				GUI.SetNextControlName(controlName);
-				_branches[index] = EditorGUI.TextField(rect, new GUIContent("Branch", "Empty = the repository's default branch."), _branches[index]);
-
-				if (string.IsNullOrEmpty(_branches[index]) && GUI.GetNameOfFocusedControl() != controlName)
-				{
-					var placeholderRect = new Rect(rect.x + EditorGUIUtility.labelWidth + 2, rect.y, rect.width - EditorGUIUtility.labelWidth - 2, rect.height);
-					var color = GUI.color;
-
-					GUI.color = new Color(1f, 1f, 1f, 0.4f);
-					GUI.Label(placeholderRect, BranchPlaceholder, EditorStyles.label);
-					GUI.color = color;
-				}
-
-				if (EditorGUI.EndChangeCheck())
-				{
-					EditorPrefs.SetString(BranchPrefKey + packageName, _branches[index]);
-				}
+				DrawBranch(index, manifestValue);
 			}
 			else
 			{
@@ -128,6 +124,180 @@ namespace ColorlessOdyssey
 			}
 
 			EditorGUILayout.EndVertical();
+		}
+
+		private void DrawBranch(int index, string manifestValue)
+		{
+			var controlName = "ModToolsBranch";
+
+			EditorGUILayout.BeginHorizontal();
+
+			var rect = EditorGUILayout.GetControlRect();
+
+			EditorGUI.BeginChangeCheck();
+			GUI.SetNextControlName(controlName);
+			_branches[index] = EditorGUI.TextField(rect, new GUIContent("Branch", "Empty = the repository's default branch."), _branches[index]);
+
+			if (EditorGUI.EndChangeCheck())
+			{
+				EditorPrefs.SetString(BranchPrefKey + PackageNames[index], _branches[index]);
+			}
+
+			if (string.IsNullOrEmpty(_branches[index]) && GUI.GetNameOfFocusedControl() != controlName)
+			{
+				var placeholderRect = new Rect(rect.x + EditorGUIUtility.labelWidth + 2, rect.y, rect.width - EditorGUIUtility.labelWidth - 2, rect.height);
+				var color = GUI.color;
+
+				GUI.color = new Color(1f, 1f, 1f, 0.4f);
+				GUI.Label(placeholderRect, BranchPlaceholder, EditorStyles.label);
+				GUI.color = color;
+			}
+
+			using (new EditorGUI.DisabledScope(_remoteBranches.Length == 0))
+			{
+				if (GUILayout.Button("Select", EditorStyles.popup, GUILayout.Width(BranchButtonWidth)))
+				{
+					ShowBranchMenu(index);
+				}
+			}
+
+			using (new EditorGUI.DisabledScope(_fetch != null))
+			{
+				var label = new GUIContent(_fetch != null ? "..." : "Fetch", "Gets the branches of the repository.");
+
+				if (GUILayout.Button(label, GUILayout.Width(BranchButtonWidth)))
+				{
+					FetchBranches(manifestValue);
+				}
+			}
+
+			EditorGUILayout.EndHorizontal();
+		}
+
+		private void ShowBranchMenu(int index)
+		{
+			var menu = new GenericMenu();
+
+			menu.AddItem(new GUIContent("Default branch"), string.IsNullOrEmpty(_branches[index]), () => SelectBranch(index, string.Empty));
+			menu.AddSeparator(string.Empty);
+
+			foreach (var branch in _remoteBranches)
+			{
+				var name = branch;
+
+				// A '/' in the name creates a sub menu
+				menu.AddItem(new GUIContent(name), _branches[index] == name, () => SelectBranch(index, name));
+			}
+
+			menu.ShowAsContext();
+		}
+
+		private void SelectBranch(int index, string branch)
+		{
+			// A focused text field would keep displaying its previous text
+			GUI.FocusControl(null);
+
+			_branches[index] = branch;
+			EditorPrefs.SetString(BranchPrefKey + PackageNames[index], branch);
+			Repaint();
+		}
+
+		/// <summary>Runs "git ls-remote" in the background, the result is read by <see cref="PollFetch"/>.</summary>
+		private void FetchBranches(string manifestValue)
+		{
+			// Git does not know the UPM syntax: "git+" prefix, "?path=" query and "#revision" fragment
+			var url = StripFragment(manifestValue);
+			var query = url.IndexOf('?');
+
+			if (query >= 0)
+			{
+				url = url[..query];
+			}
+
+			if (url.StartsWith("git+", StringComparison.Ordinal))
+			{
+				url = url["git+".Length..];
+			}
+
+			var startInfo = new ProcessStartInfo("git", $"ls-remote --heads \"{url}\"")
+			{
+				UseShellExecute = false,
+				CreateNoWindow = true,
+				RedirectStandardOutput = true,
+				RedirectStandardError = true
+			};
+
+			// Fails instead of waiting for credentials in a hidden terminal
+			startInfo.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0";
+
+			try
+			{
+				_fetch = Process.Start(startInfo);
+			}
+			catch (Exception exception)
+			{
+				Debug.LogError($"[ModTools] Could not start git. Is it installed and in PATH?\n{exception.Message}");
+
+				return;
+			}
+
+			_fetchOutput = _fetch!.StandardOutput.ReadToEndAsync();
+			_fetchError = _fetch.StandardError.ReadToEndAsync();
+			EditorApplication.update += PollFetch;
+		}
+
+		private void PollFetch()
+		{
+			if (!_fetch.HasExited || !_fetchOutput.IsCompleted || !_fetchError.IsCompleted)
+			{
+				return;
+			}
+
+			if (_fetch.ExitCode != 0)
+			{
+				Debug.LogError($"[ModTools] Could not get the branches: {_fetchError.Result}");
+			}
+			else
+			{
+				_remoteBranches = ParseBranches(_fetchOutput.Result);
+				EditorPrefs.SetString(BranchListPrefKey + BranchPackageName, string.Join("\n", _remoteBranches));
+			}
+
+			StopFetch();
+			Repaint();
+		}
+
+		private void StopFetch()
+		{
+			EditorApplication.update -= PollFetch;
+
+			if (_fetch == null)
+			{
+				return;
+			}
+
+			if (!_fetch.HasExited)
+			{
+				_fetch.Kill();
+			}
+
+			_fetch.Dispose();
+			_fetch = null;
+		}
+
+		/// <summary>Reads the lines formatted as "hash	refs/heads/name".</summary>
+		private static string[] ParseBranches(string output)
+		{
+			var branches = new List<string>();
+
+			foreach (Match match in Regex.Matches(output, "refs/heads/(\\S+)"))
+			{
+				branches.Add(match.Groups[1].Value);
+			}
+
+			branches.Sort(StringComparer.OrdinalIgnoreCase);
+
+			return branches.ToArray();
 		}
 
 		private void UpdatePackage(string packageName, string manifestValue, string branch)
