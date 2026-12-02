@@ -183,6 +183,7 @@ namespace ColorlessOdyssey
         public static ProjectileId HelibladeBlue = new("heliblade_blue");
         public static ProjectileId HelibladeRed = new("heliblade_red");
         public static ProjectileId FireOrb = new("fire_orb");
+        public static ProjectileId Shard = new("shard");
     }
 
     /// <summary>

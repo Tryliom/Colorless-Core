@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
@@ -10,11 +11,12 @@ using UnityEngine;
 using Debug = UnityEngine.Debug;
 
 /// <summary>
-/// Editor utility that exports a character from an Aseprite file into two sprite sheets
-/// using the Aseprite command line:
-/// - "-placeholder": only the "Placeholder" layer
-/// - "-handle": only the "Handle" layer
-/// - "": all layers except those two.
+/// Editor utility that exports a character from Aseprite files into sprite sheets using the Aseprite command line.
+/// Two kinds of files are supported, named "&lt;character&gt;-&lt;action&gt;-&lt;part&gt;&lt;direction&gt;":
+/// - Body and legs (part "body" or "legs"): one sheet with every visible layer,
+///   "fireman-idle-body1" gives "body/idle-body1.png".
+/// - Hands (any other part, which is the attack type followed by "l" or "r"): one sheet per layer HANDLE_START,
+///   HANDLE_END and PLACEHOLDER, "fireman-attack-daggerl1" gives "dagger/attack-handl1-start.png", "-end" and "-placeholder".
 /// All PNGs get the TextureImportPresetApplier settings, in Multiple mode sliced 64x64.
 /// </summary>
 public static class AsepriteCharacterExporter
@@ -22,8 +24,10 @@ public static class AsepriteCharacterExporter
     private const string AsepritePathKey = "AsepriteCharacterExporter.AsepritePath";
     private const string DefaultAsepritePath = @"C:\Program Files (x86)\Steam\steamapps\common\Aseprite\Aseprite.exe";
     private const int CellSize = 64;
-    private const string PlaceholderLayer = "Placeholder";
-    private const string HandleLayer = "Handle";
+    private const string PlaceholderLayer = "PLACEHOLDER";
+    private const string HandleStartLayer = "HANDLE_START";
+    private const string HandleEndLayer = "HANDLE_END";
+    private const string BodyFolder = "body";
 
     // -------------------------------------------------------------------------
     // Menu items
@@ -117,59 +121,75 @@ public static class AsepriteCharacterExporter
             return;
         }
 
-        // Expected name format: "<character>-<action>-<variant><digits>", e.g. "fireman-attack-light3"
-        // gives the sub-folder "light" and the file name "attack3". Other names fall back to the source name.
-        var outputDirectory = directory;
-        var outputName = baseName;
         var parts = baseName.Split('-');
 
-        if (parts.Length >= 3)
+        if (parts.Length < 3)
         {
-            var variant = Regex.Replace(parts[2], @"\d", string.Empty);
-            var digits = Regex.Replace(parts[2], @"\D", string.Empty);
+            Debug.LogError($"Unexpected name '{baseName}', expected '<character>-<action>-<part><direction>'.");
 
-            outputDirectory = $"{directory}/{variant}";
-            outputName = parts[1] + digits;
-
-            Directory.CreateDirectory(outputDirectory);
+            return;
         }
 
-        var placeholderPath = $"{outputDirectory}/{outputName}-placeholder.png".Replace('\\', '/');
-        var handlePath = $"{outputDirectory}/{outputName}-handle.png".Replace('\\', '/');
-        var layersPath = $"{outputDirectory}/{outputName}.png".Replace('\\', '/');
+        var action = parts[1].ToLowerInvariant();
+        var part = parts[2].ToLowerInvariant();
+        var bodyMatch = Regex.Match(part, @"^(?<part>body|legs)(?<direction>\d*)$");
         var exportedPaths = new List<string>();
 
-        // Export 1: only the "Placeholder" layer.
-        if (layers.Contains(PlaceholderLayer))
+        if (bodyMatch.Success)
         {
-            var placeholderArgs = $"-b --layer \"{PlaceholderLayer}\" \"{fullSource}\" --sheet \"{Path.GetFullPath(placeholderPath)}\" --sheet-type horizontal";
+            var outputDirectory = CreateOutputDirectory(directory, BodyFolder);
+            var sheetPath = $"{outputDirectory}/{action}-{bodyMatch.Groups["part"].Value}{bodyMatch.Groups["direction"].Value}.png";
 
-            RunAseprite(asepriteExe, placeholderArgs);
-            exportedPaths.Add(placeholderPath);
+            // Hidden layers (references) are not exported by Aseprite, the hands layers are excluded in case there are some.
+            var ignoredLayers = new StringBuilder();
+
+            foreach (var layerName in new[] { PlaceholderLayer, HandleStartLayer, HandleEndLayer })
+            {
+                var layer = FindLayer(layers, layerName);
+
+                if (layer != null)
+                {
+                    ignoredLayers.Append($" --ignore-layer \"{layer}\"");
+                }
+            }
+
+            ExportSheet(asepriteExe, $"-b{ignoredLayers} \"{fullSource}\"", sheetPath, exportedPaths);
         }
         else
         {
-            Debug.LogWarning($"Layer '{PlaceholderLayer}' not found in {assetPath}.");
+            var handMatch = Regex.Match(part, @"^(?<type>.+?)(?<hand>[lr])(?<direction>\d*)$");
+
+            if (!handMatch.Success)
+            {
+                Debug.LogError($"Unexpected part '{part}' in {assetPath}: expected 'body', 'legs' or '<attackType><l|r>'.");
+
+                return;
+            }
+
+            var startLayer = FindLayer(layers, HandleStartLayer);
+            var endLayer = FindLayer(layers, HandleEndLayer);
+
+            if (startLayer == null || endLayer == null)
+            {
+                Debug.LogError($"Layers '{HandleStartLayer}' and '{HandleEndLayer}' are both required in {assetPath}, nothing was exported.");
+
+                return;
+            }
+
+            var outputDirectory = CreateOutputDirectory(directory, handMatch.Groups["type"].Value);
+            var outputName = $"{outputDirectory}/{action}-hand{handMatch.Groups["hand"].Value}{handMatch.Groups["direction"].Value}";
+
+            ExportSheet(asepriteExe, $"-b --layer \"{startLayer}\" \"{fullSource}\"", $"{outputName}-start.png", exportedPaths);
+            ExportSheet(asepriteExe, $"-b --layer \"{endLayer}\" \"{fullSource}\"", $"{outputName}-end.png", exportedPaths);
+
+            // Optional: a hand without weapon has no placeholder.
+            var placeholderLayer = FindLayer(layers, PlaceholderLayer);
+
+            if (placeholderLayer != null)
+            {
+                ExportSheet(asepriteExe, $"-b --layer \"{placeholderLayer}\" \"{fullSource}\"", $"{outputName}-placeholder.png", exportedPaths);
+            }
         }
-
-        // Export 2: only the "Handle" layer.
-        if (layers.Contains(HandleLayer))
-        {
-            var handleArgs = $"-b --layer \"{HandleLayer}\" \"{fullSource}\" --sheet \"{Path.GetFullPath(handlePath)}\" --sheet-type horizontal";
-
-            RunAseprite(asepriteExe, handleArgs);
-            exportedPaths.Add(handlePath);
-        }
-        else
-        {
-            Debug.LogWarning($"Layer '{HandleLayer}' not found in {assetPath}.");
-        }
-
-        // Export 3: every layer except "Placeholder" and "Handle".
-        var layersArgs = $"-b --ignore-layer \"{PlaceholderLayer}\" --ignore-layer \"{HandleLayer}\" \"{fullSource}\" --sheet \"{Path.GetFullPath(layersPath)}\" --sheet-type horizontal";
-
-        RunAseprite(asepriteExe, layersArgs);
-        exportedPaths.Add(layersPath);
 
         foreach (var path in exportedPaths)
         {
@@ -180,6 +200,37 @@ public static class AsepriteCharacterExporter
         {
             ApplyMultipleSlicedPreset(path);
         }
+    }
+
+    private static string CreateOutputDirectory(string sourceDirectory, string folderName)
+    {
+        var outputDirectory = $"{sourceDirectory}/{folderName}".Replace('\\', '/');
+
+        Directory.CreateDirectory(outputDirectory);
+
+        return outputDirectory;
+    }
+
+    private static void ExportSheet(string exe, string arguments, string sheetPath, List<string> exportedPaths)
+    {
+        RunAseprite(exe, $"{arguments} --sheet \"{Path.GetFullPath(sheetPath)}\" --sheet-type horizontal");
+        exportedPaths.Add(sheetPath);
+    }
+
+    /// <summary>
+    /// Returns the layer as named in the file (the case is ignored), or null when missing.
+    /// </summary>
+    private static string FindLayer(List<string> layers, string layerName)
+    {
+        foreach (var layer in layers)
+        {
+            if (string.Equals(layer, layerName, StringComparison.OrdinalIgnoreCase))
+            {
+                return layer;
+            }
+        }
+
+        return null;
     }
 
     private static List<string> ListLayers(string exe, string source)
