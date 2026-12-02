@@ -394,6 +394,7 @@ namespace ColorlessOdyssey
 
 			_newKey = string.Empty;
 			_search = string.Empty;
+			_sortMode = SortMode.TableOrder;
 			_pendingScrollKeyId = entry.Id;
 			GUI.FocusControl(null);
 			RebuildRows();
@@ -549,12 +550,13 @@ namespace ColorlessOdyssey
 			{
 				GUILayout.Label("New key", EditorStyles.miniLabel, GUILayout.Width(55f));
 
-				GUI.SetNextControlName("NewKeyField");
-				_newKey = EditorGUILayout.TextField(_newKey, EditorStyles.toolbarTextField);
-
+				// Checked before drawing the field, as the text field consumes the Enter key event
 				var submit = Event.current.type == EventType.KeyDown
 				             && (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter)
 				             && GUI.GetNameOfFocusedControl() == "NewKeyField";
+
+				GUI.SetNextControlName("NewKeyField");
+				_newKey = EditorGUILayout.TextField(_newKey, EditorStyles.toolbarTextField);
 
 				using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(_newKey)))
 				{
