@@ -2,7 +2,11 @@
   "name": "ColorlessCore",
   "rootNamespace": "ColorlessOdyssey",
   "references": [
-    "MyInspector"
+    "MyInspector",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.Localization",
+    "Unity.Localization.Editor"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

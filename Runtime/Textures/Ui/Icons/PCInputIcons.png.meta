@@ -1,0 +1,1442 @@
+fileFormatVersion: 2
+guid: 529cc06e94d24d54d87edf69415549f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1502963455811232709
+    second: PCInputIcons_0
+  - first:
+      213: -5775309580526726958
+    second: PCInputIcons_1
+  - first:
+      213: 5830996727011594058
+    second: PCInputIcons_2
+  - first:
+      213: -8657342954237759145
+    second: PCInputIcons_3
+  - first:
+      213: -1013160237749255409
+    second: PCInputIcons_4
+  - first:
+      213: -616488246387781721
+    second: PCInputIcons_5
+  - first:
+      213: 6835331814405504312
+    second: PCInputIcons_6
+  - first:
+      213: -6759591668036757833
+    second: PCInputIcons_7
+  - first:
+      213: 1543281589064355622
+    second: PCInputIcons_8
+  - first:
+      213: 2618876413983668188
+    second: PCInputIcons_9
+  - first:
+      213: -147076753262771506
+    second: PCInputIcons_10
+  - first:
+      213: 7130485294188176376
+    second: PCInputIcons_11
+  - first:
+      213: -7376332186154518740
+    second: PCInputIcons_12
+  - first:
+      213: 4202141096385953078
+    second: PCInputIcons_13
+  - first:
+      213: 4076400533707946326
+    second: PCInputIcons_14
+  - first:
+      213: -1618255183706385505
+    second: PCInputIcons_15
+  - first:
+      213: -6655785022768513585
+    second: PCInputIcons_16
+  - first:
+      213: 4458289765442824854
+    second: PCInputIcons_17
+  - first:
+      213: 9101441044897369406
+    second: PCInputIcons_18
+  - first:
+      213: -7839095000580371838
+    second: PCInputIcons_19
+  - first:
+      213: 4747290585866526275
+    second: PCInputIcons_20
+  - first:
+      213: 1756935438189825109
+    second: PCInputIcons_21
+  - first:
+      213: -2869114824967925177
+    second: PCInputIcons_22
+  - first:
+      213: 5245824378284614195
+    second: PCInputIcons_23
+  - first:
+      213: -4416947363013572768
+    second: PCInputIcons_24
+  - first:
+      213: -6193034141224719089
+    second: PCInputIcons_25
+  - first:
+      213: 6031031896429801226
+    second: PCInputIcons_26
+  - first:
+      213: 1288244637765094484
+    second: PCInputIcons_27
+  - first:
+      213: 184036307063240710
+    second: PCInputIcons_28
+  - first:
+      213: 3644624832912166903
+    second: PCInputIcons_29
+  - first:
+      213: 5433410822995493664
+    second: PCInputIcons_30
+  - first:
+      213: -8623503743830099572
+    second: PCInputIcons_31
+  - first:
+      213: 1555620985661491962
+    second: PCInputIcons_32
+  - first:
+      213: 2947365564348571401
+    second: PCInputIcons_33
+  - first:
+      213: -576827552275675718
+    second: PCInputIcons_34
+  - first:
+      213: 5000538723886264479
+    second: PCInputIcons_35
+  - first:
+      213: -1567248513853485758
+    second: PCInputIcons_36
+  - first:
+      213: 5884561778727065386
+    second: PCInputIcons_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 33
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Windows Store Apps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PCInputIcons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1749
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3a50ecc499bd410800000000000000
+      internalID: 1502963455811232709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1716
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d05bc0198af9dfa0800000000000000
+      internalID: -5775309580526726958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1683
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fcdf711acdbe050800000000000000
+      internalID: 5830996727011594058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1650
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7517de1a370fad780800000000000000
+      internalID: -8657342954237759145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1617
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03c768b12880f1f0800000000000000
+      internalID: -1013160237749255409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1584
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af4ad9c43bc177f0800000000000000
+      internalID: -616488246387781721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1551
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83df09fe11afbde50800000000000000
+      internalID: 6835331814405504312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1518
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b69af7113b1132a0800000000000000
+      internalID: -6759591668036757833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1485
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62fc498bd66da6510800000000000000
+      internalID: 1543281589064355622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1452
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7352e193e185420800000000000000
+      internalID: 2618876413983668188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1419
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec20e0fd87a75fdf0800000000000000
+      internalID: -147076753262771506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1386
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3ab3c989294f260800000000000000
+      internalID: 7130485294188176376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1353
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27bafa45f002a990800000000000000
+      internalID: -7376332186154518740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1320
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63db7223011015a30800000000000000
+      internalID: 4202141096385953078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1287
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659ffdd00b8429830800000000000000
+      internalID: 4076400533707946326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1254
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f931f3bfb7dca89e0800000000000000
+      internalID: -1618255183706385505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1221
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd748029c6e1a3a0800000000000000
+      internalID: -6655785022768513585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1188
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69aaafeabe60fdd30800000000000000
+      internalID: 4458289765442824854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1155
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d8449a860de4e70800000000000000
+      internalID: 9101441044897369406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1122
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28acdd951a0f53390800000000000000
+      internalID: -7839095000580371838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1089
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e5128b2a3c1e140800000000000000
+      internalID: 4747290585866526275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1056
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c899ee873e16810800000000000000
+      internalID: 1756935438189825109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1023
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742daf5944bde28d0800000000000000
+      internalID: -2869114824967925177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 990
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3322dbd7a79ecc840800000000000000
+      internalID: 5245824378284614195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 957
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0674afb76c9d3b2c0800000000000000
+      internalID: -4416947363013572768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 924
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d2f6ab24ced0aa0800000000000000
+      internalID: -6193034141224719089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 891
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0fafb75e8782b350800000000000000
+      internalID: 6031031896429801226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 858
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c4ac13ca3c0e110800000000000000
+      internalID: 1288244637765094484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 825
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6087744db04dd8200800000000000000
+      internalID: 184036307063240710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 792
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff0c49b9fe449230800000000000000
+      internalID: 3644624832912166903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 759
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023c8672b5a576b40800000000000000
+      internalID: 5433410822995493664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 726
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8971c5c809235880800000000000000
+      internalID: -8623503743830099572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 693
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa0f7f5b0da69510800000000000000
+      internalID: 1555620985661491962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f173e6d5527e820800000000000000
+      internalID: 2947365564348571401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab543f9b562bef7f0800000000000000
+      internalID: -576827552275675718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 594
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9073d2b97b756540800000000000000
+      internalID: 5000538723886264479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 561
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d0101c7c3004ae0800000000000000
+      internalID: -1567248513853485758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a271edf82c92aa150800000000000000
+      internalID: 5884561778727065386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 495
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b44663f80df7dc843b947154f76f4a30
+      internalID: 323104735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 462
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ad77c5265ba4946ac77e6627477d39
+      internalID: 2037842829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 429
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa5c753c69387f4e9862c78a1cee0f9
+      internalID: 125143212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 396
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8acb61b3b5949b94a8de9eae16e235a2
+      internalID: -460686216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 363
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7422b687ae0458439874cdfd6cf2066
+      internalID: 1748450347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45c212810a5164f4196b673fca7ad9fc
+      internalID: 1948013165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 297
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391510e858023f54d89ceab740312d5c
+      internalID: 1218387999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caef297770b53f344a76099c1a2e4b5b
+      internalID: 460470974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d6f61bf03fcac429a246cccfcd7b75
+      internalID: -268396022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 198
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb45311a57777d745bdf2e265d0862fd
+      internalID: -397338198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c368c281a673fb428aa265f33388457
+      internalID: -476914039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b24d9dedfc79d4ea163c58d9462ec9
+      internalID: -1579114650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 99
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50b1358e7cfe3654eaae22362995f5bc
+      internalID: -2040461582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a27fa93a72195144598e571e90f0996e
+      internalID: -1360493235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85757d63d712a3b4fbd828d64d284a87
+      internalID: 1629605298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PCInputIcons_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da4551c01fb4ae44c9f334e38671c201
+      internalID: 1321894300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 24942b18439421246b15faf9f03a1e0d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PCInputIcons_0: 1502963455811232709
+      PCInputIcons_1: -5775309580526726958
+      PCInputIcons_10: -147076753262771506
+      PCInputIcons_11: 7130485294188176376
+      PCInputIcons_12: -7376332186154518740
+      PCInputIcons_13: 4202141096385953078
+      PCInputIcons_14: 4076400533707946326
+      PCInputIcons_15: -1618255183706385505
+      PCInputIcons_16: -6655785022768513585
+      PCInputIcons_17: 4458289765442824854
+      PCInputIcons_18: 9101441044897369406
+      PCInputIcons_19: -7839095000580371838
+      PCInputIcons_2: 5830996727011594058
+      PCInputIcons_20: 4747290585866526275
+      PCInputIcons_21: 1756935438189825109
+      PCInputIcons_22: -2869114824967925177
+      PCInputIcons_23: 5245824378284614195
+      PCInputIcons_24: -4416947363013572768
+      PCInputIcons_25: -6193034141224719089
+      PCInputIcons_26: 6031031896429801226
+      PCInputIcons_27: 1288244637765094484
+      PCInputIcons_28: 184036307063240710
+      PCInputIcons_29: 3644624832912166903
+      PCInputIcons_3: -8657342954237759145
+      PCInputIcons_30: 5433410822995493664
+      PCInputIcons_31: -8623503743830099572
+      PCInputIcons_32: 1555620985661491962
+      PCInputIcons_33: 2947365564348571401
+      PCInputIcons_34: -576827552275675718
+      PCInputIcons_35: 5000538723886264479
+      PCInputIcons_36: -1567248513853485758
+      PCInputIcons_37: 5884561778727065386
+      PCInputIcons_38: 323104735
+      PCInputIcons_39: 2037842829
+      PCInputIcons_4: -1013160237749255409
+      PCInputIcons_40: 125143212
+      PCInputIcons_41: -460686216
+      PCInputIcons_42: 1748450347
+      PCInputIcons_43: 1948013165
+      PCInputIcons_44: 1218387999
+      PCInputIcons_45: 460470974
+      PCInputIcons_46: -268396022
+      PCInputIcons_47: -397338198
+      PCInputIcons_48: -476914039
+      PCInputIcons_49: -1579114650
+      PCInputIcons_5: -616488246387781721
+      PCInputIcons_50: -2040461582
+      PCInputIcons_51: -1360493235
+      PCInputIcons_52: 1629605298
+      PCInputIcons_53: 1321894300
+      PCInputIcons_6: 6835331814405504312
+      PCInputIcons_7: -6759591668036757833
+      PCInputIcons_8: 1543281589064355622
+      PCInputIcons_9: 2618876413983668188
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
