@@ -27,6 +27,7 @@ MonoBehaviour:
   TogglePrefab: {fileID: 3199238994665848628, guid: 8f8d57c7a873297428844bbf9efdc377, type: 3}
   SliderPrefab: {fileID: 3725967313419402208, guid: 8eba18f14a1f9704c9b47828f9519a89, type: 3}
   DropdownPrefab: {fileID: 48912768802382476, guid: 65ccd931f09e24c4e9672a03c4ec0d72, type: 3}
+  SearchPrefab: {fileID: 7970911948727136880, guid: 8ef5ef4bad04c154dad03946c59241ce, type: 3}
   SeparatorPrefab: {fileID: 838843010401100461, guid: b178e7e71cc44d2408c348be79b3df43, type: 3}
   ImagePrefab: {fileID: 6772094174710727275, guid: b5508718badcd8f4b9e21d0d4f5db3c9, type: 3}
   CustomPrefab: {fileID: 2739047266687277470, guid: d4ecbf7061296ba458dc3d562faedfab, type: 3}

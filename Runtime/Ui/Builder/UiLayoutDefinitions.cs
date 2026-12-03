@@ -129,6 +129,9 @@ public class UiSectionDefinition
     [Tooltip("Vertical window: the section stays at the top, outside of the scrolled sections (e.g. tabs). " +
              "Horizontal window: the section is placed below the columns, using the full width (e.g. a centered back button)")]
     public bool Sticky;
+    [Tooltip("Horizontal window: the sticky section is placed above the columns instead of below them (e.g. tabs)")]
+    [ShowIf(nameof(Sticky))]
+    public bool StickyTop;
     [UiSectionLink]
     [Tooltip("Displayed only with this section (e.g. a block with another layout continuing a tab section)")]
     public string VisibleWith;
@@ -161,6 +164,14 @@ public class UiSectionDefinition
     public bool Staggered;
     [Tooltip("Space between the elements")]
     public float Spacing = 10f;
+    [Tooltip("Default width in pixels of the elements (e.g. same width for all the buttons of a horizontal section). " +
+             "0 = width of each element. An element with its own width (button size) keeps it")]
+    [Min(0f)]
+    public float ElementWidth;
+    [Tooltip("Default height in pixels of the elements (e.g. a line of tabs). " +
+             "0 = height of each element. An element with its own height (Height, button size, auto height label) keeps it")]
+    [Min(0f)]
+    public float ElementHeight;
     [Tooltip("The element type is chosen when adding an element")]
     [SerializeReference, ListDrawerSettings(ShowFoldout = true)]
     public List<UiElementDefinition> Elements = new ();
@@ -245,6 +256,8 @@ public class UiLabelDefinition : UiElementDefinition
     public TMPro.TMP_SpriteAsset SpriteAsset;
     [Tooltip("Horizontal alignment of the text. Prefab = alignment of the label prefab")]
     public UiLabelAlignment Alignment;
+    [Tooltip("Horizontal section: alone on its line, using the full width (e.g. a description followed by buttons)")]
+    public bool FullLine;
 
     public override string TypeName => "Label";
     public override UiElement GetPrefab(InterfaceData data) => data.LabelPrefab;
@@ -410,4 +423,17 @@ public class UiDropdownDefinition : UiElementDefinition
 
     public override string TypeName => "Dropdown";
     public override UiElement GetPrefab(InterfaceData data) => data.DropdownPrefab;
+}
+
+[Serializable, TypeLabel("Search")]
+public class UiSearchDefinition : UiElementDefinition
+{
+    [Tooltip("Text displayed while the field is empty")]
+    public UiText Placeholder = new ();
+    [Tooltip("Maximum number of characters. 0 = unlimited")]
+    [Min(0)]
+    public int CharacterLimit = 32;
+
+    public override string TypeName => "Search";
+    public override UiElement GetPrefab(InterfaceData data) => data.SearchPrefab;
 }

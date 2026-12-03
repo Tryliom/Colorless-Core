@@ -23,6 +23,11 @@ public abstract class UiElement : MonoBehaviour
     public RectTransform RectTransform => (RectTransform) transform;
 
     /// <summary>
+    /// Text of the label, null when the element has none (e.g. to change its sprite asset).
+    /// </summary>
+    public TextMeshProUGUI Label => _label;
+
+    /// <summary>
     /// Object placed in the layout of the section: the margin parent when the element has a margin, else the element.
     /// </summary>
     public RectTransform LayoutRoot => _margin ? _margin.RectTransform : RectTransform;
@@ -92,6 +97,27 @@ public abstract class UiElement : MonoBehaviour
 
         layoutElement.preferredHeight = height;
         layoutElement.minHeight = height;
+    }
+
+    /// <summary>
+    /// Overrides the preferred width of the element. A value &lt;= 0 keeps the prefab width.
+    /// </summary>
+    public virtual void SetWidth(float width)
+    {
+        if (width <= 0f)
+        {
+            return;
+        }
+
+        var layoutElement = GetComponent<LayoutElement>();
+
+        if (!layoutElement)
+        {
+            layoutElement = gameObject.AddComponent<LayoutElement>();
+        }
+
+        layoutElement.preferredWidth = width;
+        layoutElement.minWidth = width;
     }
 
     /// <summary>

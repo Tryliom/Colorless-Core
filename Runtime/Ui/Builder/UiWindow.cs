@@ -29,9 +29,12 @@ public class UiWindow : MonoBehaviour
     private UiWindowFrame _frame;
     private RectTransform _container;
     private RectTransform _stickyContainer;
+    private RectTransform _stickyTopContainer;
     private RectTransform _bottomContainer;
     private UiTextTarget _titleTarget;
     private bool _isBuilt;
+    private RectTransform _rootCanvasRect;
+    private Vector2 _lastCanvasSize;
 
     public UiWindowLayout Layout => _layout;
     public UiWindowFrame Frame => _frame;
@@ -51,12 +54,53 @@ public class UiWindow : MonoBehaviour
         _titleTarget?.Release();
     }
 
-    private void OnRectTransformDimensionsChange()
+    private void OnEnable()
     {
-        // Keeps preset sizes proportional to the canvas (Fill and Custom do not need it)
-        if (_frame && _layout.SizeMode != UiWindowSize.Custom && _layout.SizeMode != UiWindowSize.Fill)
+        // The canvas may have been resized while the window was disabled
+        if (_frame && IsRelativeToCanvas())
         {
             ApplySize();
+        }
+    }
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (_frame && IsRelativeToCanvas())
+        {
+            ApplySize();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        // The window object is not always stretched in the canvas, so its own dimensions do not follow a canvas resize
+        if (!_frame || !IsRelativeToCanvas())
+        {
+            return;
+        }
+
+        var canvasRect = GetRootCanvasRect();
+
+        if (canvasRect && canvasRect.rect.size != _lastCanvasSize)
+        {
+            ApplySize();
+        }
+    }
+
+    /// <summary>
+    /// True when the size of the window is a fraction of the canvas: preset sizes, or a custom size between 0 and 1 on an axis.
+    /// Fill windows follow their parent with their anchors.
+    /// </summary>
+    private bool IsRelativeToCanvas()
+    {
+        switch (_layout.SizeMode)
+        {
+            case UiWindowSize.Fill:
+                return false;
+            case UiWindowSize.Custom:
+                return _layout.Size.x is > 0f and <= 1f || _layout.Size.y is > 0f and <= 1f;
+            default:
+                return true;
         }
     }
 
@@ -133,7 +177,7 @@ public class UiWindow : MonoBehaviour
 
         foreach (var sectionDefinition in _layout.Sections)
         {
-            var section = AddSection(null, 0f, sectionDefinition.Sticky, sectionDefinition.Theme);
+            var section = AddSection(null, 0f, sectionDefinition.Sticky, sectionDefinition.Theme, sectionDefinition.StickyTop);
 
             if (section)
             {
@@ -179,6 +223,7 @@ public class UiWindow : MonoBehaviour
         _linkedButtons.Clear();
         _container = null;
         _stickyContainer = null;
+        _stickyTopContainer = null;
         _bottomContainer = null;
         _frame = null;
 
@@ -255,8 +300,10 @@ public class UiWindow : MonoBehaviour
 
     /// <summary>
     /// Adds an empty section at the end of the window, with the prefabs of <paramref name="theme"/> (empty = theme of the window).
+    /// A sticky section of a horizontal window is placed below the columns, or above them with <paramref name="stickyTop"/>.
     /// </summary>
-    public UiSection AddSection(UiText title = null, float preferredSize = 0f, bool sticky = false, string theme = null)
+    public UiSection AddSection(UiText title = null, float preferredSize = 0f, bool sticky = false, string theme = null,
+        bool stickyTop = false)
     {
         var data = InterfaceData.Asset;
         var sectionTheme = string.IsNullOrEmpty(theme) ? _layout.Theme : theme;
@@ -269,7 +316,7 @@ public class UiWindow : MonoBehaviour
             return null;
         }
 
-        var container = sticky ? GetStickyContainer() : GetContainer();
+        var container = !sticky ? GetContainer() : stickyTop ? GetStickyTopContainer() : GetStickyContainer();
 
         if (!container)
         {
@@ -661,11 +708,13 @@ public class UiWindow : MonoBehaviour
     /// </summary>
     private Vector2 GetCanvasSize()
     {
-        var canvas = GetComponentInParent<Canvas>(true);
+        var canvasRect = GetRootCanvasRect();
 
-        if (canvas)
+        if (canvasRect)
         {
-            var size = ((RectTransform) canvas.rootCanvas.transform).rect.size;
+            var size = canvasRect.rect.size;
+
+            _lastCanvasSize = size;
 
             if (size.x > 0f && size.y > 0f)
             {
@@ -674,6 +723,23 @@ public class UiWindow : MonoBehaviour
         }
 
         return InterfaceData.Asset ? InterfaceData.Asset.ReferenceResolution : new Vector2(1920f, 1080f);
+    }
+
+    /// <summary>
+    /// Rect of the root canvas, cached (searched again when the window is moved to another canvas).
+    /// </summary>
+    private RectTransform GetRootCanvasRect()
+    {
+        if (_rootCanvasRect && transform.IsChildOf(_rootCanvasRect))
+        {
+            return _rootCanvasRect;
+        }
+
+        var canvas = GetComponentInParent<Canvas>(true);
+
+        _rootCanvasRect = canvas ? (RectTransform) canvas.rootCanvas.transform : null;
+
+        return _rootCanvasRect;
     }
 
     /// <summary>
@@ -791,20 +857,52 @@ public class UiWindow : MonoBehaviour
         scrolledLayout.preferredHeight = 0f;
         scrolledLayout.flexibleHeight = 1f;
 
-        var stickyObject = new GameObject("Sticky Sections", typeof(RectTransform));
-        var stickyGroup = stickyObject.AddComponent<VerticalLayoutGroup>();
+        _stickyContainer = CreateStickyGroup("Sticky Sections", _layout.Direction == UiSectionsDirection.Vertical);
 
-        _stickyContainer = (RectTransform) stickyObject.transform;
-        _stickyContainer.SetParent(sectionsRoot, false);
+        return _stickyContainer;
+    }
 
-        if (_layout.Direction == UiSectionsDirection.Vertical)
+    /// <summary>
+    /// Returns the container of the sticky sections placed above the columns of a horizontal window
+    /// (the sticky container of a vertical window is already above the scrolled sections).
+    /// </summary>
+    private RectTransform GetStickyTopContainer()
+    {
+        var stickyContainer = GetStickyContainer();
+
+        if (_layout.Direction == UiSectionsDirection.Vertical || !stickyContainer || stickyContainer == _container)
         {
-            _stickyContainer.SetAsFirstSibling();
+            return stickyContainer;
+        }
+
+        if (!_stickyTopContainer)
+        {
+            _stickyTopContainer = CreateStickyGroup("Sticky Top Sections", true);
+        }
+
+        return _stickyTopContainer;
+    }
+
+    /// <summary>
+    /// Vertical group of sticky sections in the sections root, before (<paramref name="first"/>) or after the other children.
+    /// </summary>
+    private RectTransform CreateStickyGroup(string name, bool first)
+    {
+        var stickyObject = new GameObject(name, typeof(RectTransform));
+        var stickyGroup = stickyObject.AddComponent<VerticalLayoutGroup>();
+        var stickyContainer = (RectTransform) stickyObject.transform;
+
+        stickyContainer.SetParent(_frame.SectionsRoot, false);
+
+        if (first)
+        {
+            stickyContainer.SetAsFirstSibling();
         }
         else
         {
-            _stickyContainer.SetAsLastSibling();
+            stickyContainer.SetAsLastSibling();
         }
+
         stickyGroup.spacing = _layout.Spacing;
         stickyGroup.childControlWidth = true;
         stickyGroup.childControlHeight = true;
@@ -818,7 +916,7 @@ public class UiWindow : MonoBehaviour
         }
 #endif
 
-        return _stickyContainer;
+        return stickyContainer;
     }
 
     /// <summary>

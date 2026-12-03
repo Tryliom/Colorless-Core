@@ -4,9 +4,11 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Simple text element. With the auto height, its height follows the text (multi-line texts).
+/// In a horizontal section, it can be alone on its line (e.g. a description followed by buttons).
 /// </summary>
-public class UiLabelElement : UiElement
+public class UiLabelElement : UiElement, IUiFlowItem
 {
+    private bool _isFullLine;
     private bool _hasDefaults;
     private bool _defaultAutoSize;
     private float _defaultFontSize;
@@ -16,9 +18,22 @@ public class UiLabelElement : UiElement
     private bool _hasDefaultAlignment;
     private HorizontalAlignmentOptions _defaultAlignment;
 
+    public bool IsFullLine => _isFullLine;
+    public bool FillsLineHeight => false;
+
     public void SetText(UiText text)
     {
         SetLabel(text);
+    }
+
+    /// <summary>
+    /// Horizontal section: alone on its line, using the full width.
+    /// </summary>
+    public UiLabelElement SetFullLine(bool fullLine)
+    {
+        _isFullLine = fullLine;
+
+        return this;
     }
 
     /// <summary>
@@ -107,6 +122,7 @@ public class UiLabelElement : UiElement
         {
             SetAutoHeight(labelDefinition.AutoHeight);
             SetAlignment(labelDefinition.Alignment);
+            SetFullLine(labelDefinition.FullLine);
 
             if (labelDefinition.SpriteAsset && _label)
             {

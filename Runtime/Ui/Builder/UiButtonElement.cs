@@ -21,6 +21,7 @@ public class UiButtonElement : UiElement
     private UnityEvent _definitionEvent;
     private bool _isListening;
     private UiButtonTextPosition _textPosition;
+    private float _iconPadding = IconPadding;
     private UiHoldRepeat _holdRepeat;
 
     public Button Button => _button;
@@ -149,6 +150,17 @@ public class UiButtonElement : UiElement
         return this;
     }
 
+    /// <summary>
+    /// Space between the icon and the edges of its area, a larger value making the icon smaller.
+    /// </summary>
+    public UiButtonElement SetIconPadding(float padding)
+    {
+        _iconPadding = padding;
+        UpdateContentLayout();
+
+        return this;
+    }
+
     protected override void OnLabelChanged()
     {
         UpdateContentLayout();
@@ -203,14 +215,25 @@ public class UiButtonElement : UiElement
             SetAnchors(iconRect, TextRatio, 1f);
         }
 
-        iconRect.offsetMin = new Vector2(IconPadding, IconPadding);
-        iconRect.offsetMax = new Vector2(-IconPadding, -IconPadding);
+        iconRect.offsetMin = new Vector2(_iconPadding, _iconPadding);
+        iconRect.offsetMax = new Vector2(-_iconPadding, -_iconPadding);
     }
 
     private static void SetAnchors(RectTransform rect, float minY, float maxY)
     {
         rect.anchorMin = new Vector2(0f, minY);
         rect.anchorMax = new Vector2(1f, maxY);
+    }
+
+    /// <summary>
+    /// Fixed width keeping the current height, the button being centered in its element.
+    /// </summary>
+    public override void SetWidth(float width)
+    {
+        if (width > 0f)
+        {
+            SetSize(new Vector2(width, 0f));
+        }
     }
 
     public override void SetInteractable(bool interactable)

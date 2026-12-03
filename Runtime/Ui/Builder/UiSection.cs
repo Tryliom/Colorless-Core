@@ -18,6 +18,7 @@ public class UiSection : MonoBehaviour
     private readonly List<GameObject> _attachedObjects = new ();
     private RectTransform _footer;
     private float _spacing = 10f;
+    private Vector2 _elementSize;
     private RectOffset _defaultPadding;
     private RectOffset _defaultMargin;
     private UiOffset _margin;
@@ -270,6 +271,18 @@ public class UiSection : MonoBehaviour
     /// Vertical layout: position of the elements in the section. Below the top, the scrolled elements fill at least
     /// the visible height so they can be aligned in it (e.g. MiddleCenter to center them in a column).
     /// </summary>
+    /// <summary>
+    /// Horizontal layout: position of the block of lines in the section (UpperCenter by default, UpperLeft to start
+    /// the lines on the left even when they do not fill the width).
+    /// </summary>
+    public void SetFlowAlignment(TextAnchor alignment)
+    {
+        if (_content && _content.TryGetComponent<UiFlowLayoutGroup>(out var flow))
+        {
+            flow.childAlignment = alignment;
+        }
+    }
+
     public void SetAlignment(TextAnchor alignment)
     {
         if (!_content || !_content.TryGetComponent<VerticalLayoutGroup>(out var group))
@@ -403,8 +416,45 @@ public class UiSection : MonoBehaviour
 
         element.name = prefab.name;
         _elements.Add(element);
+        ApplyElementSize(element, null);
 
         return element;
+    }
+
+    /// <summary>
+    /// Default size in pixels of the elements of the section, 0 on an axis = size of each element.
+    /// Applied to the elements added after this call, unless they define their own size.
+    /// </summary>
+    public void SetElementSize(float width, float height)
+    {
+        _elementSize = new Vector2(width, height);
+    }
+
+    /// <summary>
+    /// Applies the default element size of the section to <paramref name="element"/>, on the axes not defined by
+    /// <paramref name="definition"/> (null = element added from code). Separators keep their own size.
+    /// </summary>
+    private void ApplyElementSize(UiElement element, UiElementDefinition definition)
+    {
+        if (element is UiSeparatorElement)
+        {
+            return;
+        }
+
+        var buttonSize = definition is UiButtonDefinition buttonDefinition ? buttonDefinition.GetSize() : Vector2.zero;
+
+        if (_elementSize.x > 0f && buttonSize.x <= 0f)
+        {
+            element.SetWidth(_elementSize.x);
+        }
+
+        var hasOwnHeight = buttonSize.y > 0f || (definition != null && definition.Height > 0f) ||
+                           definition is UiLabelDefinition { AutoHeight: true };
+
+        if (_elementSize.y > 0f && !hasOwnHeight)
+        {
+            element.SetHeight(_elementSize.y);
+        }
     }
 
     /// <summary>
@@ -414,27 +464,43 @@ public class UiSection : MonoBehaviour
     {
         foreach (var element in _elements)
         {
-            if (!element)
+            if (element)
             {
-                continue;
-            }
-
-            // With its margin parent
-            var root = element.LayoutRoot.gameObject;
-
-            if (Application.isPlaying)
-            {
-                // Disabled right away, as the destroyed objects remain until the end of the frame
-                root.SetActive(false);
-                Destroy(root);
-            }
-            else
-            {
-                DestroyImmediate(root);
+                DestroyElement(element);
             }
         }
 
         _elements.Clear();
+    }
+
+    /// <summary>
+    /// Destroys one element of the section (e.g. an element added from code next to the elements of the definition).
+    /// </summary>
+    public void Remove(UiElement element)
+    {
+        if (!element || !_elements.Remove(element))
+        {
+            return;
+        }
+
+        DestroyElement(element);
+    }
+
+    private static void DestroyElement(UiElement element)
+    {
+        // With its margin parent
+        var root = element.LayoutRoot.gameObject;
+
+        if (Application.isPlaying)
+        {
+            // Disabled right away, as the destroyed objects remain until the end of the frame
+            root.SetActive(false);
+            Destroy(root);
+        }
+        else
+        {
+            DestroyImmediate(root);
+        }
     }
 
     public UiLabelElement AddLabel(UiText text)
@@ -591,6 +657,29 @@ public class UiSection : MonoBehaviour
     }
 
     /// <summary>
+    /// Adds a search field calling <paramref name="onValueChanged"/> each time its text changes.
+    /// </summary>
+    public UiSearchElement AddSearch(UiText placeholder, Action<string> onValueChanged = null)
+    {
+        var element = Add(InterfaceData.Asset.SearchPrefab);
+
+        if (!element)
+        {
+            return null;
+        }
+
+        element.SetLabel(null);
+        element.SetPlaceholder(placeholder);
+
+        if (onValueChanged != null)
+        {
+            element.OnValueChanged(onValueChanged);
+        }
+
+        return element;
+    }
+
+    /// <summary>
     /// Builds the section from a serialized definition.
     /// </summary>
     public void Build(UiSectionDefinition definition, UiSectionsDirection direction)
@@ -600,6 +689,7 @@ public class UiSection : MonoBehaviour
         SetTitle(definition.Title);
         SetPreferredSize(definition.PreferredSize, direction);
         SetLayout(definition.Layout, definition.Spacing, definition.MaxPerLine, definition.Staggered);
+        SetElementSize(definition.ElementWidth, definition.ElementHeight);
         SetAlignment(definition.Layout == UiSectionLayout.Vertical ? definition.Alignment : TextAnchor.UpperLeft);
         SetPadding(definition.Padding);
         SetMargin(definition.Margin);
@@ -626,6 +716,8 @@ public class UiSection : MonoBehaviour
             }
 
             element.ApplyDefinition(elementDefinition);
+            // After the definition, which can reset the size (e.g. an automatic button size)
+            ApplyElementSize(element, elementDefinition);
 
             if (elementDefinition.StickToBottom)
             {

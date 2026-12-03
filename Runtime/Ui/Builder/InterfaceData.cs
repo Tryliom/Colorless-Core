@@ -38,6 +38,7 @@ public class InterfaceData : ScriptableObject
     public UiToggleElement TogglePrefab;
     public UiSliderElement SliderPrefab;
     public UiDropdownElement DropdownPrefab;
+    public UiSearchElement SearchPrefab;
     public UiSeparatorElement SeparatorPrefab;
     public UiImageElement ImagePrefab;
     public UiCustomElement CustomPrefab;

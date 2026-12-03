@@ -46,6 +46,11 @@ public static class UiBuilderPrefabGenerator
     private const float SliderHeight = 75f;
     private const float ScrollSensitivity = 6f;
     private const float DropdownScrollSensitivity = 2f;
+    private const float SearchLabelWidth = 0.3f;
+    private const float SearchTextPadding = 12f;
+    private const float SearchClearWidth = 40f;
+    private static readonly Color SearchBackgroundColor = new (0f, 0f, 0f, 0.6f);
+    private static readonly Color SearchPlaceholderColor = new (1f, 1f, 1f, 0.45f);
 
     private static TMP_FontAsset _font;
     private static TMP_SpriteAsset _icons;
@@ -97,6 +102,7 @@ public static class UiBuilderPrefabGenerator
             data.TogglePrefab = GetOrCreate(data.TogglePrefab, "UiToggle", scene, CreateToggle, overwrite);
             data.SliderPrefab = GetOrCreate(data.SliderPrefab, "UiSlider", scene, CreateSlider, overwrite);
             data.DropdownPrefab = GetOrCreate(data.DropdownPrefab, "UiDropdown", scene, CreateDropdown, overwrite);
+            data.SearchPrefab = GetOrCreate(data.SearchPrefab, "UiSearch", scene, CreateSearch, overwrite);
             data.SeparatorPrefab = GetOrCreate(data.SeparatorPrefab, "UiSeparator", scene, CreateSeparator, overwrite);
             data.ImagePrefab = GetOrCreate(data.ImagePrefab, "UiImage", scene, CreateImage, overwrite);
             data.CustomPrefab = GetOrCreate(data.CustomPrefab, "UiCustom", scene, CreateCustom, overwrite);
@@ -690,6 +696,94 @@ public static class UiBuilderPrefabGenerator
 
         SetReference(element, "_label", label);
         SetReference(element, "_dropdown", dropdown);
+
+        return root;
+    }
+
+    /// <summary>
+    /// Optional label on the left, then a dark panel holding the text field (placeholder + text) and a clear button on its right.
+    /// </summary>
+    private static GameObject CreateSearch(Scene scene)
+    {
+        var root = CreateRoot(scene, new Vector2(400f, ToggleHeight), ToggleHeight);
+        var label = CreateText(root.transform, "Text", TextAlignmentOptions.Left);
+
+        ApplyAutoSize(label, LabelFontSize, LabelFontMin, LabelFontSize);
+        label.rectTransform.anchorMax = new Vector2(SearchLabelWidth, 1f);
+
+        // Field panel, the input field target graphic
+        var fieldObject = new GameObject("Field", typeof(RectTransform));
+
+        Attach(fieldObject, root.transform, Vector2.zero, Vector2.one);
+
+        var background = fieldObject.AddComponent<Image>();
+
+        background.sprite = LoadSprite(WhitePanelSpritePath, WhitePanelSpriteName);
+        background.type = Image.Type.Sliced;
+        background.color = SearchBackgroundColor;
+
+        // Text area masking the text when it overflows, leaving space for the clear button
+        var areaObject = new GameObject("Text Area", typeof(RectTransform));
+        var area = (RectTransform) areaObject.transform;
+
+        Attach(areaObject, fieldObject.transform, Vector2.zero, Vector2.one);
+        area.offsetMin = new Vector2(SearchTextPadding, 0f);
+        area.offsetMax = new Vector2(-SearchClearWidth, 0f);
+        areaObject.AddComponent<RectMask2D>();
+
+        var placeholder = CreateText(area, "Placeholder", TextAlignmentOptions.Left);
+
+        placeholder.text = "Search...";
+        placeholder.fontSize = LabelFontSize;
+        placeholder.fontStyle = FontStyles.Italic;
+        placeholder.color = SearchPlaceholderColor;
+
+        var text = CreateText(area, "Text", TextAlignmentOptions.Left);
+
+        text.text = string.Empty;
+        text.fontSize = LabelFontSize;
+
+        var inputField = fieldObject.AddComponent<TMP_InputField>();
+
+        inputField.transition = Selectable.Transition.None;
+        inputField.targetGraphic = background;
+        inputField.textViewport = area;
+        inputField.textComponent = text;
+        inputField.placeholder = placeholder;
+        inputField.fontAsset = text.font;
+        inputField.pointSize = LabelFontSize;
+        inputField.contentType = TMP_InputField.ContentType.Standard;
+        inputField.lineType = TMP_InputField.LineType.SingleLine;
+        inputField.characterLimit = 32;
+
+        // Clear button on the right of the field
+        var clearObject = new GameObject("Clear", typeof(RectTransform));
+        var clearRect = (RectTransform) clearObject.transform;
+
+        Attach(clearObject, fieldObject.transform, new Vector2(1f, 0f), Vector2.one);
+        clearRect.offsetMin = new Vector2(-SearchClearWidth, 0f);
+
+        var clearHitArea = clearObject.AddComponent<Image>();
+
+        clearHitArea.color = Color.clear;
+
+        var clearButton = clearObject.AddComponent<Button>();
+
+        clearButton.transition = Selectable.Transition.None;
+        clearButton.targetGraphic = clearHitArea;
+
+        var clearText = CreateText(clearRect, "Label", TextAlignmentOptions.Center);
+
+        clearText.text = "x";
+        clearText.fontSize = LabelFontSize;
+
+        var element = root.AddComponent<UiSearchElement>();
+
+        SetReference(element, "_label", label);
+        SetReference(element, "_inputField", inputField);
+        SetReference(element, "_placeholder", placeholder);
+        SetReference(element, "_field", (RectTransform) fieldObject.transform);
+        SetReference(element, "_clearButton", clearButton);
 
         return root;
     }
