@@ -71,6 +71,11 @@ public class SpecialAbility : MonoBehaviour
 {throw new System.NotImplementedException();}    
     protected virtual void Update()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Makes the ability usable immediately (admin tools).
+    /// </summary>
+    public void ResetCooldown()
+{throw new System.NotImplementedException();}
     protected void StartCooldown(float reductionPercent = 0f)
 {throw new System.NotImplementedException();}    
     protected void SetUseTime(float time)

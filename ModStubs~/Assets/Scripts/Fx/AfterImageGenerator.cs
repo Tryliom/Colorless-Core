@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AfterImageGenerator : MonoBehaviour, IPoolable
 {
-    
+
     public void OnStart()
 {throw new System.NotImplementedException();}    
     public void OnAwake() {throw new System.NotImplementedException();}    

@@ -65,6 +65,11 @@ public class InventoryManager
 	 */
     public void OnPlayerSpawned()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Forgets the effects kept for the next scene by <see cref="OnChangeScene"/> (replaced by a loaded state).
+    /// </summary>
+    public void ClearStoredEffects()
+{throw new System.NotImplementedException();}
     public void OnChangeScene()
 {throw new System.NotImplementedException();}    
     public void OnEnterRoom()

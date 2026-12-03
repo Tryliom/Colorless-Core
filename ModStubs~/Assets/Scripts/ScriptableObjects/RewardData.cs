@@ -14,5 +14,10 @@ public class RewardData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public Reward GetReward(string uniqueID)
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// All the modifiers that can be applied to a door.
+	/// </summary>
+	public List<Modifier> GetModifiers()
+{throw new System.NotImplementedException();}
 	public Modifier GetModifier(string uniqueID)
 {throw new System.NotImplementedException();}}

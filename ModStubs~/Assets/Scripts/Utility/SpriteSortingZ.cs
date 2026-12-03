@@ -28,6 +28,12 @@ public class SpriteSortingZ : MonoBehaviour, IPoolable
     
     private bool UseCustomOffset => _useCustomOffset || _sortingOrderMode == SortingOrderMode.Custom;
 
+
+    /// <summary>
+    /// Returns the occlusion depth color of this object, for renderers sharing its depth without owning a SpriteSortingZ.
+    /// </summary>
+    public Color GetDepthColor(int layer)
+{throw new System.NotImplementedException();}
     /**
      * Sets up the SpriteSortingZ component with the specified parameters.
 	 * @param sortingOrderMode The sorting order mode to use (Pivot, Bottom, Custom, SpecialWeapon).

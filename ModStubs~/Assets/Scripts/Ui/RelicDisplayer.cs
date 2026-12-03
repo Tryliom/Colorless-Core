@@ -45,6 +45,11 @@ public class RelicDisplayer : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void ShowGlossaryHintOnHover(bool show)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Always shows the detailed description and the explanations, without the "more/less details" toggle (e.g. glossary).
+    /// </summary>
+    public void ForceDetails(bool force)
+{throw new System.NotImplementedException();}
     public void ShowRecyclerHintOnHover(bool show)
 {throw new System.NotImplementedException();}
     public void TriggerHints()

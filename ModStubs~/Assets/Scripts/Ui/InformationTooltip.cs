@@ -4,8 +4,10 @@ using TMPro;
 using TryliomUtility;
 using UnityEngine;
 
-public class InformationTooltip : MonoBehaviour
+public class InformationTooltip : MonoBehaviour, IUiTooltip
 {
+
+    RectTransform IUiTooltip.RectTransform =>throw null;
 
     public void DisplayCollectible(Collectible collectible, bool isFullInventory, bool displayPickup = false)
 {throw new System.NotImplementedException();}
@@ -14,6 +16,8 @@ public class InformationTooltip : MonoBehaviour
     public void DisplayRune(StatName stat, bool isBigRune)
 {throw new System.NotImplementedException();}    
     public void Display(string text, string description, bool displayGlossaryHint = false)
+{throw new System.NotImplementedException();}
+    void IUiTooltip.Display(string title, string description)
 {throw new System.NotImplementedException();}
     public void Close()
 {throw new System.NotImplementedException();}}

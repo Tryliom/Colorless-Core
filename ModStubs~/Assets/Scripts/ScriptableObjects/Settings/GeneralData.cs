@@ -13,4 +13,6 @@ public class GeneralData : ScriptableObject
     public static void UpdateLanguage(Language language)
 {throw new System.NotImplementedException();}    
     public static Language GetLanguage()
+{throw new System.NotImplementedException();}    
+    public void OnShowDetailsChanged()
 {throw new System.NotImplementedException();}}

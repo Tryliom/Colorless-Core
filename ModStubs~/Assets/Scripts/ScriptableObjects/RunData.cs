@@ -64,8 +64,10 @@ public class RunData : ScriptableObject
     public List<GameObject> DebugItemsSpawned ;
     public int DebugStartGold;
     public int DebugStartRerolls;
-    [Tooltip("Spawned with ctrl + F5 in debug mode")]
-    public EnemyId DebugEnemyToSpawn;
+    [Tooltip("Loadout saved from the admin menu (character, relics, weapons, ground items, gold, rerolls), loaded with F3. Empty = none")]
+    public string DebugLoadout;
+
+    public bool HasDebugLoadout =>throw null;
     
     [Header("Data")]
     public RoomData RoomData;
@@ -226,6 +228,27 @@ public class RunData : ScriptableObject
     public static Camera MainCamera =>throw null;
     
     public void Update()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Loads or reloads the mod of the TestMod folder. A loaded mod enables the mod testing and the admin tools.
+    /// </summary>
+    public void ReloadMod()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Displays <paramref name="text"/> in a reserved display slot for <paramref name="duration"/> seconds.
+    /// </summary>
+    public void DisplayMessage(string text, float duration)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Saves the character, its inventory (relics, weapons, gold, rerolls...) and the items on the ground in <see cref="DebugLoadout"/>.
+    /// </summary>
+    public bool SaveDebugLoadout()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Restores <see cref="DebugLoadout"/> in the current level: the room is reloaded (without enemies) with the saved
+    /// character, inventory and items on the ground. Returns false when there is no valid loadout.
+    /// </summary>
+    public bool LoadDebugLoadout()
 {throw new System.NotImplementedException();}
     public void FixedUpdate()
 {throw new System.NotImplementedException();}    

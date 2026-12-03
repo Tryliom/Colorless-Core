@@ -1058,7 +1058,7 @@ private string GetToolAssignmentSummary()
 {throw new System.NotImplementedException();}    
     // Setup tools
 
-    [Button]
+    [Button,Foldout("Setup Tools")]
     private void ApplyMaterial()
     {
 	    AssignMaterial();

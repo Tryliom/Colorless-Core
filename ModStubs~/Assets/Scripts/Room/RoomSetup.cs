@@ -16,6 +16,7 @@ public class RoomSetup : MonoBehaviour
 
     [HideInInspector] public List<BoxCollider2D> DecorationsWallColliders ;
     public GameObject Decorations =>throw null;
+    public List<Door> Doors =>throw null;
     public List<Vector3> DoorsPositions =>throw null;
     public Room Room { get; private set; }
 

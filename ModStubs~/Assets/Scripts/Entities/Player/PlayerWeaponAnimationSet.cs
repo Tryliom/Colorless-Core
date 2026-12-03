@@ -14,7 +14,22 @@ public enum PlayerActionAnimation
     Move,
     Dash,
     Attack,
-    Power
+    Power,
+    /// <summary>Played when the player did not move for a while ("idle2" files).</summary>
+    Sit
+}
+
+/// <summary>
+/// Animation played by the legs, independently from the upper body.
+/// </summary>
+public enum PlayerLegsAnimation
+{
+    Idle,
+    Sit,
+    Forward,
+    Backward,
+    Dash,
+    Attack
 }
 
 /// <summary>
@@ -29,50 +44,77 @@ public enum PlayerAimDirection
 }
 
 /// <summary>
-/// One frame of a player animation: the body sprite, the hand sprite drawn above it (the one holding the weapon)
-/// and the point where the weapon handle must be placed.
+/// One arm in one frame: where it starts (shoulder) and ends (hand), computed from the HANDLE_START and HANDLE_END sprites.
+/// </summary>
+[Serializable]
+public class PlayerHandFrame
+{
+    [ShowAssetPreview]
+    [HideLabel]
+    [HorizontalGroup("Hand", 60)]
+    public Sprite StartSprite;
+
+    [ShowAssetPreview]
+    [HideLabel]
+    [HorizontalGroup("Hand", 60)]
+    public Sprite EndSprite;
+
+    [ShowAssetPreview]
+    [HideLabel]
+    [HorizontalGroup("Hand", 60)]
+    public Sprite Placeholder;
+
+    [Tooltip("Start of the arm in world units, relative to the sprite pivot (not flipped).")]
+    public Vector2 Start;
+
+    [Tooltip("End of the arm (the hand and weapon handle) in world units, relative to the sprite pivot (not flipped).")]
+    public Vector2 End;
+
+    [Tooltip("When enabled, the start and end are never overwritten by the automatic computation.")]
+    public bool ManualPosition;
+
+    [HideInInspector]
+    public bool HasComputedPose;
+
+    [Tooltip("Direction (degrees, not flipped) toward which the arm bends, -90 is down. Kept when importing again.")]
+    [Range(-180f, 180f)]
+    public float BendAngle ;
+
+    [Tooltip("Draws the arm behind the body. Kept when importing again.")]
+    public bool BehindBody;
+
+    [Tooltip("Weapon angle in degrees (not flipped), computed from the placeholder sprite.")]
+    public float WeaponAngle;
+
+    [HideInInspector]
+    public bool HasWeaponAngle;
+
+    /// <summary>True when the arm can be displayed in this frame.</summary>
+    public bool HasPose =>throw null;
+
+    public PlayerHandFrame Clone()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Computes the start, the end (unless manual) and then the weapon angle, which depends on the end.
+    /// The textures of the sprites must have Read/Write enabled.
+    /// </summary>
+    public bool Compute(float alphaThreshold, bool overwriteManual)
+{throw new System.NotImplementedException();}}
+
+/// <summary>
+/// One frame of the upper body animation: the body sprite and both arms.
 /// </summary>
 [Serializable]
 public class PlayerSpriteFrame
 {
     [ShowAssetPreview]
-    [HideLabel]
-    [HorizontalGroup("Frame", 60)]
     public Sprite Body;
 
-    [ShowAssetPreview]
-    [HideLabel]
-    [HorizontalGroup("Frame", 60)]
-    public Sprite Hand;
+    public PlayerHandFrame LeftHand ;
+    public PlayerHandFrame RightHand ;
 
-    [Tooltip("Weapon handle position in world units, relative to the hand sprite pivot (not flipped).")]
-    public Vector2 Handle;
-
-    [Tooltip("When enabled, the handle is never overwritten by the automatic computation.")]
-    public bool ManualHandle;
-
-    [ShowAssetPreview]
-    [HideLabel]
-    [HorizontalGroup("Frame", 60)]
-    public Sprite Placeholder;
-
-    [Tooltip("Weapon angle in degrees (not flipped), computed from the placeholder sprite.")]
-    public float WeaponAngle;
-
-    /// <summary>
-    /// Computes the weapon angle from the placeholder sprite: the two farthest opaque pixels are found,
-    /// the base is the one closest to the handle and the angle points from the base to the other one.
-    /// The texture of the placeholder sprite must have Read/Write enabled.
-    /// </summary>
-    public bool ComputeWeaponAngle(float alphaThreshold)
-{throw new System.NotImplementedException();}
-    /// <summary>
-    /// Computes the handle from the center of the opaque pixels of the hand sprite.
-    /// The texture of the hand sprite must have Read/Write enabled.
-    /// </summary>
-    public bool ComputeHandle(float alphaThreshold)
-{throw new System.NotImplementedException();}
-}
+    public PlayerHandFrame GetHand(bool left)
+{throw new System.NotImplementedException();}}
 
 /// <summary>
 /// A sequence of frames played at a fixed rate.
@@ -90,7 +132,7 @@ public class PlayerSpriteClip
 
     public bool IsDefined()
 {throw new System.NotImplementedException();}
-    public int ComputeHandles(float alphaThreshold, bool overwriteManual)
+    public int ComputeHands(float alphaThreshold, bool overwriteManual)
 {throw new System.NotImplementedException();}}
 
 /// <summary>
@@ -109,6 +151,35 @@ public class PlayerDirectionalClips
     public IEnumerable<PlayerSpriteClip> GetAll()
 {throw new System.NotImplementedException();}}
 
+/// <summary>
+/// A sequence of legs sprites played at a fixed rate.
+/// </summary>
+[Serializable]
+public class PlayerLegsClip
+{
+    public float TimeBetweenSprites ;
+
+    public List<Sprite> Frames ;
+
+    public bool IsDefined()
+{throw new System.NotImplementedException();}}
+
+/// <summary>
+/// One legs clip per aim direction (all looking to the left side).
+/// </summary>
+[Serializable]
+public class PlayerDirectionalLegsClips
+{
+    public PlayerLegsClip Down ;
+    public PlayerLegsClip DownSide ;
+    public PlayerLegsClip UpSide ;
+    public PlayerLegsClip Up ;
+
+    public PlayerLegsClip Get(PlayerAimDirection direction)
+{throw new System.NotImplementedException();}
+    public IEnumerable<PlayerLegsClip> GetAll()
+{throw new System.NotImplementedException();}}
+
 [Serializable]
 public class PlayerWeaponAnimationDictionary : UnitySerializedDictionary<WeaponRotationAnimationType, PlayerWeaponAnimationSet> {}
 
@@ -119,17 +190,34 @@ public class PlayerWeaponAnimationDictionary : UnitySerializedDictionary<WeaponR
 public class PlayerWeaponAnimationSet
 {
     [Foldout("Idle")] public PlayerDirectionalClips Idle ;
+    [Foldout("Sit")] public PlayerDirectionalClips Sit ;
     [Foldout("Move")] public PlayerDirectionalClips Move ;
     [Foldout("Dash")] public PlayerDirectionalClips Dash ;
     [Foldout("Attack")] public PlayerDirectionalClips Attack ;
     [Foldout("Power")] public PlayerSpriteClip Power ;
 
-    [Title("Handle computation")]
+    [Foldout("Legs")] public PlayerDirectionalLegsClips IdleLegs ;
+    [Foldout("Legs")] public PlayerDirectionalLegsClips SitLegs ;
+    [Foldout("Legs")] public PlayerDirectionalLegsClips ForwardLegs ;
+    [Foldout("Legs")] public PlayerDirectionalLegsClips BackwardLegs ;
+    [Foldout("Legs")] public PlayerDirectionalLegsClips DashLegs ;
+    [Foldout("Legs"),Tooltip("Optional, used when attacking without moving.")]
+    public PlayerDirectionalLegsClips AttackLegs ;
+
+    [Title("Hands computation")]
     [Range(0f, 1f)] public float AlphaThreshold ;
 
     [Foldout("Import")]
-    [Tooltip("Drag & drop a folder containing the sprite sheets. Names must contain attack/move/idle/dash/power, followed by the direction number (1 = Down, 2 = DownSide, 3 = UpSide, 4 = Up, none for power). Sheets with 'placeholder' in their name are used to compute the weapon angle, sheets with 'hand' (or 'handle') as hand sprites, the others as body sprites.")]
-    [NonSerialized,ShowNonSerializedField] public UnityEngine.Object ImportFolder;
+    [Tooltip("Folder (searched recursively) with the exported body and legs sheets, like 'idle-body1.png' or 'foward-legs2.png'.")]
+    [NonSerialized,ShowNonSerializedField] public UnityEngine.Object BodyFolder;
+
+    [Foldout("Import")]
+    [Tooltip("Folder (searched recursively) with the exported hands sheets of one weapon type, like 'attack-handl1-start.png'.")]
+    [NonSerialized,ShowNonSerializedField] public UnityEngine.Object HandsFolder;
+
+    [Foldout("Import")]
+    [Tooltip("Name of the body and legs attack used by this set, like 'attackcac', 'attackcac2' or 'attackdist'.")]
+    public string BodyAttackName ;
 
     [Foldout("Import"),Min(0.01f)]
     [HideLabel]
@@ -147,13 +235,16 @@ public class PlayerWeaponAnimationSet
 
     public PlayerSpriteClip GetClip(PlayerActionAnimation action, PlayerAimDirection direction)
 {throw new System.NotImplementedException();}
+    public PlayerLegsClip GetLegsClip(PlayerLegsAnimation animation, PlayerAimDirection direction)
+{throw new System.NotImplementedException();}
+    public IEnumerable<PlayerLegsClip> GetAllLegsClips()
+{throw new System.NotImplementedException();}
     public IEnumerable<PlayerSpriteClip> GetAllClips()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Computes the handle of every frame from the center of the opaque pixels of the hand sprites.
-    /// Frames flagged as manual are kept unless overwriteManual is true.
+    /// Computes the arms of every frame from the center of the opaque pixels of the HANDLE_START and HANDLE_END sprites.
+    /// Hands flagged as manual are kept unless overwriteManual is true.
     /// </summary>
     [Button]
-    public void ComputeAllHandles(bool overwriteManual = false)
+    public void ComputeAllHands(bool overwriteManual = false)
 {throw new System.NotImplementedException();}}
-

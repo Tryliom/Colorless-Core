@@ -40,4 +40,14 @@ public class Door : MonoBehaviour
     public Reward GetReward()
 {throw new System.NotImplementedException();}
 	public List<Modifier> GetModifiers()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Adds a modifier to the next room of this door (ignored if already present) and updates the displayed modifiers.
+	/// </summary>
+	public void AddModifier(Modifier modifier)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Removes all the modifiers of the next room of this door and updates the displayed modifiers.
+	/// </summary>
+	public void ClearModifiers()
 {throw new System.NotImplementedException();}}

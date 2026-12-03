@@ -152,13 +152,14 @@ public class WeaponMeleeSettings
     [Title("Main Settings")]
     public ProjectileId Id;
     
-    [BoolTitle]
+    [BoolTitle,Foldout("Override Damage Type")]
     public bool OverrideDamageType;
-    [ShowIf(nameof(OverrideDamageType))]
+    [ShowIf(nameof(OverrideDamageType)),Foldout("Override Damage Type")]
     public DamageType DamageType = DamageType.Normal;
+    [Foldout("Override Damage Type")]
     [Tooltip("Chance to apply effect linked to the damage type"),ShowIf(nameof(HasDamageTypeAnEffect))]
     public float ChanceToApplyEffect;
-    [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect))]
+    [SerializeField,ShowIf(nameof(HasDamageTypeAnEffect)),Foldout("Override Damage Type")]
     public int EffectStacks = 1;
     
     [Title("Settings"),Tooltip("This is the percentage of the damage of the weapon that will be applied to the melee projectile")]
@@ -402,13 +403,13 @@ public class ShootSettings
     public float AttackSpeedRatio = 1f;
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
     public float CriticalChance;
-    [ShowIf(nameof(IsNotMeleeWeaponOnly))]
+    [ShowIf(nameof(IsNotMeleeWeaponOnly)),Label("Number of Projectile")]
     [NumberRangeSettings(NumberType.Int, 1, 50, 1)]
     public NumberRange ProjectileNumberRange = new (1f, NumberType.Int);
-    [ShowIf(nameof(IsNotMeleeWeaponOnly))]
+    [ShowIf(nameof(IsNotMeleeWeaponOnly)),Label("Speed")]
     [NumberRangeSettings(NumberType.Float, 0, 50, 0.5f)]
     public NumberRange ProjectileSpeedRange = new ();
-    [ShowIf(nameof(IsNotMeleeWeaponOnly))]
+    [ShowIf(nameof(IsNotMeleeWeaponOnly)),Label("Life Time")]
     [NumberRangeSettings(NumberType.Float, 0f, 20, 0.25f)]
     public NumberRange LifeTimeRange = new ();
     [ShowIf(nameof(IsNotMeleeWeaponOnly))]
