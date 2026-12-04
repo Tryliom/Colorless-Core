@@ -52,6 +52,7 @@ public class UiTextTarget
         else
         {
             _target.text = text.Resolve();
+            UiPixelPerfectSprites.Ensure(_target, _target.text);
         }
 
         return true;
@@ -91,6 +92,7 @@ public class UiTextTarget
         if (_target)
         {
             _target.text = value;
+            UiPixelPerfectSprites.Ensure(_target, value);
         }
     }
 }

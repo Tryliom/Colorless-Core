@@ -43,6 +43,7 @@ namespace ColorlessOdyssey
 		private const string PageSizePrefKey = "ColorlessOdyssey.LocalizationTableEditor.PageSize";
 		private const string FullscreenWrapPrefKey = "ColorlessOdyssey.LocalizationTableEditor.FullscreenWordWrap";
 		private const int DefaultPageSize = 25;
+		private const string SmartTooltip = "Smart string (all languages): [placeholders] are formatted, e.g. [input.Dash] displays the key of the Dash action";
 
 		private static readonly string[] SortLabels = { "Table order", "A → Z", "Z → A" };
 
@@ -83,6 +84,8 @@ namespace ColorlessOdyssey
 		private GUIContent _fullscreenOnContent;
 		private GUIContent _fullscreenOffContent;
 		private GUIContent _deleteContent;
+		private GUIContent _smartContent;
+		private GUIContent _smartFullscreenContent;
 
 		[MenuItem("Tools/Colorless Core/Localization Table Editor", priority = 1)]
 		public static void Open()
@@ -180,7 +183,7 @@ namespace ColorlessOdyssey
 
 		private void EnsureStyles()
 		{
-			if (_wrapStyle != null && _headerStyle != null && _toolbarLabelStyle != null && _pageFieldStyle != null && _keyStyle != null && _headerStyle.fontSize == 16)
+			if (_wrapStyle != null && _headerStyle != null && _toolbarLabelStyle != null && _pageFieldStyle != null && _keyStyle != null && _smartContent != null && _headerStyle.fontSize == 16)
 			{
 				return;
 			}
@@ -211,6 +214,8 @@ namespace ColorlessOdyssey
 			_fullscreenOnContent = new GUIContent("□", "Show full window");
 			_fullscreenOffContent = new GUIContent("□", "Back to the table (Escape)");
 			_deleteContent = new GUIContent("✕", "Delete this key from all languages");
+			_smartContent = new GUIContent("S", SmartTooltip);
+			_smartFullscreenContent = new GUIContent("Smart", SmartTooltip);
 		}
 
 		#region Data
@@ -757,9 +762,11 @@ namespace ColorlessOdyssey
 				}
 			}
 
-			var keyBody = new Rect(Padding, row.Y + Padding, KeyColumnWidth - Padding * 2f, row.Height - Padding * 2f);
+			var keyBody = new Rect(Padding, row.Y + Padding, KeyColumnWidth - Padding * 3f - HeaderButtonWidth, row.Height - Padding * 2f);
+			var smartRect = new Rect(KeyColumnWidth - Padding - HeaderButtonWidth, row.Y + (row.Height - CellHeaderHeight) * 0.5f, HeaderButtonWidth, CellHeaderHeight);
 
 			EditorGUI.SelectableLabel(keyBody, row.Key, _keyStyle);
+			DrawSmartToggle(smartRect, row.Id, EditorStyles.miniButton);
 
 			for (var i = 0; i < _tables.Count; i++)
 			{
@@ -772,6 +779,55 @@ namespace ColorlessOdyssey
 			{
 				DeleteKey(row);
 				GUIUtility.ExitGUI();
+			}
+		}
+
+		/// <summary>
+		/// Toggle of the smart string option of a key, applied to all its languages.
+		/// </summary>
+		private void DrawSmartToggle(Rect rect, long keyId, GUIStyle style)
+		{
+			var isSmart = IsSmart(keyId);
+			var smart = GUI.Toggle(rect, isSmart, _smartContent, style);
+
+			if (smart != isSmart)
+			{
+				SetSmart(keyId, smart);
+				Repaint();
+			}
+		}
+
+		/// <summary>
+		/// True when the entry of <paramref name="keyId"/> is a smart string in at least one language.
+		/// </summary>
+		private bool IsSmart(long keyId)
+		{
+			foreach (var table in _tables)
+			{
+				var entry = table.GetEntry(keyId);
+
+				if (entry != null && entry.IsSmart)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		/// <summary>
+		/// Sets the smart string option of <paramref name="keyId"/> in all languages (missing entries are created empty).
+		/// </summary>
+		private void SetSmart(long keyId, bool smart)
+		{
+			Undo.RecordObjects(_tables.ToArray(), smart ? "Enable smart string" : "Disable smart string");
+
+			foreach (var table in _tables)
+			{
+				var entry = table.GetEntry(keyId) ?? table.AddEntry(keyId, string.Empty);
+
+				entry.IsSmart = smart;
+				EditorUtility.SetDirty(table);
 			}
 		}
 
@@ -844,6 +900,13 @@ namespace ColorlessOdyssey
 			{
 				GUILayout.Label($"{key}  —  {_tableLabels[_fullscreenTableIndex]}", EditorStyles.boldLabel);
 				GUILayout.FlexibleSpace();
+
+				var isSmart = IsSmart(_fullscreenKeyId);
+
+				if (GUILayout.Toggle(isSmart, _smartFullscreenContent, EditorStyles.toolbarButton, GUILayout.Width(60f)) != isSmart)
+				{
+					SetSmart(_fullscreenKeyId, !isSmart);
+				}
 
 				var wrap = GUILayout.Toggle(_fullscreenWordWrap, "Word wrap", EditorStyles.toolbarButton, GUILayout.Width(80f));
 
