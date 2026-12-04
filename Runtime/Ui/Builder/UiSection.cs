@@ -17,6 +17,7 @@ public class UiSection : MonoBehaviour
     private readonly List<UiSection> _followers = new ();
     private readonly List<GameObject> _attachedObjects = new ();
     private RectTransform _footer;
+    private RectTransform _header;
     private float _spacing = 10f;
     private Vector2 _elementSize;
     private RectOffset _defaultPadding;
@@ -28,6 +29,11 @@ public class UiSection : MonoBehaviour
     /// Container of the elements sticking to the bottom of the section (null when there is none).
     /// </summary>
     public RectTransform Footer => _footer;
+
+    /// <summary>
+    /// Container of the elements sticking to the top of the section (null when there is none).
+    /// </summary>
+    public RectTransform Header => _header;
 
     private UiTextTarget _titleTarget;
     private UiScrollView _scrollView;
@@ -119,6 +125,51 @@ public class UiSection : MonoBehaviour
         group.childForceExpandHeight = false;
 
         return _footer;
+    }
+
+    /// <summary>
+    /// Moves <paramref name="element"/> to the top of the section, outside of the scrolled elements (e.g. tabs).
+    /// The elements stuck to the top are placed side by side on one line, aligned on the left.
+    /// </summary>
+    public void StickToTop(UiElement element)
+    {
+        element.LayoutRoot.SetParent(GetHeader(), false);
+    }
+
+    /// <summary>
+    /// Space in pixels between the elements stuck to the top and the scrolled elements.
+    /// </summary>
+    public void SetHeaderGap(float gap)
+    {
+        var group = GetHeader().GetComponent<HorizontalLayoutGroup>();
+
+        group.padding.bottom = Mathf.RoundToInt(gap);
+        LayoutRebuilder.MarkLayoutForRebuild(_header);
+    }
+
+    private RectTransform GetHeader()
+    {
+        if (_header)
+        {
+            return _header;
+        }
+
+        var headerObject = new GameObject("Header", typeof(RectTransform));
+        var group = headerObject.AddComponent<HorizontalLayoutGroup>();
+        // Above the scrolled elements (the scroll view takes the place of the content when enabled)
+        var scrolled = _scrollView ? _scrollView.transform : _content;
+
+        _header = (RectTransform) headerObject.transform;
+        _header.SetParent(transform, false);
+        _header.SetSiblingIndex(scrolled ? scrolled.GetSiblingIndex() : transform.childCount - 1);
+        group.spacing = _spacing;
+        group.childAlignment = TextAnchor.UpperLeft;
+        group.childControlWidth = true;
+        group.childControlHeight = true;
+        group.childForceExpandWidth = false;
+        group.childForceExpandHeight = false;
+
+        return _header;
     }
 
     /// <summary>

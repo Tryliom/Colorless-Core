@@ -252,6 +252,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3094061869803636672, guid: aaff747c8ff0f58469b1595c75536971, type: 3}
+      propertyPath: m_fontSize
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 3094061869803636672, guid: aaff747c8ff0f58469b1595c75536971, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 32
+      objectReference: {fileID: 0}
     - target: {fileID: 9188703971029074361, guid: aaff747c8ff0f58469b1595c75536971, type: 3}
       propertyPath: m_Material
       value: 
