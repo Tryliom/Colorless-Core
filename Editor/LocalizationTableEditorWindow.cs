@@ -28,7 +28,8 @@ namespace ColorlessOdyssey
 			public float Y;
 		}
 
-		private const float KeyColumnWidth = 220f;
+		private const float MinKeyColumnWidth = 160f;
+		private const float MaxKeyColumnWidth = 480f;
 		private const float MinCellWidth = 220f;
 		private const float CellHeaderHeight = 18f;
 		private const float MinRowHeight = 70f;
@@ -67,6 +68,7 @@ namespace ColorlessOdyssey
 
 		private Vector2 _scroll;
 		private float _layoutWidth;
+		private float _keyColumnWidth = -1f;
 		private int _firstVisibleRow = -1;
 		private long _pendingScrollKeyId = -1;
 
@@ -85,6 +87,8 @@ namespace ColorlessOdyssey
 		private GUIContent _fullscreenOffContent;
 		private GUIContent _deleteContent;
 		private GUIContent _smartContent;
+		private GUIContent _firstPageContent;
+		private GUIContent _lastPageContent;
 		private GUIContent _smartFullscreenContent;
 
 		[MenuItem("Tools/Colorless Core/Localization Table Editor", priority = 1)]
@@ -183,7 +187,7 @@ namespace ColorlessOdyssey
 
 		private void EnsureStyles()
 		{
-			if (_wrapStyle != null && _headerStyle != null && _toolbarLabelStyle != null && _pageFieldStyle != null && _keyStyle != null && _smartContent != null && _headerStyle.fontSize == 16)
+			if (_wrapStyle != null && _headerStyle != null && _toolbarLabelStyle != null && _pageFieldStyle != null && _keyStyle != null && _smartContent != null && _firstPageContent != null && _headerStyle.fontSize == 16)
 			{
 				return;
 			}
@@ -216,6 +220,18 @@ namespace ColorlessOdyssey
 			_deleteContent = new GUIContent("✕", "Delete this key from all languages");
 			_smartContent = new GUIContent("S", SmartTooltip);
 			_smartFullscreenContent = new GUIContent("Smart", SmartTooltip);
+			_firstPageContent = CreatePageButtonContent("Animation.FirstKey", "«", "First page");
+			_lastPageContent = CreatePageButtonContent("Animation.LastKey", "»", "Last page");
+		}
+
+		/// <summary>
+		/// Builds a pagination button content from a built-in editor icon, falling back to a text glyph when the icon is missing.
+		/// </summary>
+		private static GUIContent CreatePageButtonContent(string iconName, string fallbackText, string tooltip)
+		{
+			var icon = EditorGUIUtility.FindTexture(iconName);
+
+			return icon != null ? new GUIContent(icon, tooltip) : new GUIContent(fallbackText, tooltip);
 		}
 
 		#region Data
@@ -275,6 +291,7 @@ namespace ColorlessOdyssey
 		{
 			_rows.Clear();
 			_layoutWidth = 0f;
+			_keyColumnWidth = -1f;
 
 			if (_collection == null || _collection.SharedData == null)
 			{
@@ -413,6 +430,35 @@ namespace ColorlessOdyssey
 			}
 		}
 
+		/// <summary>
+		/// Renames a key in the shared data, keeping its id so every translation stays attached.
+		/// </summary>
+		private void RenameKey(Row row, string newKey)
+		{
+			var key = newKey.Trim();
+
+			if (key.Length == 0 || key == row.Key)
+			{
+				return;
+			}
+
+			var sharedData = _collection.SharedData;
+
+			if (sharedData.Contains(key))
+			{
+				ShowNotification(new GUIContent($"The key \"{key}\" already exists."));
+
+				return;
+			}
+
+			Undo.RecordObject(sharedData, "Rename localization key");
+			sharedData.RenameKey(row.Id, key);
+			EditorUtility.SetDirty(sharedData);
+
+			row.Key = key;
+			_keyColumnWidth = -1f;
+		}
+
 		private void DeleteKey(Row row)
 		{
 			if (!EditorUtility.DisplayDialog("Delete key", $"Delete \"{row.Key}\" from every language of \"{_collection.TableCollectionName}\"?", "Delete", "Cancel"))
@@ -522,6 +568,11 @@ namespace ColorlessOdyssey
 
 				using (new EditorGUI.DisabledScope(_page <= 0))
 				{
+					if (GUILayout.Button(_firstPageContent, EditorStyles.toolbarButton, GUILayout.Width(28f)))
+					{
+						SetPage(0);
+					}
+
 					if (GUILayout.Button("◀", EditorStyles.toolbarButton, GUILayout.Width(24f)))
 					{
 						SetPage(_page - 1);
@@ -544,6 +595,11 @@ namespace ColorlessOdyssey
 					if (GUILayout.Button("▶", EditorStyles.toolbarButton, GUILayout.Width(24f)))
 					{
 						SetPage(_page + 1);
+					}
+
+					if (GUILayout.Button(_lastPageContent, EditorStyles.toolbarButton, GUILayout.Width(28f)))
+					{
+						SetPage(pageCount - 1);
 					}
 				}
 			}
@@ -586,6 +642,11 @@ namespace ColorlessOdyssey
 				return;
 			}
 
+			if (_keyColumnWidth < 0f)
+			{
+				_keyColumnWidth = MeasureKeyColumnWidth();
+			}
+
 			var bodyHeight = viewRect.height - ColumnHeaderHeight;
 			var cellWidth = CellWidthFor(viewRect.width - ScrollbarWidth);
 
@@ -597,7 +658,7 @@ namespace ColorlessOdyssey
 				UpdateRowLayout(cellWidth, out totalHeight);
 			}
 
-			var contentWidth = KeyColumnWidth + cellWidth * _tables.Count + DeleteColumnWidth;
+			var contentWidth = _keyColumnWidth + cellWidth * _tables.Count + DeleteColumnWidth;
 
 			var headerRect = new Rect(viewRect.x, viewRect.y, viewRect.width, ColumnHeaderHeight);
 			var bodyRect = new Rect(viewRect.x, headerRect.yMax, viewRect.width, viewRect.height - headerRect.height);
@@ -638,7 +699,30 @@ namespace ColorlessOdyssey
 
 		private float CellWidthFor(float availableWidth)
 		{
-			return Mathf.Max(MinCellWidth, (availableWidth - KeyColumnWidth - DeleteColumnWidth) / Mathf.Max(1, _tables.Count));
+			return Mathf.Max(MinCellWidth, (availableWidth - _keyColumnWidth - DeleteColumnWidth) / Mathf.Max(1, _tables.Count));
+		}
+
+		/// <summary>
+		/// Computes the key column width needed to display the longest key of the collection on one line,
+		/// clamped between <see cref="MinKeyColumnWidth"/> and <see cref="MaxKeyColumnWidth"/>.
+		/// Uses every key of the collection (not only filtered rows) so the column does not jump while searching.
+		/// </summary>
+		private float MeasureKeyColumnWidth()
+		{
+			var maxTextWidth = 0f;
+
+			if (_collection != null && _collection.SharedData != null)
+			{
+				foreach (var entry in _collection.SharedData.Entries)
+				{
+					_measureContent.text = entry.Key ?? string.Empty;
+					maxTextWidth = Mathf.Max(maxTextWidth, _keyStyle.CalcSize(_measureContent).x);
+				}
+			}
+
+			var width = Mathf.Ceil(maxTextWidth + Padding * 3f + HeaderButtonWidth + 2f);
+
+			return Mathf.Clamp(width, MinKeyColumnWidth, MaxKeyColumnWidth);
 		}
 
 		private void UpdateRowLayout(float cellWidth, out float totalHeight)
@@ -725,18 +809,18 @@ namespace ColorlessOdyssey
 				EditorGUI.DrawRect(new Rect(0f, 0f, rect.width, rect.height), HeaderBackgroundColor);
 			}
 
-			GUI.Label(new Rect(-_scroll.x, 0f, KeyColumnWidth, rect.height), "Key", _headerStyle);
+			GUI.Label(new Rect(-_scroll.x, 0f, _keyColumnWidth, rect.height), "Key", _headerStyle);
 
 			for (var i = 0; i < _tables.Count; i++)
 			{
-				GUI.Label(new Rect(-_scroll.x + KeyColumnWidth + cellWidth * i, 0f, cellWidth, rect.height), _tableLabels[i], _headerStyle);
+				GUI.Label(new Rect(-_scroll.x + _keyColumnWidth + cellWidth * i, 0f, cellWidth, rect.height), _tableLabels[i], _headerStyle);
 			}
 
 			if (Event.current.type == EventType.Repaint)
 			{
 				for (var i = 0; i <= _tables.Count; i++)
 				{
-					EditorGUI.DrawRect(new Rect(-_scroll.x + KeyColumnWidth + cellWidth * i - 1f, 0f, 1f, rect.height), SeparatorColor);
+					EditorGUI.DrawRect(new Rect(-_scroll.x + _keyColumnWidth + cellWidth * i - 1f, 0f, 1f, rect.height), SeparatorColor);
 				}
 			}
 
@@ -745,7 +829,7 @@ namespace ColorlessOdyssey
 
 		private void DrawRow(Row row, int index, float cellWidth)
 		{
-			var rowRect = new Rect(0f, row.Y, KeyColumnWidth + cellWidth * _tables.Count + DeleteColumnWidth, row.Height);
+			var rowRect = new Rect(0f, row.Y, _keyColumnWidth + cellWidth * _tables.Count + DeleteColumnWidth, row.Height);
 
 			if (Event.current.type == EventType.Repaint)
 			{
@@ -758,19 +842,25 @@ namespace ColorlessOdyssey
 
 				for (var i = 0; i <= _tables.Count; i++)
 				{
-					EditorGUI.DrawRect(new Rect(KeyColumnWidth + cellWidth * i - 1f, row.Y, 1f, row.Height), SeparatorColor);
+					EditorGUI.DrawRect(new Rect(_keyColumnWidth + cellWidth * i - 1f, row.Y, 1f, row.Height), SeparatorColor);
 				}
 			}
 
-			var keyBody = new Rect(Padding, row.Y + Padding, KeyColumnWidth - Padding * 3f - HeaderButtonWidth, row.Height - Padding * 2f);
-			var smartRect = new Rect(KeyColumnWidth - Padding - HeaderButtonWidth, row.Y + (row.Height - CellHeaderHeight) * 0.5f, HeaderButtonWidth, CellHeaderHeight);
+			var keyBody = new Rect(Padding, row.Y + Padding, _keyColumnWidth - Padding * 3f - HeaderButtonWidth, row.Height - Padding * 2f);
+			var smartRect = new Rect(_keyColumnWidth - Padding - HeaderButtonWidth, row.Y + (row.Height - CellHeaderHeight) * 0.5f, HeaderButtonWidth, CellHeaderHeight);
 
-			EditorGUI.SelectableLabel(keyBody, row.Key, _keyStyle);
+			var newKey = EditorGUI.DelayedTextField(keyBody, row.Key, _keyStyle);
+
+			if (newKey != row.Key)
+			{
+				RenameKey(row, newKey);
+			}
+
 			DrawSmartToggle(smartRect, row.Id, EditorStyles.miniButton);
 
 			for (var i = 0; i < _tables.Count; i++)
 			{
-				DrawCell(row, i, new Rect(KeyColumnWidth + cellWidth * i, row.Y, cellWidth, row.Height));
+				DrawCell(row, i, new Rect(_keyColumnWidth + cellWidth * i, row.Y, cellWidth, row.Height));
 			}
 
 			var deleteRect = new Rect(rowRect.xMax - DeleteColumnWidth + Padding, row.Y + (row.Height - CellHeaderHeight) * 0.5f, HeaderButtonWidth, CellHeaderHeight);
