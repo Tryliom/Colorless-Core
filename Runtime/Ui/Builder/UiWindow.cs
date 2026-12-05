@@ -922,8 +922,9 @@ public class UiWindow : MonoBehaviour
     /// <summary>
     /// Sticky section of a vertical window: its elements sticking to the bottom are placed at the bottom of the window,
     /// below the scrolled sections, centered and shown and hidden with the section.
+    /// From code: call it once the elements are stuck to the bottom (<see cref="UiSection.StickToBottom"/>).
     /// </summary>
-    private void MoveFooterToBottom(UiSection section)
+    public void MoveFooterToBottom(UiSection section)
     {
         if (_layout.Direction != UiSectionsDirection.Vertical || !GetStickyContainer())
         {

@@ -7,6 +7,7 @@ using UnityEngine;
 /// <summary>
 /// Displays the pixel art sprites of a text (e.g. key icons) at least at their size in the sprite sheet, in screen
 /// pixels: below it, some lines of the icons are lost (e.g. an outline). Bigger sprites keep the size of the text.
+/// In an auto sized text, the sprites are not enlarged beyond the height of the text (else the text shrinks to nothing).
 /// Only the sprites of the assets registered with <see cref="RegisterPixelArt"/> are resized, with a size tag added
 /// around them when the text is parsed (the text itself is unchanged), the rest of the text keeps its size.
 /// Added automatically at the end of the frame to any text displaying a registered sprite (whatever sets its text:
@@ -28,6 +29,8 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
     private TMP_Text _text;
     // Font size given to the pixel art sprites, 0 = not measured yet (sprites at the size of the text)
     private float _spriteSize;
+    // Vertical offset (em of the text) keeping an enlarged sprite centered on the letters, 0 = none
+    private float _spriteOffset;
     private string _measuredText;
     private float _measuredFontSize;
     private Vector2Int _measuredScreenSize;
@@ -305,9 +308,17 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
             var scale = screenPerPoint * _text.fontSize / nativeHeight;
             var spriteSize = scale < 1f ? nativeHeight / screenPerPoint : 0f;
 
-            if (!Mathf.Approximately(spriteSize, _spriteSize))
+            if (spriteSize > 0f && _text.enableAutoSizing)
+            {
+                spriteSize = Mathf.Min(spriteSize, GetMaxAutoSizedSpriteSize(character));
+            }
+
+            var spriteOffset = GetSpriteOffset(character, spriteSize);
+
+            if (!Mathf.Approximately(spriteSize, _spriteSize) || !Mathf.Approximately(spriteOffset, _spriteOffset))
             {
                 _spriteSize = spriteSize;
+                _spriteOffset = spriteOffset;
                 _text.SetAllDirty();
                 _text.ForceMeshUpdate();
                 _measuredFontSize = _text.fontSize;
@@ -316,6 +327,70 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
 
             return;
         }
+    }
+
+    /// <summary>
+    /// Vertical offset (em of the text) moving a sprite enlarged to <paramref name="spriteSize"/> down so its center
+    /// stays where it is at the size of the text: an enlarged sprite grows up from the baseline, the letters would end
+    /// up at its bottom. The center above the baseline is proportional to the sprite size and does not depend on the
+    /// offset already applied (the baseline of the sprite includes it).
+    /// </summary>
+    private float GetSpriteOffset(TMP_CharacterInfo character, float spriteSize)
+    {
+        var fontSize = _text.fontSize;
+        // Local units of 1 em of the text (TMP: font size, x0.1 for a non orthographic text)
+        var localPerEm = fontSize * (_text.isOrthographic ? 1f : 0.1f);
+
+        if (spriteSize <= fontSize || localPerEm <= 0f || !HasVisibleLetter())
+        {
+            return 0f;
+        }
+
+        var center = (character.vertex_TL.position.y + character.vertex_BL.position.y) * 0.5f - character.baseLine;
+        var centerPerPoint = center / character.pointSize;
+
+        return -(spriteSize - fontSize) * centerPerPoint / localPerEm;
+    }
+
+    /// <summary>
+    /// The text displays a visible character that is not a sprite (a text with only key icons keeps them on the baseline).
+    /// </summary>
+    private bool HasVisibleLetter()
+    {
+        var info = _text.textInfo;
+
+        for (var i = 0; i < info.characterCount; i++)
+        {
+            var character = info.characterInfo[i];
+
+            if (character.isVisible && character.elementType != TMP_TextElementType.Sprite)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Biggest sprite size whose line still fits in the height of an auto sized text. The size tag is absolute, so the
+    /// auto size cannot shrink the sprite: a line taller than the text would shrink the rest of the text to its minimum.
+    /// The line height is measured at the current size of the sprite (proportional to it when the sprite is the tallest
+    /// element of the line, smaller otherwise, which only gives a lower limit).
+    /// </summary>
+    private float GetMaxAutoSizedSpriteSize(TMP_CharacterInfo character)
+    {
+        var line = _text.textInfo.lineInfo[character.lineNumber];
+        var lineHeight = line.ascender - line.descender;
+        var margin = _text.margin;
+        var availableHeight = _text.rectTransform.rect.height - margin.y - margin.w;
+
+        if (lineHeight <= 0f || availableHeight <= 0f)
+        {
+            return float.MaxValue;
+        }
+
+        return character.pointSize * availableHeight / lineHeight;
     }
 
     private static bool IsPixelArt(TMP_TextElement element)
@@ -357,6 +432,8 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
 
         var isDefaultPixelArt = IsDefaultPixelArt(_text);
         var size = _spriteSize.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+        var hasOffset = Mathf.Abs(_spriteOffset) >= 0.001f;
+        var offset = hasOffset ? _spriteOffset.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) : null;
         var copied = 0;
         var start = text.IndexOf(SpriteTag, StringComparison.Ordinal);
 
@@ -374,9 +451,21 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
             if (IsPixelArtTag(text, start, end, isDefaultPixelArt))
             {
                 Builder.Append(text, copied, start - copied);
+
+                if (hasOffset)
+                {
+                    // Outside of the size tag: em of the text
+                    Builder.Append("<voffset=").Append(offset).Append("em>");
+                }
+
                 Builder.Append("<size=").Append(size).Append('>');
                 Builder.Append(text, start, end + 1 - start);
                 Builder.Append("</size>");
+
+                if (hasOffset)
+                {
+                    Builder.Append("</voffset>");
+                }
                 copied = end + 1;
             }
 
