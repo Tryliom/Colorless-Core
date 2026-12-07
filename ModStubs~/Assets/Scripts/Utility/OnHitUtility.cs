@@ -108,9 +108,9 @@ public class RayOnHit
  */
 public static class OnHitUtility
 {
-    public static void CheckAoeOnHit(RunData runData, StatsData additionalStats, List<AoeOnHit> aoeOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, GameEvent<Aoe> onCreateAoe = null, bool playerTeam = true, WeaponId fromWeapon = default, Transform source = null, EnemyComponents shooter = null)
+    public static void CheckAoeOnHit(RunData runData, StatsData additionalStats, List<AoeOnHit> aoeOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, GameEvent<Aoe> onCreateAoe = null, bool playerTeam = true, WeaponId fromWeapon = default, Transform source = null, EnemyComponents shooter = null, PlayerContext owner = null)
 {throw new System.NotImplementedException();}
-    public static void CheckProjectileOnHit(RunData runData, StatsData additionalStats, List<ProjectileOnHit> projectileOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default)
+    public static void CheckProjectileOnHit(RunData runData, StatsData additionalStats, List<ProjectileOnHit> projectileOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null)
 {throw new System.NotImplementedException();}
-    public static void CheckRayOnHit(RunData runData, StatsData additionalStats, List<RayOnHit> rayOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default)
+    public static void CheckRayOnHit(RunData runData, StatsData additionalStats, List<RayOnHit> rayOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null)
 {throw new System.NotImplementedException();}}

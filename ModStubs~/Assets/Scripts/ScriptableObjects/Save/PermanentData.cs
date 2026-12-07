@@ -73,7 +73,10 @@ public class PermanentData : ScriptableObject
     // Discovered things
     public WeaponDiscoveredDictionary Weapons ;
     public RelicDiscoveredDictionary Relics ;
-    
+
+    // Counters kept between the runs (entities seen and defeated, ...)
+    public Statistics Statistics ;
+
     /**
      * Him class, a class where you choose which part of other classes you want to use.
      *

@@ -10,6 +10,16 @@ public class EndScreen : MonoBehaviour
     public void Display(bool byDeath)
 {throw new System.NotImplementedException();}    
     public void OnPlayAgain()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Goes back to the hub (or the tutorial), once every player of the game is ready.
+    /// </summary>
+    public void LeaveEndScreen()
 {throw new System.NotImplementedException();}    
     public void OnEndlessMode()
+{throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Shows <paramref name="text"/> in the bottom right corner (waiting for the other players), hidden when null.
+    /// </summary>
+    public void SetWaitingText(string text)
 {throw new System.NotImplementedException();}}

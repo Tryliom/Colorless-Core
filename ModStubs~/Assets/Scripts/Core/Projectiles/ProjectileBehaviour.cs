@@ -11,5 +11,15 @@ public abstract class ProjectileBehaviour : MonoBehaviour
     protected static RunData RunData =>throw null;
     protected Projectile Projectile { get; private set; }
 
+    /// <summary>
+    /// Player who created the projectile (the local player for an enemy projectile).
+    /// </summary>
+    protected PlayerContext Owner =>throw null;
+
+    /// <summary>
+    /// Spawned player who created the projectile.
+    /// </summary>
+    protected PlayerComponents Player =>throw null;
+
     protected virtual void Awake()
 {throw new System.NotImplementedException();}}

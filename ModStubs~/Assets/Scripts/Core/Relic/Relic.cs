@@ -66,7 +66,61 @@ public class Relic : MonoBehaviour
     
 
 	protected RunData RunData => RunData.Asset;
-	
+
+	/// <summary>
+	/// Player holding this relic: null if held by an enemy (<see cref="EnemyOwner"/>),
+	/// the local player for a relic held by nobody yet (e.g. displayed on the ground).
+	/// </summary>
+	public PlayerContext Owner =>throw null;
+
+	/// <summary>
+	/// Enemy (or ally) holding this relic, null if held by a player.
+	/// </summary>
+	public EnemyComponents EnemyOwner =>throw null;
+
+	public bool IsOwnedByEnemy =>throw null;
+
+	/// <summary>
+	/// True if what comes from <paramref name="origin"/> (hit, effect) belongs to the owner of this relic (its weapons, relics,
+	/// abilities or allies). Without a known player, it belongs to the local player. Several players: each relic only reacts to its own player.
+	/// </summary>
+	protected bool IsFromOwner(SourceOrigin origin)
+{throw new System.NotImplementedException();}
+	protected bool IsFromOwner(Damage damage)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// True if <paramref name="ally"/> is a summon of the owner of this relic.
+	/// </summary>
+	protected bool IsOwnAlly(EnemyComponents ally)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Adds the summons of the owner of this relic to <paramref name="result"/>.
+	/// </summary>
+	protected void AddOwnAllies(ICollection<EnemyComponents> result)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Spawned player holding this relic, null between scenes or if held by an enemy.
+	/// </summary>
+	protected PlayerComponents Player =>throw null;
+
+	/// <summary>
+	/// Transform of the entity holding this relic (player or enemy), null if not spawned.
+	/// </summary>
+	protected Transform OwnerTransform
+	{
+		get
+=>throw null;	}
+
+	/// <summary>
+	/// Gives this relic to a player, removing its enemy owner.
+	/// </summary>
+	public void SetOwner(PlayerContext owner)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Gives this relic to an enemy (or ally), removing its player owner.
+	/// </summary>
+	public void SetOwner(EnemyComponents owner)
+{throw new System.NotImplementedException();}
     public string Name =>throw null;
     public string LocalizationNamePrefix =>throw null;
     public string UniqueID =>throw null;

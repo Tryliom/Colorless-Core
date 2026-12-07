@@ -41,7 +41,22 @@ public enum OriginType
 public class SourceOrigin
 {
     public readonly OriginType OriginType;
-    
+
+    /// <summary>
+    /// Player at the origin of the damage (its projectile, relic, weapon, ability or ally), null if unknown or from an enemy.
+    /// </summary>
+    public PlayerContext GetOwnerPlayer()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Mana paid for the projectile, aoe or ray at the origin of the damage, 0 for other origins.
+    /// </summary>
+    public float GetManaCost()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Mana cost to refund for the first hit of the projectile, aoe or ray at the origin of the damage, 0 afterward.
+    /// </summary>
+    public float ConsumeManaRefund()
+{throw new System.NotImplementedException();}
     public readonly Aoe FromAoe;
     public readonly Projectile FromProjectile;
     public readonly Ray FromRay;
@@ -141,7 +156,17 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
     public void FinishDying()
 {throw new System.NotImplementedException();}    
     public void Die(DeathSource deathSource)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online: dies as decided by the host, like killed by a hit (the boss plays its death animation).
+    /// </summary>
+    public void KillFromNetwork()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online host: damage of a hit of a guest (already computed by the guest), the death is decided here.
+    /// </summary>
+    public void ApplyNetworkDamage(float toHealth, float toArmor, DamageType type = DamageType.Typeless, bool isCritical = false)
+{throw new System.NotImplementedException();}
     public void TakeDamage(Damage damage)
 {throw new System.NotImplementedException();}    
     public void Heal(float amount)

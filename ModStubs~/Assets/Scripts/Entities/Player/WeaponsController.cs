@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TryliomUtility;
 using UnityEngine;
 
-public class WeaponsController : MonoBehaviour
+public class WeaponsController : PlayerBehaviour
 {
 
     public void RotateWeapon(GameObject weapon, Weapon script, float radius, float angle)

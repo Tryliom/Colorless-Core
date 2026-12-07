@@ -14,6 +14,8 @@ public class BaseMenu : MonoBehaviour
 	protected RunData RunData;
 
 	protected bool IsDisplayed { get; private set; }
+
+	public bool IsOpen =>throw null;
 	
 	protected virtual void OnUpdate() {throw new System.NotImplementedException();}
 	/**

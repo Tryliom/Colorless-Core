@@ -11,4 +11,9 @@ public class EnemyLifeBar : MonoBehaviour, IPoolable
     public void OnRelease()
 {throw new System.NotImplementedException();}    
     public void OnSetHealthAndArmor()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online host: hit of a guest, animated like a local hit (without the hit events, the relics of the host must not react to it).
+    /// </summary>
+    public void OnNetworkHit(bool toHealth, bool toArmor)
 {throw new System.NotImplementedException();}}

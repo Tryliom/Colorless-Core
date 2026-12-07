@@ -89,9 +89,15 @@ public class EntityManager
 {throw new System.NotImplementedException();}    
     public IReadOnlyList<EnemyComponents> GetPlayerAllies()
 {throw new System.NotImplementedException();}    
-    public List<PlayerAllyData> GetPlayerAlliesData()
+    /// <summary>
+    /// Data of the allies of <paramref name="owner"/> (of every player when null): saved and spawned again in the next room.
+    /// </summary>
+    public List<PlayerAllyData> GetPlayerAlliesData(PlayerContext owner = null)
 {throw new System.NotImplementedException();}
-    public int CountPlayerAllies(bool countWeakAllies = false)
+    /// <summary>
+    /// Number of allies of <paramref name="owner"/> (of every player when null).
+    /// </summary>
+    public int CountPlayerAllies(bool countWeakAllies = false, PlayerContext owner = null)
 {throw new System.NotImplementedException();}    
     /**
      * Used to check if an enemy's trigger collider is disabled for too long (3 seconds), and destroy it if so, is the source of a bug where enemies get stuck forever, I've never been able to reproduce it

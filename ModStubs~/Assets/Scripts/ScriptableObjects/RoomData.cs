@@ -140,6 +140,17 @@ public class RoomData : ScriptableObject
     /**
      * If room not found, will return a random room
      */
+    /// <summary>
+    /// Rooms left to pick in this run ("size:name"), with the last enemy scenarios: saved with the run and sent to the guests,
+    /// so every machine picks the same next rooms and enemies.
+    /// </summary>
+    public List<string> GetRoomPool()
+{throw new System.NotImplementedException();}
+    public void SetRoomPool(List<string> pool)
+{throw new System.NotImplementedException();}
+    public int LastScenarioIndex { get =>throw null;set =>throw null;}
+    public int LastEliteScenarioIndex { get =>throw null;set =>throw null;}
+
     public Room GetRoom(string roomName)
 {throw new System.NotImplementedException();}    
     public Structure GetStructure(StructureType structureType)

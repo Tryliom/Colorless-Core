@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using MyInspector;
 using UnityEngine;
-
 public class PlayerComponents : MonoBehaviour
 {
 
@@ -36,6 +35,11 @@ public class PlayerComponents : MonoBehaviour
 	public SpecialAbility Ability;
 	public Vector3 Position;
 	public Vector3 FootPosition;
+
+	/// <summary>
+	/// Run state of this player (inventory, stats, hearts, events...), kept between scenes.
+	/// </summary>
+	[System.NonSerialized] public PlayerContext Context;
 
 	public void Awake()
 {throw new System.NotImplementedException();}

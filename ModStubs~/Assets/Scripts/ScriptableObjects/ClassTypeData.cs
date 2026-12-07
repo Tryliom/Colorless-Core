@@ -35,7 +35,14 @@ public class ClassTypeData : ScriptableObject
 {
     
     
+    public bool HasClassType(ClassTypeEnum classType)
+{throw new System.NotImplementedException();}
     public ClassType GetClassType(ClassTypeEnum classType)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Prefab of <paramref name="classType"/> without resetting its passives (unlike <see cref="GetClassType"/>), for display only.
+    /// </summary>
+    public ClassType GetClassPrefab(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}
     public List<int> GetClassCosts(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}

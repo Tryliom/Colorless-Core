@@ -36,6 +36,16 @@ public class PlayerUi : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public List<HeartContainer> GetHeartContainers()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Prefab of the hearts of the UI, its sprites are used to display the hearts of the other players in the world.
+    /// </summary>
+    public HeartContainer HeartPrefab =>throw null;
+
+    /// <summary>
+    /// Prefab of the dashes of the UI, its sprites are used to display the dashes above the player.
+    /// </summary>
+    public DashContainer DashPrefab =>throw null;
+
     // Tutorial
     
     public void RevealWeapons()

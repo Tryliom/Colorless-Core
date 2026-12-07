@@ -6,6 +6,16 @@ using UnityEngine.UI;
 public class CursorController : MonoBehaviour
 {
 
+    /// <summary>
+    /// Player shown by this cursor: the local player follows the mouse, the others follow their aimed position.
+    /// </summary>
+    public PlayerContext Owner =>throw null;
+
+    /// <summary>
+    /// Makes this cursor show <paramref name="owner"/> (a player not using the mouse).
+    /// </summary>
+    public void SetOwner(PlayerContext owner)
+{throw new System.NotImplementedException();}
     public void TryToUseSpecialAbility()
 {throw new System.NotImplementedException();}    
     public void TriggerAbilityAvailable()

@@ -24,6 +24,11 @@ public class RelicSelector : GroundItem
     protected List<string> AvailableRelicsIds ;
     protected readonly List<Relic> AvailableRelics ;
 
+    /// <summary>
+    /// Forgets the relics offered to the player who chose: the next player gets its own relics.
+    /// </summary>
+    public void ClearForNextPlayer()
+{throw new System.NotImplementedException();}
     public void Reroll()
 {throw new System.NotImplementedException();}
     protected virtual void FillRelics()

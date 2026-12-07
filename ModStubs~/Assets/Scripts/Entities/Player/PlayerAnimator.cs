@@ -11,7 +11,7 @@ public enum PlayerAnimation
     Sitting
 }
 
-public class PlayerAnimator : MonoBehaviour
+public class PlayerAnimator : PlayerBehaviour
 {
     
     private static readonly int Mask ;

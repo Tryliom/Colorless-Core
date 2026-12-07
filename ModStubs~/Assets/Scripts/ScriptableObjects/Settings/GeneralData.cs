@@ -9,6 +9,8 @@ public class GeneralData : ScriptableObject
     public bool AlwaysShowDetails;
     public bool LimitMaxSpeed ;
     public bool FollowCursor ;
+    [Tooltip("Always displays the hearts and the dashes of the player above its character")]
+    public bool AlwaysShowHealthAboveCharacter;
     
     public static void UpdateLanguage(Language language)
 {throw new System.NotImplementedException();}    

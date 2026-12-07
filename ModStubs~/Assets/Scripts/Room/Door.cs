@@ -26,7 +26,9 @@ public class Door : MonoBehaviour
 {
     
     public SpriteRenderer DoorRenderer =>throw null;
-    
+    public Collider2D WaitingZone =>throw null;
+    public bool IsOpened =>throw null;
+
     public void Init()
 {throw new System.NotImplementedException();}
     public void OpenDoor()
@@ -50,4 +52,9 @@ public class Door : MonoBehaviour
 	/// Removes all the modifiers of the next room of this door and updates the displayed modifiers.
 	/// </summary>
 	public void ClearModifiers()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Takes the door with every player (the local player entered it, or a player of another machine did).
+	/// </summary>
+	public void Enter()
 {throw new System.NotImplementedException();}}

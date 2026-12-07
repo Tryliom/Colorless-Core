@@ -70,6 +70,8 @@ public class EnemyComponents : MonoBehaviour, IPoolable
 	[Required]
 	public EnemyAuraManager AuraManager;
 
+	public bool AllyByDefault =>throw null;
+
 	/// <summary>
 	/// Incremented every time the enemy is returned to the pool, see <see cref="EnemyHandle"/>.
 	/// </summary>
@@ -142,6 +144,11 @@ public class EnemyComponents : MonoBehaviour, IPoolable
 	/**
 	 * Converts this enemy to an ally, changing its tag and layer, and updating the EntityManager.
 	 */
+	/// <summary>
+	/// Player owning this ally (summoned by its relics, weapons or allies), null for an enemy.
+	/// </summary>
+	[System.NonSerialized] public PlayerContext OwnerPlayer;
+
 	public void ConvertToAlly()
 {throw new System.NotImplementedException();}
 	/**

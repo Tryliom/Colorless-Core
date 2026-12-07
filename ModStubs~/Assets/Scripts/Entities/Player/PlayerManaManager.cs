@@ -8,7 +8,7 @@ using UnityEngine;
 /// Mana regenerates passively based on player stats; each mana weapon shot consumes from this shared pool.
 /// Only one weapon can be in overcharge at a time, enforced via reservation.
 /// </summary>
-public class PlayerManaManager : MonoBehaviour
+public class PlayerManaManager : PlayerBehaviour
 {
 
 	// -------------------------------------------------------------------------
@@ -31,6 +31,13 @@ public class PlayerManaManager : MonoBehaviour
 	/// </summary>
 	/// <param name="amountEvent"></param>
 	public void AddMana(AmountEvent amountEvent)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Called when a projectile, aoe or ray of this player hits an enemy: refunds a part of its mana cost on its first hit,
+	/// and gives a part of the passive regeneration on a kill. Ignored for shots that did not cost mana.
+	/// The mana is brought back by a mana restoring projectile launched from the hit position.
+	/// </summary>
+	public void OnManaShotHit(SourceOrigin origin, bool isKill, Vector3 hitPosition)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Consumes the specified amount of mana (need to be negative). Does not check for overcharge reservation; use CanUseMana() first.

@@ -132,7 +132,14 @@ public class Ray : MonoBehaviour, IPoolable
     private DamageType _currentDamageType;
     private float _currentChanceToApplyEffect;
     private int _currentEffectStacks;
-    
+
+    /// <summary>
+    /// Player who created it (shooter of a player projectile), the local player when not set.
+    /// </summary>
+    public PlayerContext Owner =>throw null;
+
+    public void SetOwner(PlayerContext owner)
+{throw new System.NotImplementedException();}    
     // Fires when this ray gets deactivated to return it to the pool. Cleared in Reset() to avoid stale subscriptions.
     public event Action<Ray> OnDeactivated;
 
@@ -309,6 +316,14 @@ public class Ray : MonoBehaviour, IPoolable
     public ThemeColor GetLevel3Color()
 {throw new System.NotImplementedException();}    
     public void SetFromWeapon(WeaponId weaponName = default)
+{throw new System.NotImplementedException();}
+    /// <summary>Sets the mana paid for this ray when it was shot.</summary>
+    public void SetManaCost(float manaCost)
+{throw new System.NotImplementedException();}
+    /// <summary>Mana paid for this ray when it was shot, 0 if it did not cost mana.</summary>
+    public float GetManaCost() {throw new System.NotImplementedException();}
+    /// <summary>Returns the mana cost to refund on the first hit only, 0 for the next hits.</summary>
+    public float ConsumeManaRefund()
 {throw new System.NotImplementedException();}
     public bool IsFromWeapon()
 {throw new System.NotImplementedException();}

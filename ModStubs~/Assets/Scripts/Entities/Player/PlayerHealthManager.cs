@@ -6,7 +6,11 @@ using UnityEngine.Rendering.Universal;
 
 public enum PlayerDamageType
 {
-    Enemy, Projectile, Aoe, Holes, Other, SacrificialAltar
+    Enemy, Projectile, Aoe, Holes, Other, SacrificialAltar,
+    /// <summary>
+    /// Cost of the revive of another player: unblockable and undodgeable.
+    /// </summary>
+    Revive
 }
 
 public class PlayerDamage
@@ -26,8 +30,14 @@ public class PlayerDamage
     public PlayerDamage(PlayerDamageType playerDamageType)
 {throw new System.NotImplementedException();}}
 
-public class PlayerHealthManager : MonoBehaviour
+public class PlayerHealthManager : PlayerBehaviour
 {
+
+    /// <summary>
+    /// Parent of the hearts displayed above the player.
+    /// </summary>
+    public Transform HeartsAnchor =>throw null;
+    public IReadOnlyList<SpriteRenderer> SpriteRenderers =>throw null;
 
     public void StopFalling()
 {throw new System.NotImplementedException();}

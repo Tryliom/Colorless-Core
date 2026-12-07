@@ -36,6 +36,10 @@ public class GameEvents
     public readonly GameEvent OnPlayerDodge ;
     public readonly GameEvent OnPlayerAbilityUse ;
     /**
+     * Called on each accepted press of the ability, while OnPlayerAbilityUse is called when its cooldown starts
+     */
+    public readonly GameEvent OnPlayerAbilityPressed ;
+    /**
      * Is not called during dash or anything that make the player uncontrollable
      */
     public readonly GameEvent OnPlayerMove ;

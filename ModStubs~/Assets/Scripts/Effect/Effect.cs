@@ -69,6 +69,14 @@ public class Effect
     protected EnemyHealthManager HealthManager =>throw null;
     protected EnemyPattern PatternManager =>throw null;
     protected EffectManager EffectManager =>throw null;
+    /// <summary>
+    /// Player the effect is attached to, null if attached to an enemy.
+    /// </summary>
+    /// <summary>
+    /// Player owning what the effect spawns: the player it is attached to, the local player otherwise (null).
+    /// </summary>
+    protected PlayerContext OwnerContext =>throw null;
+    protected PlayerComponents PlayerAttachedTo =>throw null;
     protected Transform Transform =>throw null;
 
     /**
@@ -97,7 +105,12 @@ public class Effect
     public int GetStacks()
 {throw new System.NotImplementedException();}    
     public void DecreaseStacks(int number = 1)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Player who applied this effect (its weapon, relic, ability or ally), the player having it when none (own buff).
+    /// </summary>
+    public PlayerContext SourceOwner =>throw null;
+
     public void AttachToGameObject(GameObject gameObject, EnemyComponents enemyComponents = null, SourceOrigin origin = null)
 {throw new System.NotImplementedException();}    
     /**

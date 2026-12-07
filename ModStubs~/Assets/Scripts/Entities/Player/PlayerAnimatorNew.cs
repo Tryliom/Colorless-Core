@@ -8,7 +8,7 @@ using UnityEngine;
 /// The frame is kept when the direction changes, and the sprites are flipped when the mouse is on the right.
 /// The upper body, the legs and both procedural arms (<see cref="PlayerArm"/>) are displayed separately.
 /// </summary>
-public class PlayerAnimatorNew : MonoBehaviour
+public class PlayerAnimatorNew : PlayerBehaviour
 {
 
     public PlayerActionAnimation CurrentAction =>throw null;

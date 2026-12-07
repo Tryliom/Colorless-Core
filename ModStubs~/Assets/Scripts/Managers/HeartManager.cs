@@ -4,10 +4,13 @@ using System;
 [Serializable]
 public class HeartManager
 {
-    
-    public HeartManager(RunData runData)
-{throw new System.NotImplementedException();}    
+
+    public HeartManager(RunData runData) {}
+    public HeartManager(RunData runData, PlayerContext owner)
+{throw new System.NotImplementedException();}
     public HeartManager(RunData runData, int redHeartContainers, int redHearts, int shields, int greenHearts, int yellowHearts)
+{}
+    public HeartManager(RunData runData, PlayerContext owner, int redHeartContainers, int redHearts, int shields, int greenHearts, int yellowHearts)
 {throw new System.NotImplementedException();}    
     public void AddRedHeartContainers(int amount)
 {throw new System.NotImplementedException();}    

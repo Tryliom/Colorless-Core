@@ -12,7 +12,7 @@ public class WeaponsData : ScriptableObject
 public StatsData PerfectTimingBoostStats ;
     
     
-    public Weapon GetRandomWeapon(Rarity rarity, ThemeColor themeColor = default, WeaponId excludeWeaponName = default)
+    public Weapon GetRandomWeapon(Rarity rarity, ThemeColor themeColor = default, WeaponId excludeWeaponName = default, PlayerContext player = null, SeededRandom randomSource = null)
 {throw new System.NotImplementedException();}    
     public Weapon GetWeaponByName(WeaponId weaponName)
 {throw new System.NotImplementedException();}    

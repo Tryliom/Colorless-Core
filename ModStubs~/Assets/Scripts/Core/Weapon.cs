@@ -660,12 +660,22 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     public WeaponDropAnimator WeaponDropAnimator =>throw null;
     public List<ThemeColor> ThemeColorsPerLevel { get; set; } 
     private RunData RunData => RunData.Asset;
-    
-    public List<Tag> Tags
-    {
-        get
-=>throw null;    }
-    
+
+    /// <summary>
+    /// Player holding this weapon (the local player for a weapon not held yet, e.g. displayed on the ground).
+    /// </summary>
+    public PlayerContext Owner =>throw null;
+
+    public void SetOwner(PlayerContext owner)
+{throw new System.NotImplementedException();}
+    public List<Tag> Tags =>throw null;
+
+    /// <summary>
+    /// Tags of the weapon infused with <paramref name="themeColors"/>, without changing <see cref="ThemeColorsPerLevel"/>
+    /// (the prefab is shared by the players holding this weapon).
+    /// </summary>
+    public List<Tag> GetTags(List<ThemeColor> themeColors)
+{throw new System.NotImplementedException();}    
     public List<StatName> ScalingStats =>throw null;
 
     public WeaponId WeaponName => _weaponId;

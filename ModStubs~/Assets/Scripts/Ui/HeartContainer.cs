@@ -37,4 +37,14 @@ public class HeartContainer : MonoBehaviour
     public Sprite GetBackgroundSprite()
 {throw new System.NotImplementedException();}    
     public Sprite GetHeartSprite()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Sprite of a heart of <paramref name="type"/> in <paramref name="state"/> (null when empty), without changing this container.
+    /// </summary>
+    public Sprite GetHeartSprite(HeartType type, HeartState state)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Container drawn behind a heart of <paramref name="type"/>, only the red hearts have one.
+    /// </summary>
+    public Sprite GetBackgroundSprite(HeartType type)
 {throw new System.NotImplementedException();}}

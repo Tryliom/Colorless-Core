@@ -52,7 +52,8 @@ public class InventoryManager
     
     public readonly List<Action> OnUpdateWeapons ;
 
-    public InventoryManager(RunData runData)
+    public InventoryManager(RunData runData) {}
+    public InventoryManager(RunData runData, PlayerContext owner)
 {throw new System.NotImplementedException();}    
 	public void CopyState(PlayerState state)
 {throw new System.NotImplementedException();}
@@ -74,6 +75,11 @@ public class InventoryManager
 {throw new System.NotImplementedException();}    
     public void OnEnterRoom()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Removes and destroys the relics invoked in the scene (kept in the inventory), e.g. when the player leaves the run.
+    /// </summary>
+    public void DestroyInvokedRelics()
+{throw new System.NotImplementedException();}
     public void SetupRelics()
 {throw new System.NotImplementedException();}
     public void AddRelic(Relic relic, Vector3 pickupPosition = default)
@@ -82,6 +88,11 @@ public class InventoryManager
 {throw new System.NotImplementedException();}    
     public void RemoveAll()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Copy of a player of another machine: shows the state of its relics sent by its owner.
+    /// </summary>
+    public void ApplyRelicNetworkStates(List<RelicNetworkState> states)
+{throw new System.NotImplementedException();}
     public List<Relic> GetRelics()
 {throw new System.NotImplementedException();}    
     public bool HasRelic(Type relicType)

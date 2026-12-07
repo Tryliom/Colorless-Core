@@ -60,6 +60,11 @@ public class StructureData
 [Serializable]
 public class PlayerState
 {
+	/// <summary>
+	/// Identifier of the player (see <see cref="PlayerContext.PlayerId"/>), to give its state back when it joins the run again.
+	/// </summary>
+	public string PlayerId;
+
 	// Main
 	public StatsData AdditionalStats ;
 	public ClassTypeEnum ClassType;
@@ -83,10 +88,34 @@ public class PlayerState
 	
 	// Other
 	public float Mana;
-	
+	/// <summary>
+	/// Saturation of the class from the permanent data of the player, shown by the other machines.
+	/// </summary>
+	public float ClassSaturation ;
+	/// <summary>
+	/// Visible state of the relics that only the owner makes evolve (<see cref="INetworkRelicState"/>), shown by the other machines.
+	/// </summary>
+	public List<RelicNetworkState> RelicNetworkStates ;
+
+	/// <summary>
+	/// Copies the state of the local player.
+	/// </summary>
 	public void CopyState()
-{throw new System.NotImplementedException();}	
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Copies the state of <paramref name="player"/> (class, inventory, hearts, mana...), the allies are only kept with the local player.
+	/// </summary>
+	public void CopyState(PlayerContext player)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Loads the state in the local player.
+	/// </summary>
 	public void LoadState()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Gives back to <paramref name="player"/> its class and inventory, its effects, hearts and mana being applied when it spawns.
+	/// </summary>
+	public void LoadState(PlayerContext player)
 {throw new System.NotImplementedException();}	
 	public void OnPlayerSpawned()
 {throw new System.NotImplementedException();}}
@@ -129,15 +158,40 @@ public class RunState
 	public float Timer;
 	public int BossKilled;
 	public int EliteKilled;
+	/// <summary>
+	/// Ghosts revived in the run (multiplayer), the revives cost more after some.
+	/// </summary>
+	public int ReviveCount;
 	public DamageDealtDictionary DamageDealtPerType ;
+	
+	/// <summary>
+	/// Seed of the gameplay randomness (<see cref="GameRandom.RunSeed"/>), long since JsonUtility does not handle ulong.
+	/// </summary>
+	public long RunSeed;
+	/// <summary>
+	/// Rooms left to pick and last enemy scenarios, so the next rooms are the same after loading (and for every player).
+	/// </summary>
+	public List<string> RoomPool ;
+	public int LastScenarioIndex ;
+	public int LastEliteScenarioIndex ;
 	
 	// States
 	public PlayerState PlayerState ;
+	/// <summary>
+	/// States of the players other than the local one, given back when they join the run again.
+	/// </summary>
+	public List<PlayerState> OtherPlayerStates ;
 	public RoomState RoomState ;
 
 	public void CopyState(bool finished)
 {throw new System.NotImplementedException();}	
 	public void LoadState()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Loads the run of the host on a guest: same levels, seed, room and room pool, the local player gets back its own state
+	/// if it was in this run (<paramref name="localPlayerId"/>), otherwise it keeps its class.
+	/// </summary>
+	public void LoadStateAsGuest(string localPlayerId)
 {throw new System.NotImplementedException();}	
 	public string ToCompressedString()
 {throw new System.NotImplementedException();}

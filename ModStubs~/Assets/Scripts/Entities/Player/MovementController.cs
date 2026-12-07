@@ -7,7 +7,7 @@ using UnityEngine;
 [Serializable]
 internal class SelfKnockbackDictionary : UnitySerializedDictionary<WeaponSelfKnockbackType, float> {}
 
-public class MovementController : MonoBehaviour
+public class MovementController : PlayerBehaviour
 {
 
     public void Shooting(Weapon weapon, Vector2 direction)

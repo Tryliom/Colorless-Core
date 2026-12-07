@@ -7,6 +7,16 @@ public class ColorHeart : ScriptableObject
 {
     public RunData RunData;
     public StatsData StatsData;
+
+    /// <summary>
+    /// Player having this heart: each player uses its own copy of the heart assets (see <see cref="PlayerContext.ColorHearts"/>).
+    /// </summary>
+    [System.NonSerialized] public PlayerContext Owner;
+
+    /// <summary>
+    /// Spawned player having this heart, null between scenes.
+    /// </summary>
+    protected PlayerComponents Player =>throw null;
     public string LocalizationKey;
     public List<Icon> Icons =>throw null;
     protected bool HasHeart;

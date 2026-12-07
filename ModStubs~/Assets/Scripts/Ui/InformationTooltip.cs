@@ -14,7 +14,7 @@ public class InformationTooltip : MonoBehaviour, IUiTooltip
     public void DisplayRelicType(CollectibleType relicType)
 {throw new System.NotImplementedException();}
     public void DisplayRune(StatName stat, bool isBigRune)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public void Display(string text, string description, bool displayGlossaryHint = false)
 {throw new System.NotImplementedException();}
     void IUiTooltip.Display(string title, string description)

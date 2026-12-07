@@ -16,5 +16,15 @@ public abstract class WeaponBehaviour : MonoBehaviour
     /// </summary>
     protected bool IsDropped =>throw null;
 
+    /// <summary>
+    /// Player holding the weapon (the local player for a weapon not held yet).
+    /// </summary>
+    protected PlayerContext Owner =>throw null;
+
+    /// <summary>
+    /// Spawned player holding the weapon, null between scenes.
+    /// </summary>
+    protected PlayerComponents Player =>throw null;
+
     protected virtual void Awake()
 {throw new System.NotImplementedException();}}

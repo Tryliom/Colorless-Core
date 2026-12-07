@@ -20,15 +20,51 @@ public class RoomSetup : MonoBehaviour
     public List<Vector3> DoorsPositions =>throw null;
     public Room Room { get; private set; }
 
+    /// <summary>
+    /// Gives to <paramref name="player"/> (other than the local one) its own player aura, a clone of the local one.
+    /// </summary>
+    public void CreatePlayerAura(PlayerContext player)
+{throw new System.NotImplementedException();}
     public void SetupNextRoom()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: drops the waves already popped by the host (it does not spawn enemies, but goes on with the right waves if the host leaves).
+    /// </summary>
+    public void SetWavesLeft(int count)
 {throw new System.NotImplementedException();}    
-    public EnemyComponents SpawnPlayerAlly(EnemyId enemyName, Vector3 position = default)
+    /// <summary>
+    /// Spawns an ally of <paramref name="owner"/> (the local player by default), counted in its summon limit.
+    /// </summary>
+    public EnemyComponents SpawnPlayerAlly(EnemyId enemyName, Vector3 position = default, PlayerContext owner = null)
 {throw new System.NotImplementedException();}    
-    public EnemyComponents SpawnPlayerAlly(PlayerAllyData playerAlly, Vector3 position = default)
+    public EnemyComponents SpawnPlayerAlly(PlayerAllyData playerAlly, Vector3 position = default, PlayerContext owner = null)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Online guest: spawns an enemy received from the host, like the waves do.
+    /// </summary>
+    public EnemyComponents SpawnNetworkEnemy(EnemyId enemyName, Vector3 position, int level)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: the host cleared the room, the waves left are dropped so the room ends here too.
+    /// </summary>
+    public void ClearFromHost()
+{throw new System.NotImplementedException();}
     public EnemyComponents SpawnEnemy(EnemyId enemyName, Vector3 position)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Spawn position of the <paramref name="index"/>-th player next to the spawn of the first one, on an accessible cell
+    /// (the spawn of the first player if none is free).
+    /// </summary>
+    public Vector3 GetExtraPlayerSpawnPosition(int index)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// The <paramref name="index"/>-th accessible position around <paramref name="origin"/>, to place a player next to another without a wall (origin if none is free).
+    /// </summary>
+    public Vector3 GetFreePositionAround(Vector3 origin, int index)
+{throw new System.NotImplementedException();}
     public void SetupPlayer()
+{throw new System.NotImplementedException();}
+    public void SetupPlayer(PlayerComponents player)
 {throw new System.NotImplementedException();}
     // Called when the room is clear, open doors and show rewards (cannot be reopened after)
     public void OpenDoors()

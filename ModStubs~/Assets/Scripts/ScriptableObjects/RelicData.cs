@@ -21,7 +21,7 @@ public class RelicData : ScriptableObject
     /**
      * Returns a random relic, excluding the given ones, need to call PreCacheValidRelics before using this method.
      */
-    public Relic GetRandomRelic(List<Relic> relicToExclude)
+    public Relic GetRandomRelic(List<Relic> relicToExclude, PlayerContext player = null)
 {throw new System.NotImplementedException();}    
     public Relic GetRelic(string relicUniqueID)
 {throw new System.NotImplementedException();}
@@ -38,5 +38,8 @@ public class RelicData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public IEnumerable<Relic> GetAllRelics()
 {throw new System.NotImplementedException();}    
-    public void PreCacheValidRelics(RelicType type, ThemeColor themeColor = ThemeColor.Yellow)
+    /// <summary>
+    /// Caches the relics of <paramref name="type"/> that <paramref name="player"/> (the local player by default) can get, from its tags and relics.
+    /// </summary>
+    public void PreCacheValidRelics(RelicType type, ThemeColor themeColor = ThemeColor.Yellow, PlayerContext player = null)
 {throw new System.NotImplementedException();}}

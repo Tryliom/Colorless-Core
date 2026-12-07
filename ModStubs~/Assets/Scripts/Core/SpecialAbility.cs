@@ -14,7 +14,19 @@ public class SpecialAbility : MonoBehaviour
     [SerializeField] private List<Tag> _tags;
 
     protected RunData RunData => RunData.Asset;
-    
+
+    /// <summary>
+    /// Player using this ability.
+    /// </summary>
+    public PlayerContext Owner =>throw null;
+
+    /// <summary>
+    /// Spawned player using this ability, null between scenes.
+    /// </summary>
+    protected PlayerComponents Player =>throw null;
+
+    public void SetOwner(PlayerContext owner)
+{throw new System.NotImplementedException();}    
     public string Name =>throw null;
     public string Description => GetDescription();
 

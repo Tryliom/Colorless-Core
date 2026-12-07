@@ -4,8 +4,9 @@ using System;
 [Serializable]
 public class DashManager
 {
-    
-    public DashManager(RunData runData)
+
+    public DashManager(RunData runData) {}
+    public DashManager(PlayerContext owner)
 {throw new System.NotImplementedException();}
     public void UseDash()
 {throw new System.NotImplementedException();}    
