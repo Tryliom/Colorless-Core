@@ -11,6 +11,11 @@ using UnityEngine;
 public class PlayerManaManager : PlayerBehaviour
 {
 
+	/// <summary>
+	/// True if <paramref name="spriteRenderer"/> is a part of the mana bar (its alpha is driven by this manager).
+	/// </summary>
+	public bool IsBarRenderer(SpriteRenderer spriteRenderer)
+{throw new System.NotImplementedException();}
 	// -------------------------------------------------------------------------
 	// Mana accessors
 	// -------------------------------------------------------------------------
@@ -53,6 +58,9 @@ public class PlayerManaManager : PlayerBehaviour
 	/// Attempts to reserve the overcharge slot.
 	/// Returns true if successful; false if another weapon is already in overcharge.
 	/// </summary>
+	/// <summary>True while a weapon is in its mana overcharge (the reservation is taken).</summary>
+	public bool IsManaOverchargeReserved =>throw null;
+
 	public bool TryReserveManaOvercharge()
 {throw new System.NotImplementedException();}
 	/// <summary>Releases the overcharge reservation, allowing another weapon to enter overcharge.</summary>

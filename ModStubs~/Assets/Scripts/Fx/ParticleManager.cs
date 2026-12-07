@@ -105,6 +105,8 @@ internal struct TrailParticle
     
     public GameObject AttachedGameObject;
     public Transform AttachedTransform;
+    // Opacity settings of the attack the trail is attached to (cached on first lookup)
+    public AttackOpacity OpacitySource;
 
     public bool AlignWithDirection;
     public Vector3 Offset;
@@ -123,7 +125,11 @@ internal struct AttachedParticleSystem
 	public Transform AttachedTransform;
 	public Rigidbody2D AttachedRigidbody;
 	public bool HasRigidbody;
-	
+	// Opacity settings of the attack the particles are attached to (cached on first lookup)
+	public AttackOpacity OpacitySource;
+	public ParticleSystem.MinMaxGradient BaseStartColor;
+	public float Opacity;
+
 	public Vector3 Offset;
 	public float Time;
 

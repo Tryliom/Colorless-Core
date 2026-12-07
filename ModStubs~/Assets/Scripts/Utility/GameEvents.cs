@@ -40,6 +40,10 @@ public class GameEvents
      */
     public readonly GameEvent OnPlayerAbilityPressed ;
     /**
+     * Called when a press of the active mana attack key starts or stops the mana overcharge of a weapon
+     */
+    public readonly GameEvent OnPlayerManaAttackPressed ;
+    /**
      * Is not called during dash or anything that make the player uncontrollable
      */
     public readonly GameEvent OnPlayerMove ;
@@ -57,7 +61,8 @@ public class GameEvents
     public readonly GameEvent<EnemyComponents, EffectSettings> OnEnemyEndEffectAdded ;
     public readonly GameEvent<EnemyComponents, Effect> OnEnemyEffectAddStack ;
     public readonly GameEvent<EnemyComponents, Effect> OnEnemyEffectExpire ;
-    public readonly GameEvent<EnemyComponents> OnEnemyDeath ;
+    // The damage is the killing blow (its origin is Unknown when not killed by a damage: hole, removal...)
+    public readonly GameEvent<EnemyComponents, Damage> OnEnemyDeath ;
     public readonly GameEvent<EnemyComponents, Death> OnEnemyShouldDie ;
     public readonly GameEvent<EnemyComponents> OnEnemyDodge ;
     public readonly GameEvent<EnemyComponents> OnEnemySpawn ;

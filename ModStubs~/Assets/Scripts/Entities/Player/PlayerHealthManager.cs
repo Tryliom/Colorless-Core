@@ -39,6 +39,11 @@ public class PlayerHealthManager : PlayerBehaviour
     public Transform HeartsAnchor =>throw null;
     public IReadOnlyList<SpriteRenderer> SpriteRenderers =>throw null;
 
+    /// <summary>
+    /// Copy of a player of another machine: its owner started to fall in a hole.
+    /// </summary>
+    public void StartFallingFromNetwork()
+{throw new System.NotImplementedException();}
     public void StopFalling()
 {throw new System.NotImplementedException();}
     public bool IsFalling()

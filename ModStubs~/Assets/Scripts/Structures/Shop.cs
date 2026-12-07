@@ -19,16 +19,6 @@ public class Shop : Structure
     
     protected override void OnSetup()
 {throw new System.NotImplementedException();}
-    /// <summary>
-    /// Online host: items of the slots and state of the bell, sent to the guests.
-    /// </summary>
-    public string GetNetworkContents()
-{throw new System.NotImplementedException();}
-    /// <summary>
-    /// Online guest: shows the items of the shop of the host.
-    /// </summary>
-    public void ApplyNetworkContents(string contents)
-{throw new System.NotImplementedException();}
     public override void SaveData()
 {throw new System.NotImplementedException();}    
     public void RefillSlots(bool refillEmptySlots = true)

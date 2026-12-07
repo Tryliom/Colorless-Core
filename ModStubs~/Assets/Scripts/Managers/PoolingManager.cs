@@ -101,6 +101,12 @@ public class PoolingManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     public Aoe CreateAoe(AoeId type, Vector3 position, bool playerTeam)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Active projectile of <paramref name="type"/> owned by <paramref name="owner"/> nearest to <paramref name="position"/>, null if none is
+    /// closer than <paramref name="distance"/> plus the distance it travels in <paramref name="latency"/> seconds.
+    /// </summary>
+    public Projectile FindNearestProjectile(ProjectileId type, Vector2 position, PlayerContext owner, float distance, float latency)
+{throw new System.NotImplementedException();}
     public Projectile CreateProjectile(ProjectileId type, Vector3 position, bool playerTeam)
 {throw new System.NotImplementedException();}
     public Ray CreateRay(RayId type, Vector3 position, bool playerTeam)

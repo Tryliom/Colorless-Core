@@ -38,6 +38,12 @@ public class EffectManager : MonoBehaviour, IPoolable
     public void AddEffect(EffectSettings effectSettings)
 {throw new System.NotImplementedException();}
     public void AddEffectByName(EffectName effectName, GameObject attacker = null, float value = 0f, float time = 0f, SourceOrigin origin = null)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Effect applied on this enemy by <paramref name="owner"/>, a player of another machine (see <see cref="NetworkEnemies.SendEffect"/>):
+    /// its damage stays ignored here (its owner sends it), the effect itself is shown and plays (stun, curse, stats...).
+    /// </summary>
+    public void AddEffectFromNetwork(NetworkEffect data, PlayerContext owner)
 {throw new System.NotImplementedException();}    
     public void RemoveEffect(EffectName effectName)
 {throw new System.NotImplementedException();}    

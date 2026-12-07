@@ -789,6 +789,16 @@ private string GetToolAssignmentSummary()
     public List<ProjectileAttachedRaySettings> GetAttachedRays()
 {throw new System.NotImplementedException();}
     public float GetKnockback()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Copy of a projectile of a player of another machine: its bounces on the enemies come from its owner (<see cref="NetworkProjectiles"/>).
+    /// </summary>
+    public bool IsRemoteCopy =>throw null;
+
+    /// <summary>
+    /// Bounce of the projectile of the owner (another machine), applied to this copy.
+    /// </summary>
+    public void ApplyNetworkBounce(Vector2 position, Vector2 direction, int bouncesLeft)
 {throw new System.NotImplementedException();}    
     public void DestroyProjectile()
 {throw new System.NotImplementedException();}    

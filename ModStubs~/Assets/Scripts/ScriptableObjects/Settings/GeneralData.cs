@@ -11,6 +11,10 @@ public class GeneralData : ScriptableObject
     public bool FollowCursor ;
     [Tooltip("Always displays the hearts and the dashes of the player above its character")]
     public bool AlwaysShowHealthAboveCharacter;
+    [Tooltip("Displays the current and best DPS at the top right of the player UI")]
+    public bool ShowDps;
+    [Range(0f, 1f),Tooltip("Opacity of the projectiles, aoes and rays of the player")]
+    public float OwnAttacksOpacity ;
     
     public static void UpdateLanguage(Language language)
 {throw new System.NotImplementedException();}    

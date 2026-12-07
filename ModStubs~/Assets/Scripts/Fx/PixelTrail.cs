@@ -35,4 +35,9 @@ public class PixelTrail : MonoBehaviour
 	public TrailRenderer TrailRenderer =>throw null;
 	
 	public void Setup(PixelTrailData data, Gradient gradient)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Multiply the alpha of the trail by <paramref name="opacity"/>. With <paramref name="regenerate"/> false, only used by the next <see cref="Setup"/>.
+	/// </summary>
+	public void SetOpacity(float opacity, bool regenerate = true)
 {throw new System.NotImplementedException();}}

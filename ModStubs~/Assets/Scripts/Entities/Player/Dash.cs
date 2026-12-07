@@ -12,10 +12,22 @@ public class Dash : PlayerBehaviour
     /// </summary>
     public float DashDuration =>throw null;
 
+    private struct DashSpriteLayout
+    {
+        public int DashIndex;
+        public Vector3 Center;
+        public Vector3 Offset;
+    }
+
     /// <summary>
     /// Parent of the dashes (or of the name for the other players) displayed above the player.
     /// </summary>
     public Transform CooldownTransform =>throw null;
+
+    /// <summary>
+    /// True while the name or the dashes are displayed above the player (the hearts are placed above them).
+    /// </summary>
+    public bool HasContentAbove =>throw null;
 
     /**
      * Active all things linked to dash, but not the dash itself

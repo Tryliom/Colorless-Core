@@ -111,6 +111,12 @@ public class Effect
     /// </summary>
     public PlayerContext SourceOwner =>throw null;
 
+    /// <summary>
+    /// Owner of what this effect spawns (projectiles, aoes): the player of another machine who applied it, whose hits stay ignored here
+    /// (its owner sends them), otherwise the player having it.
+    /// </summary>
+    protected PlayerContext SpawnOwner =>throw null;
+
     public void AttachToGameObject(GameObject gameObject, EnemyComponents enemyComponents = null, SourceOrigin origin = null)
 {throw new System.NotImplementedException();}    
     /**

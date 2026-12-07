@@ -11,4 +11,10 @@ public class MultiplayerData : ScriptableObject
 {
 	[Tooltip("Displays the hearts of the other players under their name")]
 	public bool ShowPlayersHealth ;
+
+	[Tooltip("Displays the name of the other players above their character")]
+	public bool ShowPlayersNames ;
+
+	[Range(0f, 1f),Tooltip("Opacity of the projectiles, aoes and rays of the other players")]
+	public float OtherPlayersAttacksOpacity ;
 }
