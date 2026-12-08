@@ -43,6 +43,10 @@ namespace ColorlessOdyssey
 		private static readonly Color HeaderBackgroundColor = new(0.22f, 0.22f, 0.22f, 1f);
 		private const string PageSizePrefKey = "ColorlessOdyssey.LocalizationTableEditor.PageSize";
 		private const string FullscreenWrapPrefKey = "ColorlessOdyssey.LocalizationTableEditor.FullscreenWordWrap";
+		private const string CollectionPrefKey = "ColorlessOdyssey.LocalizationTableEditor.Collection";
+		private const string SortPrefKey = "ColorlessOdyssey.LocalizationTableEditor.Sort";
+		private const string SearchPrefKey = "ColorlessOdyssey.LocalizationTableEditor.Search";
+		private const string PagePrefKey = "ColorlessOdyssey.LocalizationTableEditor.Page";
 		private const int DefaultPageSize = 25;
 		private const string SmartTooltip = "Smart string (all languages): [placeholders] are formatted, e.g. [input.Dash] displays the key of the Dash action";
 
@@ -61,6 +65,8 @@ namespace ColorlessOdyssey
 		private List<StringTable> _tables = new();
 		private StringTableCollection _collection;
 		private int _collectionIndex;
+		// Table saved by the user, selected once the collections are found
+		private string _pendingCollectionName;
 
 		private string _search = string.Empty;
 		private string _newKey = string.Empty;
@@ -102,6 +108,7 @@ namespace ColorlessOdyssey
 			minSize = new Vector2(500f, 300f);
 			_pageSize = Mathf.Max(0, EditorPrefs.GetInt(PageSizePrefKey, DefaultPageSize));
 			_fullscreenWordWrap = EditorPrefs.GetBool(FullscreenWrapPrefKey, true);
+			LoadUserState();
 			Undo.undoRedoPerformed += OnUndoRedo;
 			RefreshCollections();
 		}
@@ -109,12 +116,45 @@ namespace ColorlessOdyssey
 		private void OnDisable()
 		{
 			Undo.undoRedoPerformed -= OnUndoRedo;
+			SaveUserState();
 			SaveAssets();
 		}
 
 		private void OnLostFocus()
 		{
+			SaveUserState();
 			SaveAssets();
+		}
+
+		/// <summary>
+		/// Restores the last selected table, sort, search and page of the user (the table is selected by <see cref="RefreshCollections"/>).
+		/// </summary>
+		private void LoadUserState()
+		{
+			// Already set up (e.g. enabled again without a domain reload)
+			if (_collection != null)
+			{
+				return;
+			}
+
+			var sort = EditorPrefs.GetInt(SortPrefKey, (int)SortMode.Ascending);
+
+			_sortMode = Enum.IsDefined(typeof(SortMode), sort) ? (SortMode)sort : SortMode.Ascending;
+			_search = EditorPrefs.GetString(SearchPrefKey, string.Empty);
+			_page = Mathf.Max(0, EditorPrefs.GetInt(PagePrefKey, 0));
+			_pendingCollectionName = EditorPrefs.GetString(CollectionPrefKey, string.Empty);
+		}
+
+		private void SaveUserState()
+		{
+			if (_collection != null)
+			{
+				EditorPrefs.SetString(CollectionPrefKey, _collection.TableCollectionName);
+			}
+
+			EditorPrefs.SetInt(SortPrefKey, (int)_sortMode);
+			EditorPrefs.SetString(SearchPrefKey, _search ?? string.Empty);
+			EditorPrefs.SetInt(PagePrefKey, _page);
 		}
 
 		private void OnFocus()
@@ -247,6 +287,18 @@ namespace ColorlessOdyssey
 			{
 				_collections.Add(collection);
 				_collectionNames.Add(collection.TableCollectionName);
+			}
+
+			if (previous == null && !string.IsNullOrEmpty(_pendingCollectionName))
+			{
+				var savedIndex = _collectionNames.IndexOf(_pendingCollectionName);
+
+				if (savedIndex >= 0)
+				{
+					_collectionIndex = savedIndex;
+				}
+
+				_pendingCollectionName = null;
 			}
 
 			_collectionIndex = previous != null ? Mathf.Max(0, _collections.IndexOf(previous)) : Mathf.Clamp(_collectionIndex, 0, Mathf.Max(0, _collections.Count - 1));
