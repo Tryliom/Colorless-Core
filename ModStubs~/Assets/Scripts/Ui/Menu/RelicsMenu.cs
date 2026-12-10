@@ -2,16 +2,24 @@
 using System.Collections.Generic;
 using TryliomUtility;
 using UnityEngine;
-using UnityEngine.UI;
 
+/// <summary>
+/// Lists the relics of the local player, sliding from the side of the screen. Its content is defined by the
+/// <see cref="UiWindow"/> of the same object: two tabs, the relics found during the run and the base relics
+/// (passives of the class and its levels, altar relics), populated from code.
+/// </summary>
+[RequireComponent(typeof(UiWindow))]
 public class RelicsMenu : BaseMenu
 {
 
     protected override void OnUpdate()
 {throw new System.NotImplementedException();}
     protected override void OnHide(bool byEscape = false)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     protected override void OnDisplay()
-{throw new System.NotImplementedException();}	
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Called when the relics of the local player change: rebuilt now when displayed, else on the next display.
+    /// </summary>
     public void UpdateRelics()
 {throw new System.NotImplementedException();}}

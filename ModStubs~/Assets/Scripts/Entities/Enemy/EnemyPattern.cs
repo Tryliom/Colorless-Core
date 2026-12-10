@@ -63,6 +63,15 @@ public class EnemyPattern : MonoBehaviour, IPoolable
             pattern.UpdateActionType();
         }
     }
+
+    /// <summary>Number of patterns started by this enemy (online: the guests start the patterns started by the host).</summary>
+    public int PatternSequence =>throw null;
+
+    /// <summary>
+    /// Pattern currently played, the same on every machine: no target patterns flag, index of the combined pattern and index
+    /// of the pattern in it. -1 when no pattern is played.
+    /// </summary>
+    public int NetworkPatternKey =>throw null;
     
     [HideInInspector] public bool IsControlledByPlayer;
     public bool WasSummonedByWeapon { private set; get; }
@@ -78,6 +87,11 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     public void ReleaseControl()
 {throw new System.NotImplementedException();}
     public void TakeControl()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: plays the pattern played by the host (<see cref="NetworkPatternKey"/> received from it), interrupting the current one.
+    /// </summary>
+    public void ApplyNetworkPattern(int key)
 {throw new System.NotImplementedException();}
     public void StartShooting()
 {throw new System.NotImplementedException();}    

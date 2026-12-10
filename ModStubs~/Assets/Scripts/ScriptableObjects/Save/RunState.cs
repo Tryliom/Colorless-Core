@@ -174,6 +174,12 @@ public class RunState
 	public List<string> RoomPool ;
 	public int LastScenarioIndex ;
 	public int LastEliteScenarioIndex ;
+	public RoomSizeType LastRoomType ;
+	/// <summary>
+	/// Unique ids of the rewards already offered by the doors in the run and in the fortress (<see cref="RewardData.CopyHistory"/>).
+	/// </summary>
+	public List<string> RunRewards ;
+	public List<string> FortressRewards ;
 	
 	// States
 	public PlayerState PlayerState ;

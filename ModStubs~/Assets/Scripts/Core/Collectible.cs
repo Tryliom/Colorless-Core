@@ -39,7 +39,12 @@ public class Collectible : GroundItem
     public void SetCollector(PlayerContext collector)
 {throw new System.NotImplementedException();}
     public override CollectibleType GetCollectibleType() {throw new System.NotImplementedException();}    
-    protected virtual void OnStart() {throw new System.NotImplementedException();}    
+    protected virtual void OnStart() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True for a collectible only the ghosts (dead players) of this machine attract and pick up.
+    /// </summary>
+    protected virtual bool IsForGhosts =>throw null;
+    
     protected void PickedUp()
 {throw new System.NotImplementedException();}
     public void Use()

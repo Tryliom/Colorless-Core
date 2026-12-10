@@ -279,6 +279,8 @@ public class Aoe : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}
     public float GetMaxScale()
 {throw new System.NotImplementedException();}
+    public bool IsDurationDisabled()
+{throw new System.NotImplementedException();}
     public void DisableDuration()
 {throw new System.NotImplementedException();}
     public StatsData GetAdditionalStats()

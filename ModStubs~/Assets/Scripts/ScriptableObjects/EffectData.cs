@@ -35,6 +35,7 @@ public class EffectsSettings
 	public DecayEffectSettings DecayEffectSettings ;
 	public FireStormEffectSettings FireStormEffectSettings ;
 	public FrostBurnEffectSettings FrostBurnEffectSettings ;
+	public HauntedEffectSettings HauntedEffectSettings ;
 	public IllOmenEffectSettings IllOmenEffectSettings ;
 	public PoisonEffectSettings PoisonEffectSettings ;
 	public ShadowCurseEffectSettings ShadowCurseEffectSettings ;

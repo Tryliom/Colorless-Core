@@ -32,7 +32,12 @@ public class Door : MonoBehaviour
     public void Init()
 {throw new System.NotImplementedException();}
     public void OpenDoor()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Replaces the reward of this door while keeping its modifiers (admin menu), the display is updated if the door is opened.
+    /// </summary>
+    public void ReplaceReward(Reward reward)
+{throw new System.NotImplementedException();}
     public void SetReward(Reward reward)
 {throw new System.NotImplementedException();}    
     public void SetSide(bool isRight)

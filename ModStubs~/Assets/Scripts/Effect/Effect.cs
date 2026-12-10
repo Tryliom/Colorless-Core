@@ -21,6 +21,7 @@ public enum EffectName
     NormalDamageBuff, NormalDamagePercentageBuff, NormalDamageDebuff, NormalDamagePercentageDebuff,
     SummonDamageReductionBuff, SummonDamageReductionDebuff,
     ThermalReaction, Acid, CriticalGuarantee, PsionicChargeEffect, IllOmenEffect,
+    Haunted,
 }
 
 public static class EffectNameExtensions
@@ -84,6 +85,15 @@ public class Effect
      * Must be used per example to search a specific enemy component with his ID
      */
     public virtual void OnInit() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online: extra data of this effect sent with it when it is applied on a synchronized enemy (see <see cref="NetworkEnemies.SendEffect"/>),
+    /// given back to <see cref="SetNetworkData"/> on the other machines. <paramref name="origin"/> is the source of the effect.
+    /// </summary>
+    public virtual string GetNetworkData(SourceOrigin origin) {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online: extra data received with this effect (see <see cref="GetNetworkData"/>), before it is added.
+    /// </summary>
+    public virtual void SetNetworkData(string data) {throw new System.NotImplementedException();}
     /**
      * Called only when adding the effect on an entity
      */

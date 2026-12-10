@@ -35,6 +35,11 @@ public class NetworkEnemies : MonoBehaviour
 		// UnityEngine.Random of its AI, the same on every machine (see UseEnemyRandom)
 		public Random.State RandomState;
 		public bool HasRandomState;
+		// Guest: pattern played by the host (EnemyPattern.NetworkPatternKey), its start counter, the last one applied here
+		public int HostPatternKey ;
+		public int HostPatternSequence;
+		public int AppliedPatternSequence ;
+		public float PatternMismatchTime;
 	}
 
 	/// <summary>
@@ -104,6 +109,13 @@ public class NetworkEnemies : MonoBehaviour
 	/// </summary>
 	public static void SendSpawnWarning(Vector3 position, float delay)
 {throw new System.NotImplementedException();}
+	
+	
+	/// <summary>
+	/// Guest: last velocity of <paramref name="enemy"/> received from the host. False for an enemy which is not synchronized.
+	/// </summary>
+	public static bool TryGetHostVelocity(EnemyComponents enemy, out Vector2 velocity)
+{throw new System.NotImplementedException();}
 	/// <summary>
 	/// The talismans attached to <paramref name="enemy"/> were triggered here: the other machines remove their copies
 	/// (otherwise they could be triggered a second time there).
@@ -129,4 +141,6 @@ public struct NetworkEffect
 	public float DurationMultiplier;
 	public EffectStackingBehavior StackingBehavior;
 	public string StatsJson;
+	/// <summary>Extra data of the effect (<see cref="Effect.GetNetworkData"/>), e.g. the projectile of an ill omen.</summary>
+	public string Data;
 }

@@ -15,6 +15,11 @@ public class InformationTooltip : MonoBehaviour, IUiTooltip
 {throw new System.NotImplementedException();}
     public void DisplayRune(StatName stat, bool isBigRune)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Displays (or updates) the buy hint of a shop item below the tooltip, in place of the pickup hint.
+    /// </summary>
+    public void SetBuyHint(string text)
+{throw new System.NotImplementedException();}
     public void Display(string text, string description, bool displayGlossaryHint = false)
 {throw new System.NotImplementedException();}
     void IUiTooltip.Display(string title, string description)

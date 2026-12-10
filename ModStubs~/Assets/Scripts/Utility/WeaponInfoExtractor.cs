@@ -31,6 +31,7 @@ public class WeaponInfoExtractor
 
     public readonly WeaponShootType ShootType;
     public readonly bool CanUsePerfectTiming;
+    public readonly bool HasShootOnRelease;
 
     public readonly float EnergyPerShot;
     public readonly float MaxEnergy;

@@ -65,7 +65,9 @@ public class PermanentData : ScriptableObject
     public TutorialState TutorialState ;
     // True once the player has fully released a charged shot, so the "hold" hint is never shown again
     public bool IsHoldHintDone;
-    
+    // True once the player has fired a charged shot on release, so the "hold" / "release" hint is never shown again
+    public bool IsReleaseHintDone;
+
     public TimeStore PlayTime ;
     
     public List<RunState> LastRuns ;

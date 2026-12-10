@@ -11,8 +11,24 @@ public class RewardData : ScriptableObject
     public List<Reward> GetBiomeRewards()
 {throw new System.NotImplementedException();}
     public void ChooseRewards(List<Door> doors)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Rewards already offered in the run and in the fortress (unique ids), saved with the run: the conditions of the next doors
+    /// (max per run/fortress, twice in a row) are the same after loading it and for a guest joining it (shared reward stream).
+    /// </summary>
+    public void CopyHistory(List<string> run, List<string> fortress)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Gives back the history saved by <see cref="CopyHistory"/>, <paramref name="currentDoors"/> are the rewards of the doors of the loaded room.
+    /// </summary>
+    public void LoadHistory(List<string> run, List<string> fortress, List<RewardWithModifiers> currentDoors)
 {throw new System.NotImplementedException();}    
     public Reward GetReward(string uniqueID)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// All the rewards that can be chosen for a door of a normal room.
+	/// </summary>
+	public List<Reward> GetRewards()
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// All the modifiers that can be applied to a door.

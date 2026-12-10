@@ -44,20 +44,20 @@ public class PlayerContext
 	public bool RemoteChoosingRelic;
 
 	/// <summary>
-	/// True for a player who joined a run already started and only watches it (camera on the host, invisible, no action).
-	/// Sent in the state of the player, cleared when the players are back in the hub.
-	/// </summary>
-	public bool IsSpectator;
-
-	/// <summary>
 	/// True if the hearts of this player are all lost (it becomes a ghost while other players are alive).
 	/// </summary>
 	public bool IsDead =>throw null;
 
 	/// <summary>
-	/// True if this player cannot act on the game: a ghost (dead) or a spectator. It only moves.
+	/// True if this player cannot act on the game: a ghost (dead). It only moves.
 	/// </summary>
 	public bool IsGhost =>throw null;
+
+	/// <summary>
+	/// Ghost color shards collected by this player since it became a ghost (comes back to life once
+	/// <see cref="MultiplayerRules.GetGhostShardsToRevive"/> is reached). Only meaningful on its owner machine.
+	/// </summary>
+	public int GhostShards;
 
 	/// <summary>
 	/// True while this player chooses a relic (relic selector open): the room cannot be left.

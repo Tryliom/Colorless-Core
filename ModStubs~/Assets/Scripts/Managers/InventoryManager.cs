@@ -80,6 +80,18 @@ public class InventoryManager
     /// </summary>
     public void DestroyInvokedRelics()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True while relics of this inventory are invoked in the scene (false once suspended by <see cref="SuspendRelics"/>).
+    /// </summary>
+    public bool HasInvokedRelics =>throw null;
+
+    /// <summary>
+    /// Removes the invoked relics from the scene while their owner is a ghost, so that they no longer react to anything.
+    /// Their data is kept in the inventory and their stats are kept as a frozen copy (the hearts given by the relics do not change).
+    /// <see cref="SetupRelics"/> invokes them again.
+    /// </summary>
+    public void SuspendRelics()
+{throw new System.NotImplementedException();}
     public void SetupRelics()
 {throw new System.NotImplementedException();}
     public void AddRelic(Relic relic, Vector3 pickupPosition = default)
@@ -145,11 +157,6 @@ public class InventoryManager
     public void UpdateWeaponData(bool isLeft, WeaponData weaponData)
 {throw new System.NotImplementedException();}
     public void SetWeapon(bool isLeft, WeaponData weaponData)
-{throw new System.NotImplementedException();}
-    /**
-     * The rarity unique doesn't count
-     */
-    public Rarity GetBestWeaponRarity()
 {throw new System.NotImplementedException();}
     public void SetupSpecialAbility()
 {throw new System.NotImplementedException();}    

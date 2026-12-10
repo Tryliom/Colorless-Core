@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MyInspector;
+using TMPro;
 using TryliomUtility;
 using UnityEngine;
 
@@ -21,8 +22,10 @@ public enum Icon
     UniqueRarity, ShortCircuit, NormalDamage, FireDamage, FrostDamage, ElectricDamage, PoisonDamage, SoulDamage, Explosion, FallingStar,
     Level, Experience, Ammo, CriticalGuarantee, FireStorm, PsionicCharge, IllOmen, Energy, EnergyMax, EnergyPerShot, Mana, ManaMax, ManaRegeneration, ManaCost,
     Ricochet,
+    // 123 is another sprite of the icons sprite asset; Haunted temporarily uses the Shadow Curse sprite
+    Haunted = 124,
     // No icon
-    PerfectTiming = -1, SummonWeapon = -2, ChargeWeapon = -3, EnergyWeapon = -4, ManaWeapon = -5, EnergizedAttack = -6, ManaOverload = -7, Recycle = -8,
+    PerfectTiming = -1, SummonWeapon = -2, ChargeWeapon = -3, EnergyWeapon = -4, ManaWeapon = -5, EnergizedAttack = -6, ManaOverload = -7, Recycle = -8, ReleaseCharge = -9,
 }
 
 public static class IconExtension
@@ -38,7 +41,13 @@ internal class IconColorDictionary : UnitySerializedDictionary<Icon, Color> {}
 [CreateAssetMenu(fileName = "IconData", menuName = "ScriptableObjects/IconData", order = 1)]
 public class IconData : ScriptableObject
 {
-    
+
+    /**
+     * Names the icons sprite asset in the sprite tags of the text ("<sprite=0>" -> "<sprite="icons" index=0>"),
+     * so that the icons display in a text whose default sprite asset is another one (e.g. the input icons of the hints).
+     */
+    public string WithSpriteAssetName(string text)
+{throw new System.NotImplementedException();}    
     /**
      * Get all icons that have an explanation
      */

@@ -11,12 +11,20 @@ using UnityEngine.Rendering.Universal;
 public class WeaponDropAnimator : MonoBehaviour
 {
 
-    public void Setup(Weapon weapon, List<SpriteRenderer> spritesPerLevel, CircleCollider2D pickupCollider)
+    public void Setup(Weapon weapon, List<SpriteRenderer> spritesPerLevel, Collider2D pickupCollider)
 {throw new System.NotImplementedException();}    
     public void SkipScale()
 {throw new System.NotImplementedException();}    
     public void LinkToWeaponChest(WeaponChest chest)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Replaces the pickup circle by a box (e.g. weapons side by side above a chest, to not overlap).
+    /// Must be called before Start.
+    /// </summary>
+    public void UseBoxPickupCollider(Vector2 size, Vector2 offset)
+{throw new System.NotImplementedException();}
+    public WeaponChest AssociatedChest =>throw null;
+
     public bool IsLinkedToChest()
 {throw new System.NotImplementedException();}    
     public void Reroll()

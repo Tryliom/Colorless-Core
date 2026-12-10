@@ -56,6 +56,12 @@ public class Reward : ScriptableObject
     [EnumToggleButtons]
     public Rarity Rarity;
 
+    [Header("Difficulty")]
+    [Tooltip("Percentage of enemies added in the room of this reward (0.3 = +30%)")]
+    public float EnemyCountBonus;
+    [Tooltip("Permanent and invisible stats added to the enemies spawned in the room of this reward")]
+    public StatsData EnemyStatsBonus ;
+
     public virtual void GiveReward(Vector3 rewardPosition) {throw new System.NotImplementedException();}    
     public string UniqueID =>throw null;
     public string Name =>throw null;

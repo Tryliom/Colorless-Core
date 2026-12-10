@@ -49,6 +49,11 @@ public class PlayerInputController : MonoBehaviour
     /// </summary>
     [NonSerialized] public PlayerContext Owner;
 
+    /// <summary>
+    /// Ignores the keys of the player (e.g. while typing in the chat): the actions are disabled and the held values released.
+    /// </summary>
+    public void SetInputBlocked(bool blocked)
+{throw new System.NotImplementedException();}
     public void OnPlayerMove(InputValue context)
 {throw new System.NotImplementedException();}
     public void OnPlayerAttack(InputValue context)

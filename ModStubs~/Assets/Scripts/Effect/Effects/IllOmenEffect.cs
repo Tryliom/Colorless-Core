@@ -19,6 +19,17 @@ internal class IllOmenEffectData
 	public readonly ThemeColor Level3ThemeColorEffect;
 
 	public IllOmenEffectData() {}
+	/// <summary>
+	/// Data without a known origin, e.g. for the effect applied by a player of another machine (only the projectile type is used,
+	/// its hits are ignored here: its owner sends them).
+	/// </summary>
+	public IllOmenEffectData(ProjectileId projectileId)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Data with only the aoe type, see <see cref="IllOmenEffectData(ProjectileId)"/>.
+	/// </summary>
+	public IllOmenEffectData(AoeId aoeType)
+{throw new System.NotImplementedException();}
 	public IllOmenEffectData(Projectile projectile)
 {throw new System.NotImplementedException();}
 	public IllOmenEffectData(Aoe aoe)
@@ -42,7 +53,11 @@ public class IllOmenEffect : Effect
 {
     // Convention: every effect must have this static method
     public static Effect Create(GameObject attacker, float value, float time) {throw new System.NotImplementedException();}    
-    public IllOmenEffect() : base(EffectType.Debuff, 3f, true, 30) {}	
+    public IllOmenEffect() : base(EffectType.Debuff, 3f, true, 30) {}
+    public override string GetNetworkData(SourceOrigin origin)
+{throw new System.NotImplementedException();}
+    public override void SetNetworkData(string data)
+{throw new System.NotImplementedException();}	
 
     protected override void OnAttachToGameObject(SourceOrigin origin)
 {throw new System.NotImplementedException();}

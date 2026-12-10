@@ -17,11 +17,10 @@ public class WeaponChest : Chest
 
     public override CollectibleType GetCollectibleType() {throw new System.NotImplementedException();}
     /**
-     * Init the chest for the given room level (0-7).
-     * Choose the weapon rarity based on the level.
-     * If forceUnique is true, the weapon will be unique rarity.
+     * Init the chest with <paramref name="weaponCount"/> weapons, each one with its own random rarity.
+     * If forceUnique is true, the weapons are unique, even when rerolled.
      */
-    public void Initialize(float bonusLevel, bool forceUnique, List<ThemeColor> colorsToInfuse)
+    public void Initialize(bool forceUnique, List<ThemeColor> colorsToInfuse, int weaponCount = 1)
 {throw new System.NotImplementedException();}
     public override void Open()
 {throw new System.NotImplementedException();}    
@@ -29,5 +28,13 @@ public class WeaponChest : Chest
 {throw new System.NotImplementedException();}    
     public override void StopHover()
 {throw new System.NotImplementedException();}
-    public void RerollWeapon()
+    /// <summary>
+    /// Rerolls all the weapons of the chest still on the ground together, each one with a new rarity (still unique for a unique chest).
+    /// </summary>
+    public void RerollWeapons()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Called by the animator of <paramref name="weapon"/> once it disappeared for a reroll: spawns a new weapon in its slot.
+    /// </summary>
+    public void OnWeaponRerolled(Weapon weapon)
 {throw new System.NotImplementedException();}}

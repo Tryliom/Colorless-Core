@@ -137,6 +137,11 @@ public class FModManager : MonoBehaviour
 	public void PlayOnce(SoundEnum sound, Vector3 position = default)
 {throw new System.NotImplementedException();}
 	/**
+	 * Play a sound once at the given position with the given pitch (1 is normal, 2 is double speed, etc.).
+	 */
+	public void PlayOnce(SoundEnum sound, Vector3 position, float pitch)
+{throw new System.NotImplementedException();}
+	/**
 	 * Play a sound bound to the given owner and return the instance. Used for sounds that need to be looped or change over time.
 	 * The sound follows the owner position (unless a position is given or set later), and stops when the owner is destroyed or disabled.
 	 */

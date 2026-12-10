@@ -216,7 +216,7 @@ public class RunData : ScriptableObject
     /// </summary>
     public const float EnemyHealthPerExtraPlayer = 1f;
     /// <summary>
-    /// Number of enemies added per player beyond the first one (+30%).
+    /// Number of enemies added per player beyond the first one (+50%).
     /// </summary>
     public const float EnemyCountPerExtraPlayer = 0.5f;
 
@@ -237,6 +237,14 @@ public class RunData : ScriptableObject
 
     public float EnemyHealthMultiplier =>throw null;
     public float EnemyCountMultiplier =>throw null;
+
+    /// <summary>
+    /// Multiplier of the number of enemies in the next room: players and bonus of the reward of the room.
+    /// </summary>
+    public float RoomEnemyCountMultiplier
+    {
+        get
+=>throw null;    }
 
     /// <summary>
     /// Player controlled by this machine.
@@ -408,10 +416,10 @@ public class RunData : ScriptableObject
     public void AddExperienceToWeapon(WeaponId weaponName, int experience)
 {throw new System.NotImplementedException();}    
     /// <summary>
-    /// Random rarity of a weapon, rolled with the weapon stream of <paramref name="player"/> (the local player by default),
-    /// or with <paramref name="randomSource"/> for a weapon shared by every player (shop).
+    /// Random rarity of a weapon from the rarity weights of <see cref="WeaponsData"/> (same system as the relics), rolled with the
+    /// weapon stream of <paramref name="player"/> (the local player by default), or with <paramref name="randomSource"/>.
     /// </summary>
-    public Rarity GetWeaponRarity(float bonusLevel, PlayerContext player = null, SeededRandom randomSource = null)
+    public Rarity GetWeaponRarity(PlayerContext player = null, SeededRandom randomSource = null)
 {throw new System.NotImplementedException();}
     public bool Roll(float chance, bool isFullDamage = true)
 {throw new System.NotImplementedException();}
@@ -506,6 +514,8 @@ public class RunData : ScriptableObject
     public string GetLevelText()
 {throw new System.NotImplementedException();}    
     public string GetLevelText(RunState runState)
+{throw new System.NotImplementedException();}
+    public string GetLevelText(int mainLevel, int subLevel, bool endless, int endlessLoop, EnemyId bossName = default)
 {throw new System.NotImplementedException();}
     /**
      * Will recalculate the ideal position for falling projectile to be above the top of the screen

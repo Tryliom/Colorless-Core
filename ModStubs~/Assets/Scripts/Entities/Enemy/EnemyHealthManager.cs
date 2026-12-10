@@ -170,16 +170,13 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
     /// <summary>
     /// Online: dies as decided by the host, like killed by a hit (the boss plays its death animation).
     /// </summary>
-    public void KillFromNetwork()
+    public void KillFromNetwork(PlayerContext killer = null)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Online host: damage of a hit of a guest (already computed by the guest), the death is decided here.
     /// </summary>
     public void ApplyNetworkDamage(float toHealth, float toArmor, DamageType type = DamageType.Typeless, bool isCritical = false, PlayerContext fromPlayer = null)
 {throw new System.NotImplementedException();}
-    /// <summary>
-    /// Damage that killed the enemy, never null: its origin is Unknown when the death is not caused by a damage (hole, removal...).
-    /// </summary>
     public Damage GetKillingDamage()
 {throw new System.NotImplementedException();}
     public void TakeDamage(Damage damage)

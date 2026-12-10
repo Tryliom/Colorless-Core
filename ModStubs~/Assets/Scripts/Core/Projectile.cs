@@ -727,6 +727,11 @@ private string GetToolAssignmentSummary()
     private float _currentChanceToApplyEffect;
     private int _currentEffectStacks;
 
+    /// <summary>
+    /// True when the last bounce of this projectile (<see cref="GameEvents.OnProjectileBounce"/>) was on an enemy, false on a wall or the ground.
+    /// </summary>
+    public bool IsLastBounceOnEnemy =>throw null;
+
     // Return to sender
     private bool _returnToSenderActive;
     private ReturnToSenderSettings _returnToSenderActiveSettings;
@@ -796,9 +801,20 @@ private string GetToolAssignmentSummary()
     public bool IsRemoteCopy =>throw null;
 
     /// <summary>
-    /// Bounce of the projectile of the owner (another machine), applied to this copy.
+    /// Movement of this projectile sent to the copies of the other machines (start and bounces).
     /// </summary>
-    public void ApplyNetworkBounce(Vector2 position, Vector2 direction, int bouncesLeft)
+    public ProjectileNetworkState GetNetworkState()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True for a copy waiting for the start (position, direction) of the projectile of its owner, see <see cref="StartNetworkSpawnSync"/>.
+    /// </summary>
+    public bool IsAwaitingNetworkSpawn =>throw null;
+
+    /// <summary>
+    /// Start or bounce of the projectile of the owner (another machine), applied to this copy. A bounce on an enemy is not done by
+    /// the copy itself (it goes through the enemies): its bounce event is raised here (speed gained by the bouncing ball, relics...).
+    /// </summary>
+    public void ApplyNetworkState(in ProjectileNetworkState state, bool isSpawn, bool isEnemyBounce)
 {throw new System.NotImplementedException();}    
     public void DestroyProjectile()
 {throw new System.NotImplementedException();}    

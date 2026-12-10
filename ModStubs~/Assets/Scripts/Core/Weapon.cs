@@ -301,15 +301,21 @@ public class WeaponShootSettings
     public float ChargeTimeRatio = 1f;
     [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("Will only charge the first shot, the rest will be normal shots")]
     public bool OnlyChargeOnce;
-    [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("Allow the weapon to be fired before being fully charged with boosted stats (in WeaponData)")]
+    [ShowIf(nameof(CanShowPerfectTiming)),Tooltip("Allow the weapon to be fired before being fully charged with boosted stats (in WeaponData)")]
     public bool CanPerfectTiming;
-    
+    [ShowIf(nameof(WeaponShootType), WeaponShootType.Charged),Tooltip("The player keeps charging while holding and the shot is fired on release (once the minimum charge is reached) instead of automatically. Cannot use perfect timing.")]
+    public bool ShootOnRelease;
+    [ShowIf(nameof(CanShowReleaseSettings)),Tooltip("Stats added to the released shot, multiplied by the number of charges (1 charge = the charge time, capped at 3 charges)")]
+    public StatsData ReleaseChargeStats = new () { TotalDamagePercentage = 1f, ProjectileSpeedPercentage = 0.2f, ProjectileSizePercentage = 0.2f };
+
     [Foldout("Settings")]
     [InlineProperty]
     public ShootSettings ShootSettings = new ();
     
     // Inspector
     private bool HasMoreThanOneShoot => ShootCount.Max > 1;
+    private bool CanShowPerfectTiming => WeaponShootType is WeaponShootType.Charged && !ShootOnRelease;
+    private bool CanShowReleaseSettings => WeaponShootType is WeaponShootType.Charged && ShootOnRelease;
 }
 
 [Serializable]
@@ -707,6 +713,13 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     {
         get
 =>throw null;    }
+
+    /// <summary>
+    /// Number of charges of the current shot when it was fired on release (0 otherwise), readable while its projectiles are created.
+    /// </summary>
+    public float NextShootReleaseChargeCount { get; private set; }
+
+    public const int MaxReleaseCharges = 3;
     
     // Shoot settings management
     private WeaponShootSettings _currentWeaponShootSettings;
@@ -767,7 +780,11 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     /// </summary>
     public bool OnActiveManaAttackPressed()
 {throw new System.NotImplementedException();}
-    public void ShootFromWeaponController(bool perfectTiming)
+    /// <summary>
+    /// Shoots from a player input. <paramref name="releaseChargeCount"/> is the number of charges of a shot fired on release
+    /// (0 when not released): it multiplies the release charge stats of the current shoot settings.
+    /// </summary>
+    public void ShootFromWeaponController(bool perfectTiming, float releaseChargeCount = 0f)
 {throw new System.NotImplementedException();}
     public void Shoot(Vector2 shootDirection = default, bool noAnimation = false)
 {throw new System.NotImplementedException();}
@@ -983,6 +1000,36 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     public bool CanUsePerfectTiming(float currentCooldown)
 {throw new System.NotImplementedException();}
     public bool IsAbleToUsePerfectTiming()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when the current shot is a Charged shot fired when the attack button is released.
+    /// </summary>
+    public bool IsShootOnRelease()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when one of the shoot settings is a Charged shot fired on release (also works on a weapon prefab).
+    /// </summary>
+    public bool HasShootOnRelease()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Number of charges of the shot on release (1 = minimum charge required to shoot, up to <see cref="MaxReleaseCharges"/>), as computed the last time the attack was held.
+    /// </summary>
+    public float GetReleaseChargeCount() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True once the shot on release reached its maximum number of charges.
+    /// </summary>
+    public bool IsReleaseFullyCharged() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Updates the charge of a shot on release while the attack is held: <paramref name="cooldown"/> is the charge cooldown
+    /// (from the charge time down to 0 at the minimum charge), the charge then keeps growing up to <see cref="MaxReleaseCharges"/>.
+    /// Plays a sound with a growing pitch at each completed charge and spawns particles around the weapon once fully charged.
+    /// </summary>
+    public void UpdateReleaseCharge(float cooldown, float deltaTime)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Forgets the charge of the shot on release (after a shot or when the attack is released too early).
+    /// </summary>
+    public void ResetReleaseCharge()
 {throw new System.NotImplementedException();}
     /**
      * Calculate the average damage multiplier of the weapon based on the shoot settings

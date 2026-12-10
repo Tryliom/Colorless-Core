@@ -16,5 +16,10 @@ public class Coin : Collectible
 {throw new System.NotImplementedException();}    
     public void SetCoinType(CoinType coinType)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Gives <paramref name="amount"/> gold instead of the value of the coin type.
+    /// </summary>
+    public void SetCustomAmount(int amount)
+{throw new System.NotImplementedException();}    
     public CoinType GetCoinType()
 {throw new System.NotImplementedException();}}

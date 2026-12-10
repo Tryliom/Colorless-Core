@@ -143,6 +143,19 @@ public class StatsData
     /// to skip recomputing stats derived from this instance when nothing changed.
     /// </summary>
     public int Version =>throw null;
+
+    [NonSerialized] private int _version;
+
+    private void SetValue<T>(ref T field, T value) where T : struct, IEquatable<T>
+    {
+        if (field.Equals(value))
+        {
+            return;
+        }
+
+        field = value;
+        _version++;
+    }
     
     public bool ShowModifiedOnly;
     [ShowIf(nameof(ShowRedHeartContainers))]
@@ -184,7 +197,7 @@ public class StatsData
     private bool ShowAttackSpeedPercentage => CanShowField || _attackSpeedPercentage != 0;
     [ShowIf(nameof(ShowTotalDamagePercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _totalDamagePercentage;
-    public float TotalDamagePercentage { get =>throw null;set =>throw null;}
+    public float TotalDamagePercentage { get => _totalDamagePercentage; set => SetValue(ref _totalDamagePercentage, value); }
     private bool ShowTotalDamagePercentage => CanShowField || _totalDamagePercentage != 0;
     [ShowIf(nameof(ShowWeaponDamagePercentage))]
     [SerializeField,Foldout("Basic Stats")] private float _weaponDamagePercentage;
@@ -248,11 +261,11 @@ public class StatsData
     private bool ShowSoulDamagePercentage => CanShowField || _soulDamagePercentage != 0;
     [ShowIf(nameof(ShowProjectileSpeedPercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileSpeedPercentage;
-    public float ProjectileSpeedPercentage { get =>throw null;set =>throw null;}
+    public float ProjectileSpeedPercentage { get => _projectileSpeedPercentage; set => SetValue(ref _projectileSpeedPercentage, value); }
     private bool ShowProjectileSpeedPercentage => CanShowField || _projectileSpeedPercentage != 0;
     [ShowIf(nameof(ShowProjectileSizePercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileSizePercentage;
-    public float ProjectileSizePercentage { get =>throw null;set =>throw null;}
+    public float ProjectileSizePercentage { get => _projectileSizePercentage; set => SetValue(ref _projectileSizePercentage, value); }
     private bool ShowProjectileSizePercentage => CanShowField || _projectileSizePercentage != 0;
     [ShowIf(nameof(ShowProjectileRangePercentage))]
     [SerializeField,Foldout("Projectile")] private float _projectileRangePercentage;

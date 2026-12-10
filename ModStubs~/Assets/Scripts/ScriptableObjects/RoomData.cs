@@ -124,6 +124,12 @@ public class RoomData : ScriptableObject
      */
     public Room GetRandomRoom()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Forgets what the previous run picked (last room size, last scenarios): every machine starts the run from the same state,
+    /// whatever its previous run was (otherwise the "no two small rooms in a row" rule picks another first room for a guest).
+    /// </summary>
+    public void ResetRunHistory()
+{throw new System.NotImplementedException();}
     public void ShuffleRoomPool()
 {throw new System.NotImplementedException();}
     /**
@@ -149,6 +155,7 @@ public class RoomData : ScriptableObject
     public void SetRoomPool(List<string> pool)
 {throw new System.NotImplementedException();}
     public int LastScenarioIndex { get =>throw null;set =>throw null;}
+    public RoomSizeType LastRoomType { get =>throw null;set =>throw null;}
     public int LastEliteScenarioIndex { get =>throw null;set =>throw null;}
 
     public Room GetRoom(string roomName)

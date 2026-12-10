@@ -13,6 +13,8 @@ public class GeneralData : ScriptableObject
     public bool AlwaysShowHealthAboveCharacter;
     [Tooltip("Displays the current and best DPS at the top right of the player UI")]
     public bool ShowDps;
+    [Tooltip("Displays every stat in the stats window, including the ones at 0")]
+    public bool ShowAllStats;
     [Range(0f, 1f),Tooltip("Opacity of the projectiles, aoes and rays of the player")]
     public float OwnAttacksOpacity ;
     

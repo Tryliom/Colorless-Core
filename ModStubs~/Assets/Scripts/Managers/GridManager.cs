@@ -109,14 +109,22 @@ public class GridManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     /**
      * Updates the enemy spawn position lists (Near, Medium, Far) relative to the player.
-     * Only recomputes if the player has moved to a different cell since the last call.
      * <param name="minNear">Minimum number of Near spawn positions to guarantee.</param>
      * <param name="minMedium">Minimum number of Medium spawn positions to guarantee.</param>
      * <param name="minFar">Minimum number of Far spawn positions to guarantee.</param>
-     * <param name="spawnNearDoors">If true, restricts spawn positions to cells that are in the direction of the doors (not behind the player), within <paramref name="maxDoorDistance"/> of the player, and within 6 units vertically from the doors.</param>
-     * <param name="maxDoorDistance">Maximum Manhattan distance from a door to consider a cell as valid when <paramref name="spawnNearDoors"/> is true.</param>
+     * <param name="spawnNearDoors">If true, the spawn positions are in the direction of the doors (in a cone around it, not behind the player),
+     * between the player and the doors, within <paramref name="maxDoorDistance"/> of the player (see UpdateDoorSpawnCells).</param>
+     * <param name="maxDoorDistance">Maximum distance from the player of the door spawns, extended when there is not enough room.</param>
      */
     public void UpdateEnemySpawnPositions(int minNear = 0, int minMedium = 0, int minFar = 0, bool spawnNearDoors = true, int maxDoorDistance = 15)
+{throw new System.NotImplementedException();}
+    /**
+     * Takes a spawn position of <paramref name="level"/> (removed from its list), as far as possible from <paramref name="usedPositions"/>
+     * (the enemies spawned with it, the taken position is added) and from the living enemies: the first one at least
+     * <see cref="MinEnemySpawnSpacing"/> away from them, else the farthest one. Falls back on the other levels, then around the player.
+     * Call UpdateEnemySpawnPositions first.
+     */
+    public Vector3 TakeEnemySpawnPosition(EnemySpawnDistanceLevel level, List<Vector3> usedPositions)
 {throw new System.NotImplementedException();}
     /**
      * Returns the spawn positions for the given distance level as world positions.

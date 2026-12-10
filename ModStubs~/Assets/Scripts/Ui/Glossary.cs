@@ -65,6 +65,12 @@ public class Glossary : BaseMenu
 {throw new System.NotImplementedException();}
 	public void Unhover()
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// Forgets <paramref name="hovered"/> only if it is the hovered object: another element hovered since stays hovered
+	/// (e.g. a weapon icon disabled or a pickup left while the cursor is on a relic).
+	/// </summary>
+	public void Unhover(Component hovered)
+{throw new System.NotImplementedException();}
 	protected override void OnDisplay()
 {throw new System.NotImplementedException();}
 	protected override void OnHide(bool byEscape = false)
