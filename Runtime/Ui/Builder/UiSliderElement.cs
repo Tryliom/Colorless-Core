@@ -5,12 +5,17 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Slider element with an input field displaying the value, which can also be edited directly.
+/// The label is on the left and the field (value + slider) on the right, like the toggles and the dropdowns.
 /// The value can be bound to a getter/setter (code) or to a member (editor).
 /// </summary>
 public class UiSliderElement : UiElement
 {
     [SerializeField] private Slider _slider;
     [SerializeField] private TMP_InputField _inputField;
+    [Tooltip("Container of the value and the slider, placed on the right of the label when the label is displayed")]
+    [SerializeField] private RectTransform _field;
+    [Tooltip("Start of the field when the label is displayed, as a fraction of the element")]
+    [SerializeField, Range(0f, 1f)] private float _labelWidth = 0.55f;
 
     private UiValueFormat _format = UiValueFormat.Percent;
     private float _step;
@@ -157,6 +162,22 @@ public class UiSliderElement : UiElement
         }
 
         Refresh();
+    }
+
+    /// <summary>
+    /// The field uses the full width without label, else it is placed on the right of the label.
+    /// </summary>
+    protected override void OnLabelChanged()
+    {
+        if (!_field || !_label)
+        {
+            return;
+        }
+
+        // The label object is hidden by SetLabel when the text is empty
+        var hasLabel = _label.gameObject.activeSelf;
+
+        _field.anchorMin = new Vector2(hasLabel ? _labelWidth : 0f, _field.anchorMin.y);
     }
 
     private float Snap(float value)
