@@ -76,6 +76,10 @@ namespace ColorlessOdyssey
 
 			ApplyProjectSettings(Path.Combine(source, SettingsFile));
 			AssetDatabase.Refresh();
+
+			// A script moved from the game into the package keeps its GUID: if the package was updated while the old stub
+			// still existed, Unity ignored the package copy (immutable folder). The stub is gone now, so import it again.
+			AssetDatabase.ImportAsset($"Packages/{PackageName}", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
 			Debug.Log($"[ModStubsSync] {count} files copied to {TargetFolder}.");
 		}
 
