@@ -335,6 +335,34 @@ public class UiWindow : MonoBehaviour
     }
 
     /// <summary>
+    /// Vertical window: places <paramref name="left"/> and <paramref name="right"/> (added one after the other) side by side
+    /// on one row sharing the width, at the place of <paramref name="left"/>.
+    /// </summary>
+    public void PlaceOnSameRow(UiSection left, UiSection right)
+    {
+        if (!left || !right || _layout.Direction != UiSectionsDirection.Vertical || left.transform.parent != right.transform.parent)
+        {
+            return;
+        }
+
+        var parent = left.transform.parent;
+        var row = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        var rect = (RectTransform) row.transform;
+        var group = row.GetComponent<HorizontalLayoutGroup>();
+
+        rect.SetParent(parent, false);
+        rect.SetSiblingIndex(left.transform.GetSiblingIndex());
+        group.childAlignment = TextAnchor.UpperLeft;
+        group.childControlWidth = true;
+        group.childControlHeight = true;
+        group.childForceExpandWidth = true;
+        group.childForceExpandHeight = false;
+        group.spacing = _layout.Spacing;
+        left.transform.SetParent(rect, false);
+        right.transform.SetParent(rect, false);
+    }
+
+    /// <summary>
     /// Direction used to size a section: the sticky sections are stacked rows, also in a horizontal window.
     /// </summary>
     private UiSectionsDirection GetSectionDirection(bool sticky)
