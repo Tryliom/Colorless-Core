@@ -4,9 +4,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 /// <summary>
-/// Dropdown element based on the settings menu dropdown. Options can be localized.
+/// Dropdown element based on the settings menu dropdown. Options can be localized and have an image (image only or image + text).
 /// The selected index can be bound to a getter/setter (code) or to a member (editor, int or enum).
 /// </summary>
 public class UiDropdownElement : UiElement
@@ -14,7 +15,14 @@ public class UiDropdownElement : UiElement
     [SerializeField] private TMP_Dropdown _dropdown;
 
     private readonly List<UiText> _options = new ();
+    private readonly List<Sprite> _optionImages = new ();
     private readonly List<string> _resolvedOptions = new ();
+    private readonly List<TMP_Dropdown.OptionData> _imageOptions = new ();
+
+    // Space in pixels between an option image and its text
+    private const float ImageSpacing = 6f;
+    // Minimum height in pixels of the options of a dropdown with images, so the images stay readable
+    private const float ImageItemHeight = 48f;
 
     private Func<int> _getter;
     private Action<int> _setter;
@@ -22,6 +30,8 @@ public class UiDropdownElement : UiElement
     private UiMemberBinding _binding;
     private bool _isListening;
     private bool _isListeningLocale;
+    private bool _hasDefaultFieldStart;
+    private float _defaultFieldStart;
 
     public TMP_Dropdown Dropdown => _dropdown;
 
@@ -68,11 +78,32 @@ public class UiDropdownElement : UiElement
     /// </summary>
     public UiDropdownElement SetOptions(IList<UiText> options)
     {
+        return SetOptions(options, null);
+    }
+
+    /// <summary>
+    /// Replaces the options with an image per option (same index, null = no image). An option with an image and an empty text
+    /// only displays its image.
+    /// </summary>
+    public UiDropdownElement SetOptions(IList<UiText> options, IList<Sprite> images)
+    {
         _options.Clear();
+        _optionImages.Clear();
 
         if (options != null)
         {
             _options.AddRange(options);
+        }
+
+        if (images != null)
+        {
+            _optionImages.AddRange(images);
+        }
+
+        // Image only options: one empty text per image
+        while (_options.Count < _optionImages.Count)
+        {
+            _options.Add(null);
         }
 
         RefreshOptions();
@@ -151,6 +182,25 @@ public class UiDropdownElement : UiElement
         _dropdown.interactable = interactable;
     }
 
+    protected override void OnLabelChanged()
+    {
+        if (!_dropdown || !_label)
+        {
+            return;
+        }
+
+        var rect = (RectTransform) _dropdown.transform;
+
+        if (!_hasDefaultFieldStart)
+        {
+            _hasDefaultFieldStart = true;
+            _defaultFieldStart = rect.anchorMin.x;
+        }
+
+        // The label object is hidden by SetLabel when the text is empty: the dropdown uses the whole width
+        rect.anchorMin = new Vector2(_label.gameObject.activeSelf ? _defaultFieldStart : 0f, rect.anchorMin.y);
+    }
+
     public override void ApplyDefinition(UiElementDefinition definition)
     {
         base.ApplyDefinition(definition);
@@ -168,7 +218,7 @@ public class UiDropdownElement : UiElement
             }
             else
             {
-                SetOptions(dropdownDefinition.Options);
+                SetOptions(dropdownDefinition.Options, dropdownDefinition.OptionImages);
             }
 
             SetValueWithoutNotify(dropdownDefinition.DefaultValue);
@@ -189,8 +239,104 @@ public class UiDropdownElement : UiElement
         }
 
         _dropdown.ClearOptions();
-        _dropdown.AddOptions(_resolvedOptions);
+
+        if (HasImages())
+        {
+            EnsureImageSlots();
+            _imageOptions.Clear();
+
+            for (var i = 0; i < _resolvedOptions.Count; i++)
+            {
+                _imageOptions.Add(new TMP_Dropdown.OptionData(_resolvedOptions[i], i < _optionImages.Count ? _optionImages[i] : null, Color.white));
+            }
+
+            _dropdown.AddOptions(_imageOptions);
+        }
+        else
+        {
+            _dropdown.AddOptions(_resolvedOptions);
+        }
+
         _dropdown.SetValueWithoutNotify(Mathf.Clamp(value, 0, Mathf.Max(0, _resolvedOptions.Count - 1)));
+    }
+
+    private bool HasImages()
+    {
+        foreach (var image in _optionImages)
+        {
+            if (image)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Adds the caption and item images to the dropdown when its prefab has none: a square on the left of the text,
+    /// the text being moved on its right. The list of options is created from the template, so it gets the item image.
+    /// </summary>
+    private void EnsureImageSlots()
+    {
+        if (!_dropdown.captionImage)
+        {
+            _dropdown.captionImage = CreateImageSlot((RectTransform) _dropdown.transform, "Caption Image", _dropdown.captionText, 0f);
+        }
+
+        if (!_dropdown.itemImage && _dropdown.template)
+        {
+            var item = _dropdown.itemText ? (RectTransform) _dropdown.itemText.transform.parent : null;
+
+            if (item)
+            {
+                if (item.rect.height < ImageItemHeight)
+                {
+                    item.sizeDelta = new Vector2(item.sizeDelta.x, item.sizeDelta.y + ImageItemHeight - item.rect.height);
+                }
+
+                _dropdown.itemImage = CreateImageSlot(item, "Item Image", _dropdown.itemText, ImageItemHeight - ImageSpacing);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Square image on the left of <paramref name="text"/>. A <paramref name="size"/> &lt;= 0 uses the height of the text area.
+    /// </summary>
+    private static Image CreateImageSlot(RectTransform parent, string name, TMP_Text text, float size)
+    {
+        var imageObject = new GameObject(name, typeof(RectTransform));
+        var rect = (RectTransform) imageObject.transform;
+        var image = imageObject.AddComponent<Image>();
+
+        if (size <= 0f)
+        {
+            size = text ? text.rectTransform.rect.height : parent.rect.height;
+        }
+
+        if (size <= 0f)
+        {
+            size = parent.rect.height;
+        }
+
+        rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(0f, 0.5f);
+        rect.anchorMax = new Vector2(0f, 0.5f);
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.sizeDelta = new Vector2(size, size);
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        image.enabled = false;
+
+        if (text)
+        {
+            var textRect = text.rectTransform;
+
+            rect.anchoredPosition = new Vector2(textRect.offsetMin.x, 0f);
+            textRect.offsetMin = new Vector2(textRect.offsetMin.x + size + ImageSpacing, textRect.offsetMin.y);
+        }
+
+        return image;
     }
 
     private void OnLocaleChanged(Locale locale)

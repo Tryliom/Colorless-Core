@@ -98,6 +98,13 @@ public class UiMemberBinding
             return false;
         }
 
+        // Objects and interfaces (e.g. IUiCollection) are returned as they are
+        if (raw is T typed)
+        {
+            value = typed;
+            return true;
+        }
+
         value = (T) Convert.ChangeType(raw, typeof(T));
 
         return true;

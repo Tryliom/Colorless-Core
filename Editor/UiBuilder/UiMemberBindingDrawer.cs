@@ -248,6 +248,12 @@ public class UiMemberBindingDrawer : PropertyDrawer
             return memberType == typeof(int) || memberType.IsEnum;
         }
 
+        // Interfaces (e.g. IUiCollection): any member returning an implementation
+        if (valueType.IsInterface)
+        {
+            return valueType.IsAssignableFrom(memberType);
+        }
+
         return memberType == valueType;
     }
 }

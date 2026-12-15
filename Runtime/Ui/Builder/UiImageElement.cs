@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TryliomUtility;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,7 @@ public class UiImageElement : UiElement
     [SerializeField] private Image _image;
 
     private TraditionalAnimation _animation;
+    private readonly List<Image> _layers = new ();
     private Vector2 _size;
     private bool _hasFixedHeight;
 
@@ -44,6 +46,17 @@ public class UiImageElement : UiElement
         }
 
         UpdateLayout();
+
+        return this;
+    }
+
+    /// <summary>
+    /// Displays several sprites on top of each other (e.g. the color layers of a projectile) and stops the animation.
+    /// </summary>
+    public UiImageElement SetLayers(IReadOnlyList<UiImageLayer> layers)
+    {
+        SetSprite(layers is { Count: > 0 } ? layers[0].Sprite : null);
+        UiImageLayers.Apply(_image, layers, _layers);
 
         return this;
     }

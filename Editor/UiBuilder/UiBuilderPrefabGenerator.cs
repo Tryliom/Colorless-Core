@@ -51,6 +51,10 @@ public static class UiBuilderPrefabGenerator
     private const float SearchClearWidth = 40f;
     private static readonly Color SearchBackgroundColor = new (0f, 0f, 0f, 0.6f);
     private static readonly Color SearchPlaceholderColor = new (1f, 1f, 1f, 0.45f);
+    private static readonly Color CollectionBackgroundColor = new (0f, 0f, 0f, 0.35f);
+    private const float CollectionSpacing = 6f;
+    private const float CollectionRowSpacing = 2f;
+    private const int CollectionPadding = 8;
 
     private static TMP_FontAsset _font;
     private static TMP_SpriteAsset _icons;
@@ -106,6 +110,7 @@ public static class UiBuilderPrefabGenerator
             data.SeparatorPrefab = GetOrCreate(data.SeparatorPrefab, "UiSeparator", scene, CreateSeparator, overwrite);
             data.ImagePrefab = GetOrCreate(data.ImagePrefab, "UiImage", scene, CreateImage, overwrite);
             data.CustomPrefab = GetOrCreate(data.CustomPrefab, "UiCustom", scene, CreateCustom, overwrite);
+            data.CollectionPrefab = GetOrCreate(data.CollectionPrefab, "UiCollection", scene, CreateCollection, overwrite);
             data.ScrollViewPrefab = GetOrCreate(data.ScrollViewPrefab, "UiScrollView", scene, CreateScrollView, overwrite);
             data.SectionPrefab = GetOrCreate(data.SectionPrefab, "UiSection", scene, CreateSection, overwrite);
             data.WindowFramePrefab = GetOrCreate(data.WindowFramePrefab, "UiWindowFrame", scene, CreateWindowFrame, overwrite);
@@ -817,6 +822,76 @@ public static class UiBuilderPrefabGenerator
                 graphic.enabled = true;
             }
         }
+    }
+
+    /// <summary>
+    /// List / dictionary editor: header (name and count), lines (filled at runtime) and a footer holding the add button.
+    /// The height follows its content.
+    /// </summary>
+    private static GameObject CreateCollection(Scene scene)
+    {
+        var root = CreateRoot(scene, new Vector2(400f, 100f), -1f);
+        var background = root.AddComponent<Image>();
+
+        background.sprite = LoadSprite(WhitePanelSpritePath, WhitePanelSpriteName);
+        background.type = Image.Type.Sliced;
+        background.color = CollectionBackgroundColor;
+        background.raycastTarget = false;
+
+        var group = root.AddComponent<VerticalLayoutGroup>();
+
+        SetupGroup(group, CollectionSpacing);
+        group.padding = new RectOffset(CollectionPadding, CollectionPadding, CollectionPadding, CollectionPadding);
+
+        // Header: name on the left, number of entries on the right
+        var header = new GameObject("Header", typeof(RectTransform));
+
+        header.transform.SetParent(root.transform, false);
+
+        var headerLayout = header.AddComponent<LayoutElement>();
+
+        headerLayout.preferredHeight = ToggleHeight;
+        headerLayout.minHeight = ToggleHeight;
+
+        var label = CreateText(header.transform, "Text", TextAlignmentOptions.Left);
+        var count = CreateText(header.transform, "Count", TextAlignmentOptions.Right);
+
+        ApplyAutoSize(label, LabelFontSize, LabelFontMin, LabelFontSize);
+        ApplyAutoSize(count, LabelFontSize, LabelFontMin, LabelFontSize);
+        label.rectTransform.anchorMax = new Vector2(0.8f, 1f);
+        count.rectTransform.anchorMin = new Vector2(0.8f, 0f);
+        count.text = "0";
+
+        var rows = new GameObject("Rows", typeof(RectTransform));
+
+        rows.transform.SetParent(root.transform, false);
+        SetupGroup(rows.AddComponent<VerticalLayoutGroup>(), CollectionRowSpacing);
+
+        // Footer: add button (list) or key selector (dictionary), on the right
+        var footer = new GameObject("Footer", typeof(RectTransform));
+
+        footer.transform.SetParent(root.transform, false);
+
+        var footerGroup = footer.AddComponent<HorizontalLayoutGroup>();
+
+        footerGroup.childAlignment = TextAnchor.MiddleRight;
+        footerGroup.childControlWidth = true;
+        footerGroup.childControlHeight = true;
+        footerGroup.childForceExpandWidth = false;
+        footerGroup.childForceExpandHeight = false;
+
+        var footerLayout = footer.AddComponent<LayoutElement>();
+
+        footerLayout.minHeight = ToggleHeight;
+
+        var element = root.AddComponent<UiCollectionElement>();
+
+        SetReference(element, "_label", label);
+        SetReference(element, "_count", count);
+        SetReference(element, "_rows", rows.transform);
+        SetReference(element, "_footer", footer.transform);
+
+        return root;
     }
 
     /// <summary>

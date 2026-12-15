@@ -415,6 +415,8 @@ public class UiDropdownDefinition : UiElementDefinition
 {
     [Tooltip("Displayed options. Empty with an enum binding = enum names")]
     public List<UiText> Options = new ();
+    [Tooltip("Optional image of each option (same index as Options). An option with an image and an empty text only shows its image")]
+    public List<Sprite> OptionImages = new ();
     [Tooltip("Index used when there is no binding")]
     public int DefaultValue;
     [UiBindingType(typeof(int))]
@@ -423,6 +425,17 @@ public class UiDropdownDefinition : UiElementDefinition
 
     public override string TypeName => "Dropdown";
     public override UiElement GetPrefab(InterfaceData data) => data.DropdownPrefab;
+}
+
+[Serializable, TypeLabel("List / Dictionary")]
+public class UiCollectionDefinition : UiElementDefinition
+{
+    [UiBindingType(typeof(IUiCollection))]
+    [Tooltip("Member returning the displayed list or dictionary (IUiCollection), e.g. a property of a ScriptableObject")]
+    public UiMemberBinding Binding = new ();
+
+    public override string TypeName => "List / Dictionary";
+    public override UiElement GetPrefab(InterfaceData data) => data.CollectionPrefab;
 }
 
 [Serializable, TypeLabel("Search")]

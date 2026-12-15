@@ -42,6 +42,8 @@ public class InterfaceData : ScriptableObject
     public UiSeparatorElement SeparatorPrefab;
     public UiImageElement ImagePrefab;
     public UiCustomElement CustomPrefab;
+    [Tooltip("List / dictionary editor (lines with a remove button, add button or key selector)")]
+    public UiCollectionElement CollectionPrefab;
     [Tooltip("Element types declared outside of the core (e.g. game-specific elements), retrieved by type with GetExtraElement")]
     public List<UiElement> ExtraElementPrefabs = new ();
 

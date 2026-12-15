@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -23,6 +24,10 @@ public class UiButtonElement : UiElement
     private UiButtonTextPosition _textPosition;
     private float _iconPadding = IconPadding;
     private UiHoldRepeat _holdRepeat;
+    private readonly List<Image> _iconLayers = new ();
+    private bool _compactLabel;
+    private float _compactFontSize;
+    private const float CompactFontRatio = 0.6f;
 
     public Button Button => _button;
     public Image Icon => _icon;
@@ -151,6 +156,62 @@ public class UiButtonElement : UiElement
     }
 
     /// <summary>
+    /// Displays an icon made of several sprites on top of each other (e.g. the color layers of a projectile).
+    /// </summary>
+    public UiButtonElement SetIconLayers(IReadOnlyList<UiImageLayer> layers, UiButtonTextPosition textPosition = UiButtonTextPosition.Bottom)
+    {
+        SetIcon(layers is { Count: > 0 } ? layers[0].Sprite : null, textPosition);
+        UiImageLayers.Apply(_icon, layers, _iconLayers);
+
+        return this;
+    }
+
+    /// <summary>
+    /// Small button with a single symbol (e.g. "x", "+"): the text uses the whole button with a fixed size
+    /// (<paramref name="fontSize"/>, 0 = 60% of the button height) and the drawn glyph is centered in the button,
+    /// from its metrics (the lines of the pixel font leave space above lowercase symbols).
+    /// </summary>
+    public UiButtonElement SetCompactLabel(float fontSize = 0f)
+    {
+        _compactLabel = true;
+        _compactFontSize = fontSize;
+
+        if (_label)
+        {
+            _label.alignment = TMPro.TextAlignmentOptions.Center;
+            _label.enableAutoSizing = false;
+        }
+
+        UpdateContentLayout();
+
+        return this;
+    }
+
+    /// <summary>
+    /// Offset in pixels moving the ink of the first character of the label to the center of the line (compact labels).
+    /// </summary>
+    private Vector2 GetGlyphCenterOffset(float fontSize)
+    {
+        var font = _label.font;
+        var text = _label.text;
+
+        if (!font || string.IsNullOrEmpty(text) || !font.characterLookupTable.TryGetValue(text[0], out var character))
+        {
+            return Vector2.zero;
+        }
+
+        var face = font.faceInfo;
+        var metrics = character.glyph.metrics;
+        var scale = fontSize / face.pointSize * face.scale;
+        // Center of the line box (vertical alignment) and of the drawn glyph, relative to the baseline
+        var lineCenter = (face.ascentLine + face.descentLine) * 0.5f;
+        var inkCenter = metrics.horizontalBearingY - metrics.height * 0.5f;
+        var inkCenterX = metrics.horizontalBearingX + metrics.width * 0.5f;
+
+        return new Vector2((metrics.horizontalAdvance * 0.5f - inkCenterX) * scale, (lineCenter - inkCenter) * scale);
+    }
+
+    /// <summary>
     /// Space between the icon and the edges of its area, a larger value making the icon smaller.
     /// </summary>
     public UiButtonElement SetIconPadding(float padding)
@@ -191,8 +252,21 @@ public class UiButtonElement : UiElement
                 SetAnchors(textRect, 0f, TextRatio);
             }
 
-            textRect.offsetMin = new Vector2(TextHorizontalPadding * 0.5f, 0f);
-            textRect.offsetMax = new Vector2(-TextHorizontalPadding * 0.5f, 0f);
+            if (_compactLabel && !hasIcon)
+            {
+                var height = RectTransform.rect.height;
+                var fontSize = _compactFontSize > 0f ? _compactFontSize : Mathf.Max(1f, height * CompactFontRatio);
+                var offset = GetGlyphCenterOffset(fontSize);
+
+                _label.fontSize = fontSize;
+                textRect.offsetMin = offset;
+                textRect.offsetMax = offset;
+            }
+            else
+            {
+                textRect.offsetMin = new Vector2(TextHorizontalPadding * 0.5f, 0f);
+                textRect.offsetMax = new Vector2(-TextHorizontalPadding * 0.5f, 0f);
+            }
         }
 
         if (!hasIcon)
