@@ -17,8 +17,9 @@ using Debug = UnityEngine.Debug;
 /// - Arms (files with a HANDLE_L_END and/or HANDLE_R_END layer, whatever their name): one sheet per end layer and one for
 ///   the PLACEHOLDER, "fireman-attack-daggerl1" gives "attack-handl1-end.png" and "attack-handl1-placeholder.png",
 ///   a file with both hands gives "attack-handl1-end.png", "attack-handr1-end.png" and "attack-weapon1-placeholder.png".
-/// - Body and legs (the other files): one sheet with the visible layers except the handles, plus one sheet per
-///   HANDLE_L_START / HANDLE_R_START layer, "fireman-idle-body1" gives "idle-body1.png", "idle-handl1-start.png" and "idle-handr1-start.png".
+/// - Body (the other files): one sheet per visible layer, named with its order from the bottom and its name, the handles included:
+///   "fireman-idle-body1" gives "idle-body1-00-cape.png", "idle-body1-01-body.png", "idle-body1-02-handle_l_start.png"...
+/// - Legs (files with a "legs" part): one sheet with the visible layers, "fireman-idle-legs1" gives "idle-legs1.png".
 /// All PNGs get the TextureImportPresetApplier settings, in Multiple mode sliced 64x64.
 /// </summary>
 public static class AsepriteCharacterExporter
@@ -193,16 +194,14 @@ public static class AsepriteCharacterExporter
         {
             ExportArms(asepriteExe, fullSource, layers, $"{outputDirectory}/{action}", direction, leftEndLayer, rightEndLayer, exportedPaths);
         }
+        else if (part.StartsWith(LegsPart))
+        {
+            ExportSheet(asepriteExe, $"-b{GetIgnoredLayers(layers, ReferenceLayer, PlaceholderLayer, HandleLeftStartLayer, HandleRightStartLayer)} \"{fullSource}\"",
+                $"{outputDirectory}/{action}-{LegsPart}{direction}.png", exportedPaths);
+        }
         else
         {
-            var kind = part.StartsWith(LegsPart) ? LegsPart : BodyPart;
-            var sheetPath = $"{outputDirectory}/{action}-{kind}{direction}.png";
-
-            ExportSheet(asepriteExe, $"-b{GetIgnoredLayers(layers, ReferenceLayer, PlaceholderLayer, HandleLeftStartLayer, HandleRightStartLayer)} \"{fullSource}\"", sheetPath, exportedPaths);
-
-            // The shoulders are on the body, one sheet per hand
-            ExportLayer(asepriteExe, fullSource, FindLayer(layers, HandleLeftStartLayer), $"{outputDirectory}/{action}-handl{direction}-start.png", exportedPaths);
-            ExportLayer(asepriteExe, fullSource, FindLayer(layers, HandleRightStartLayer), $"{outputDirectory}/{action}-handr{direction}-start.png", exportedPaths);
+            ExportBodyLayers(asepriteExe, fullSource, assetPath, layers, outputDirectory, $"{action}-{BodyPart}{direction}", exportedPaths);
         }
 
         foreach (var path in exportedPaths)
@@ -214,6 +213,83 @@ public static class AsepriteCharacterExporter
         {
             ApplyMultipleSlicedPreset(path);
         }
+    }
+
+    /// <summary>
+    /// Exports one sheet per visible layer of a body file (except REF and PLACEHOLDER), named with its order from the bottom
+    /// and its name: "idle-body1-03-poncho.png". The HANDLE_L_START / HANDLE_R_START layers are exported the same way, their order
+    /// tells where the arms are drawn among the layers. The sheets of a previous export of the file are removed first.
+    /// </summary>
+    private static void ExportBodyLayers(string exe, string source, string assetPath, List<string> layers, string outputDirectory, string prefix,
+        List<string> exportedPaths)
+    {
+        var exportedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var sheets = new List<(string Layer, string Path)>();
+
+        for (var order = 0; order < layers.Count; order++)
+        {
+            var layer = layers[order];
+
+            if (string.Equals(layer, ReferenceLayer, StringComparison.OrdinalIgnoreCase) || string.Equals(layer, PlaceholderLayer, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            // Aseprite selects layers by name: two layers with the same name would be merged in one sheet
+            if (!exportedNames.Add(layer))
+            {
+                Debug.LogError($"Two layers are named '{layer}' in {assetPath}: rename one of them, only the first one is exported (merged with the other).");
+
+                continue;
+            }
+
+            sheets.Add((layer, $"{outputDirectory}/{prefix}-{order:00}-{SanitizeLayerName(layer)}.png"));
+        }
+
+        DeletePreviousBodySheets(outputDirectory, prefix, sheets);
+
+        foreach (var (layer, path) in sheets)
+        {
+            ExportLayer(exe, source, layer, path, exportedPaths);
+        }
+    }
+
+    /// <summary>
+    /// Removes the sheets exported before for a body file: the layers ("idle-body1-03-poncho.png"), but also the sheets of the
+    /// previous format ("idle-body1.png", "idle-handl1-start.png"), so that a renamed or moved layer leaves nothing behind.
+    /// The sheets exported again are kept, so their references stay valid.
+    /// </summary>
+    private static void DeletePreviousBodySheets(string outputDirectory, string prefix, List<(string Layer, string Path)> sheets)
+    {
+        var kept = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var sheet in sheets)
+        {
+            kept.Add(Path.GetFileName(sheet.Path));
+        }
+
+        var separator = prefix.LastIndexOf('-');
+        var action = prefix.Substring(0, separator);
+        var direction = Regex.Match(prefix, @"\d+$").Value;
+        var pattern = new Regex($@"^({Regex.Escape(prefix)}(-\d+-.+)?|{Regex.Escape(action)}-hand[lr]{direction}-start)\.png$", RegexOptions.IgnoreCase);
+
+        foreach (var file in Directory.GetFiles(outputDirectory, "*.png"))
+        {
+            var fileName = Path.GetFileName(file);
+
+            if (pattern.IsMatch(fileName) && !kept.Contains(fileName))
+            {
+                AssetDatabase.DeleteAsset(file.Replace('\\', '/'));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Layer name usable in a file name and as a renderer name: lower case, spaces and other symbols replaced by underscores.
+    /// </summary>
+    private static string SanitizeLayerName(string layer)
+    {
+        return Regex.Replace(layer.Trim().ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
     }
 
     /// <summary>
@@ -355,19 +431,15 @@ public static class AsepriteCharacterExporter
     {
         TextureImportPresetApplier.ApplyPreset(path, SpriteImportMode.Multiple);
 
-        var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-
-        if (!texture)
-        {
-            return;
-        }
-
         var importer = AssetImporter.GetAtPath(path) as TextureImporter;
 
         if (!importer)
         {
             return;
         }
+
+        // The size of the PNG itself: the imported texture can still be the one of a previous export, or be scaled (NPOT)
+        importer.GetSourceTextureWidthAndHeight(out var width, out var height);
 
         var factory = new SpriteDataProviderFactories();
 
@@ -378,8 +450,8 @@ public static class AsepriteCharacterExporter
         provider.InitSpriteEditorDataProvider();
 
         var name = Path.GetFileNameWithoutExtension(path);
-        var columns = texture.width / CellSize;
-        var rows = texture.height / CellSize;
+        var columns = width / CellSize;
+        var rows = height / CellSize;
         var rects = new List<SpriteRect>();
         var index = 0;
 
@@ -392,7 +464,7 @@ public static class AsepriteCharacterExporter
                 {
                     name = $"{name}_{index++}",
                     spriteID = GUID.Generate(),
-                    rect = new Rect(column * CellSize, texture.height - (row + 1) * CellSize, CellSize, CellSize),
+                    rect = new Rect(column * CellSize, height - (row + 1) * CellSize, CellSize, CellSize),
                     alignment = SpriteAlignment.Center,
                     pivot = new Vector2(0.5f, 0.5f)
                 });
@@ -403,6 +475,38 @@ public static class AsepriteCharacterExporter
         provider.Apply();
 
         importer.SaveAndReimport();
+
+        CheckSlicing(path, rects.Count);
+    }
+
+    /// <summary>
+    /// Logs an error when the imported sprites are not the expected grid of cells (a shifted layer in game otherwise).
+    /// </summary>
+    private static void CheckSlicing(string path, int expectedCount)
+    {
+        var count = 0;
+
+        foreach (var asset in AssetDatabase.LoadAllAssetRepresentationsAtPath(path))
+        {
+            if (asset is not Sprite sprite)
+            {
+                continue;
+            }
+
+            count++;
+
+            if (!Mathf.Approximately(sprite.rect.width, CellSize) || !Mathf.Approximately(sprite.rect.height, CellSize))
+            {
+                Debug.LogError($"'{path}' is not sliced in {CellSize}x{CellSize} cells ('{sprite.name}' is {sprite.rect.size}), export it again.");
+
+                return;
+            }
+        }
+
+        if (count != expectedCount)
+        {
+            Debug.LogError($"'{path}' has {count} sprite(s) instead of {expectedCount}, export it again.");
+        }
     }
 }
 #endif
