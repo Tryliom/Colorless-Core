@@ -109,6 +109,22 @@ public class Ray : MonoBehaviour, IPoolable
     [SerializeField] private bool _disableStartEnd;
     [SerializeField] private bool _disableYVariation;
 
+    [Title("Bend (visual only)")]
+    [SerializeField,Tooltip("Keeps the body perfectly straight")]
+    private bool _disableBend;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Max angle (degrees) the tip can lag behind when the ray turns")]
+    private float _bendMaxAngle = 18f;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("How fast the tip catches up with the direction of the ray")]
+    private float _bendStiffness = 6f;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Amplitude of the idle wave, in world units")]
+    private float _bendWaveAmplitude;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Length of one idle wave, in world units")]
+    private float _bendWaveLength = 2.5f;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Speed of the idle wave, in radians per second")]
+    private float _bendWaveSpeed = 6f;
+    [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Snaps the bend offset to the pixels of the sprite (pixel art)")]
+    private bool _bendPixelSnap = true;
+
     [Title("Particles Properties")]
     [SerializeField] private bool _spawnClouds;
     [SerializeField] private Color _cloudColor;

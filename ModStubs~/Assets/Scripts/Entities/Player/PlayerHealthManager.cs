@@ -34,6 +34,11 @@ public class PlayerHealthManager : PlayerBehaviour
 {
 
     /// <summary>
+    /// Shadow under the character, placed between the feet by the animator.
+    /// </summary>
+    public SpriteRenderer ShadowRenderer =>throw null;
+
+    /// <summary>
     /// Parent of the hearts displayed above the player.
     /// </summary>
     public Transform HeartsAnchor =>throw null;

@@ -33,9 +33,12 @@ public StatsData PerfectTimingBoostStats ;
 {throw new System.NotImplementedException();}    
     // Functions to manage weapons color effects, used to centralize the code for it, maybe not the best place to put it tho
 
-    public void OnHitLevel3Yellow(GameObject col, bool isFullDamage)
+    public void OnHitLevel3Yellow(GameObject col, bool isFullDamage, PlayerContext owner)
 {throw new System.NotImplementedException();}
-    public void OnCreationLevel3Green(GameObject createdObject, StatsData statsToApply)
+    /// <summary>
+    /// Level 3 green: spikes orbiting around <paramref name="createdObject"/>, owned by the same player (damage, attacks opacity).
+    /// </summary>
+    public void OnCreationLevel3Green(GameObject createdObject, StatsData statsToApply, PlayerContext owner)
 {throw new System.NotImplementedException();}    
     public int RecyclePricePerRarity(Rarity rarity)
 {throw new System.NotImplementedException();}}

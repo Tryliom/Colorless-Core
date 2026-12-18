@@ -353,6 +353,12 @@ public class ShootSettings
     
     [Tab("Rotation Animation")]
     public WeaponRotationAnimationType RotationAnimationType = WeaponRotationAnimationType.None;
+    [Tooltip("Arms animations and body attack played by the new player animator with this shoot setting.")]
+    [Tab("Rotation Animation")]
+    public PlayerWeaponAnimationType PlayerAnimationType = PlayerWeaponAnimationType.Base;
+    [Tooltip("Rotation in degrees added to the weapon by the new player animator only (mirrored when the weapon is flipped).")]
+    [Tab("Rotation Animation")]
+    public float PlayerAnimationBaseRotation;
     [Tooltip("If true, the weapon will start with the rotation of the attack rotation curve, otherwise it will start with the reverse rotation")]
     [Tab("Rotation Animation")]
     public bool UseStartRotationByDefault = true;
@@ -531,7 +537,10 @@ public class Weapon : MonoBehaviour
     [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedAttackAnimation = new ();
     [Tooltip("Used instead of Post Attack Animation once a Charged weapon has fired. Falls back to Post Attack Animation if empty.")]
     [SerializeField,Foldout("Sprite Animations")] private List<TraditionalAnimation> _chargedPostAttackAnimation = new ();
-    
+
+    [SerializeField,Foldout("Motion"),InlineProperty]
+    private WeaponMotionSettings _motionSettings = new ();
+
 	
 #if UNITY_EDITOR
 [VerticalGroup("Sprite Animations")]
@@ -638,9 +647,6 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 
     [Tooltip("Offset from player applied ignoring the weapon rotation")]
     public Vector2 FixedOffsetFromPlayer;
-    
-    [SerializeField,Foldout("Motion"),InlineProperty]
-    private WeaponMotionSettings _motionSettings = new ();
 
     /// <summary>Distance added to the radius of the weapon around the player, driven by its motion.</summary>
     [HideInInspector] public float RecoilOffset;
@@ -737,7 +743,7 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
         return CombatMaterials.ResolveWeapon(_materialType, _customMaterial, this);
     }
 
-    [Button]
+    [Button,Foldout("Setup Tools")]
     private void ApplyMaterial()
     {
         var material = ResolveMaterial();
@@ -786,6 +792,13 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     /// </summary>
     public void ShootFromWeaponController(bool perfectTiming, float releaseChargeCount = 0f)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Shot forced by a relic (e.g. Energy Attacker): fired with the minimum charge, without the release charge bonus
+    /// nor the perfect timing bonus. The bonus prepared for the next shot of the player (shot animation pending) is kept.
+    /// The damage of the shot is multiplied by <paramref name="damageRatio"/>.
+    /// </summary>
+    public void ShootWithMinimumCharge(Vector2 shootDirection, bool noAnimation = false, float damageRatio = 1f)
+{throw new System.NotImplementedException();}
     public void Shoot(Vector2 shootDirection = default, bool noAnimation = false)
 {throw new System.NotImplementedException();}
     /**
@@ -807,6 +820,11 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     public void ApplyStatsToRay(Ray ray, Vector2 direction)
 {throw new System.NotImplementedException();}
     public void FlipY(bool flipY)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Sorting order of the level sprites: the new player animator orders them inside the sorting group of the character.
+    /// </summary>
+    public void SetSpritesSortingOrder(int sortingOrder)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Mirrors the weapon sprites horizontally (used when the player animation drives the weapon angle).
@@ -884,6 +902,18 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 {throw new System.NotImplementedException();}    
     public void AddToAoeCreatedFromWeapon(Aoe aoe)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Side of the swing played by the player animation for the next shot, when it drives the weapon (<see cref="DisableRotationAnimation"/>):
+    /// the melee projectiles synced with the weapon are flipped like the swing (true for the first side).
+    /// </summary>
+    public void SetAnimationSwingSide(bool firstSide)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Mirror of the sprites by the swing of the player animation when it drives the weapon (<see cref="DisableRotationAnimation"/>),
+    /// as a Y rotation in degrees faked with the X scale like the rotation animation (0: rest side, 180: other side).
+    /// </summary>
+    public void SetAnimationSwingRotationY(float rotationY)
+{throw new System.NotImplementedException();}
     public void ForceStartRotation(bool force)
 {throw new System.NotImplementedException();}    
     public void OnEndCooldown()
@@ -997,7 +1027,10 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 {throw new System.NotImplementedException();}    
     public void EndShootingAnimation()
 {throw new System.NotImplementedException();}
-    public bool CanUsePerfectTiming(float currentCooldown)
+    /// <summary>
+    /// True when a shot now would be a perfect timing shot, or will be within <paramref name="anticipation"/> seconds.
+    /// </summary>
+    public bool CanUsePerfectTiming(float currentCooldown, float anticipation = 0f)
 {throw new System.NotImplementedException();}
     public bool IsAbleToUsePerfectTiming()
 {throw new System.NotImplementedException();}

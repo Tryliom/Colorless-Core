@@ -236,6 +236,11 @@ public class Aoe : MonoBehaviour, IPoolable
     /// </summary>
     public PlayerContext Owner =>throw null;
 
+    /// <summary>
+    /// Aims this enemy aoe at <paramref name="player"/>: it follows (see <see cref="Follow"/>) and hits only this player.
+    /// </summary>
+    public void SetTargetPlayer(PlayerContext player)
+{throw new System.NotImplementedException();}
     public void SetOwner(PlayerContext owner)
 {throw new System.NotImplementedException();}    
     public AoeId AoeType => _aoeId;
@@ -372,6 +377,21 @@ public class Aoe : MonoBehaviour, IPoolable
     public void SetLevel3Color(ThemeColor level3Color)
 {throw new System.NotImplementedException();}
     public ThemeColor GetLevel3Color()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Copies settings from another aoe of the same type, such as damage, durations, damage type, stats and
+    /// effects. Used to spawn an aoe identical to another one (e.g. Shootception's satellite aoes rotating around
+    /// a player's aoe). The movement (follow, rotation around) is not copied.
+    /// </summary>
+    public void CopyFrom(Aoe aoe)
+{throw new System.NotImplementedException();}
+    /// <summary>True once the aoe plays its disparition.</summary>
+    public bool IsDisappearing()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Ends the aoe now: it plays its disparition if it is already visible, otherwise it is deactivated.
+    /// </summary>
+    public void End()
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Enables the pull-enemies system on this AOE. When a settings instance is provided it will be used;

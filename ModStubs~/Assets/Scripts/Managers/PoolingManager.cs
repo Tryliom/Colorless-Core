@@ -16,6 +16,17 @@ public class SpriteRendererData
     /// </summary>
     public bool IsAttached =>throw null;
 
+    /// <summary>
+    /// Incremented each time the renderer is taken from the pool: a holder keeps the value it got to know if the renderer is still its own.
+    /// </summary>
+    public int Generation { get; private set; }
+
+    /// <summary>
+    /// True while the renderer is still used by the holder that got it at the given <see cref="Generation"/>
+    /// (false once it went back to the pool, even if it was reused by someone else since).
+    /// </summary>
+    public bool IsOwned(int generation)
+{throw new System.NotImplementedException();}
     public void Enable(Action onDisable)
 {throw new System.NotImplementedException();}    
     public void Disable()
@@ -118,7 +129,11 @@ public class PoolingManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     public DangerCircle CreateDangerCircle(Vector3 position, DangerType type, float duration = 0f)
 {throw new System.NotImplementedException();}
-    public AfterImage CreateAfterImage(SpriteRenderer fromSpriteRenderer, bool scaleOverTime)
+    /// <summary>
+    /// Creates an after image of a sprite, drawn just behind it. When the sprite is in a sorting group, the after image (which is not)
+    /// is drawn just behind the whole group instead.
+    /// </summary>
+    public AfterImage CreateAfterImage(SpriteRenderer fromSpriteRenderer, bool scaleOverTime, UnityEngine.Rendering.SortingGroup sortingGroup = null)
 {throw new System.NotImplementedException();}
     /**
      * Get a SpriteRenderer from the pool or create a new one if none are available.

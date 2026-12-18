@@ -8,11 +8,7 @@ public class EffectIcon
 {
     [ShowAssetPreview,Required]
     [HideLabel]
-    [HorizontalGroup("First")]
     public Sprite Icon;
-    [HideLabel]
-    [HorizontalGroup("First")]
-    public Color Color ;
     [HorizontalGroup("Second")]
     public bool UseParticle;
     [ShowIf(nameof(UseParticle))]
@@ -53,8 +49,6 @@ public class EffectData : ScriptableObject
     public EffectsSettings EffectsInternalSettings =>throw null;
     
     public Sprite GetEffectIcon(EffectName effectName)
-{throw new System.NotImplementedException();}    
-    public Color GetEffectColor(EffectName effectName)
 {throw new System.NotImplementedException();}    
     public bool HasEffectIcon(EffectName effectName)
 {throw new System.NotImplementedException();}    

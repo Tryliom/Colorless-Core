@@ -60,6 +60,12 @@ public class PlayerContext
 	public int GhostShards;
 
 	/// <summary>
+	/// Damage dealt per type in the run by a player of another machine (sent by its owner), see <see cref="RunData.GetDamagePerType"/>
+	/// for the players of this machine.
+	/// </summary>
+	public readonly DamageDealtDictionary RemoteDamagePerType ;
+
+	/// <summary>
 	/// True while this player chooses a relic (relic selector open): the room cannot be left.
 	/// </summary>
 	public bool IsChoosingRelic

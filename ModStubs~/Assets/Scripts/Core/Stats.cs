@@ -86,6 +86,7 @@ public enum StatName
     ManaCost,
     ManaCostPercentage,
     Ricochet,
+    AbilityCharges,
 }
 
 public static class StatNameExtension
@@ -319,6 +320,10 @@ public class StatsData
     [SerializeField,Foldout("Dash")] private float _dashCooldownReductionPercentage;
     public float DashCooldownReductionPercentage { get =>throw null;set =>throw null;}
     private bool ShowDashCooldownReductionPercentage => CanShowField || _dashCooldownReductionPercentage != 0;
+    [ShowIf(nameof(ShowAbilityCharges))]
+    [SerializeField,Foldout("Ability")] private int _abilityCharges;
+    public int AbilityCharges { get =>throw null;set =>throw null;}
+    private bool ShowAbilityCharges => CanShowField || _abilityCharges != 0;
     [ShowIf(nameof(ShowAoeDamagePercentage))]
     [SerializeField,Foldout("AoE")] private float _aoeDamagePercentage;
     public float AoeDamagePercentage { get =>throw null;set =>throw null;}

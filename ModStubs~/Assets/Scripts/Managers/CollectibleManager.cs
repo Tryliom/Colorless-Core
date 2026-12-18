@@ -26,6 +26,17 @@ public class CollectibleManager : MonoBehaviour
 	
 	public void CollectAllActiveCollectibles(CollectibleType type = CollectibleType.None)
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// End of the room: the collectibles picked up on contact fly to the players, the others are picked up at once
+	/// and the weapons on the ground are recycled. Wait for <see cref="HasActiveCollectibles"/> to be false before leaving.
+	/// </summary>
+	public void AttractAllActiveCollectibles()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// True while a collectible is still on the ground (not picked up yet).
+	/// </summary>
+	public bool HasActiveCollectibles()
+{throw new System.NotImplementedException();}
 	/**
 	 * Instantiates a collectible of the given type at the given position.
 	 * Returns null if the type is not found.

@@ -15,6 +15,8 @@ public class EntityStatistics
     public int Defeated;
     /// <summary>Number of times the entity has defeated the player (contact, projectile or area of effect).</summary>
     public int DefeatedPlayer;
+    /// <summary>Number of times the entity has hit the player (hearts lost, the fatal hit included).</summary>
+    public int DamagedPlayer;
 }
 
 [Serializable]

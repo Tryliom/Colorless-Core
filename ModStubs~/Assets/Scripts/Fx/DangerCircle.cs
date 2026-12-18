@@ -72,6 +72,11 @@ public class DangerCircle : MonoBehaviour
     // Fires when this danger circle gets deactivated to return it to the pool. Cleared in Reset() to avoid stale subscriptions.
     public event Action<DangerCircle> OnDeactivated;
 
+    /// <summary>
+    /// Returns how imminent the danger the local player stands in is (0 = none, 1 = about to hit) and resets it.
+    /// </summary>
+    public static float ConsumeLocalPlayerDanger()
+{throw new System.NotImplementedException();}
     public void Deactivate()
 {throw new System.NotImplementedException();}
     public void Reset()

@@ -236,6 +236,11 @@ public class Pattern
      * Called when the pattern is interrupted by a stun or the death of the enemy. Can be used to clear current danger circles.
      */
     public virtual void OnInterrupt() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: the pattern is replaced by the one played by the host, which already ended it (see <see cref="EnemyPattern.ApplyNetworkPattern"/>).
+    /// Plays its end here (e.g. the wall hit of a rush), called before <see cref="Interrupt"/>.
+    /// </summary>
+    public virtual void OnReplacedByNetwork() {throw new System.NotImplementedException();}
     protected void GoToNextPattern()
 {throw new System.NotImplementedException();}
     public void FaceTarget()

@@ -14,7 +14,9 @@ public class Room : MonoBehaviour
 	public GameObject Grid;
 	[Tooltip("Must be put in AdditionalObjects")]
 	public PolygonCollider2D CustomCameraConfiner;
-	
+	[Tooltip("Optional precise hole shape (must be put in AdditionalObjects, on the Hole layer). Its collider must be merged into a CompositeCollider2D in Outlines mode (static Rigidbody2D). When set, it replaces the hole cells for hole detection and the solid hole collider")]
+	public PolygonCollider2D CustomHoleShape;
+
 	[Title("Settings")]
 	[Tooltip("If not null, will force the player to spawn at this point when entering the room")]
 	public Transform PlayerForcedSpawnPoint;

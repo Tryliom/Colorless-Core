@@ -74,7 +74,10 @@ public class PlayerState
 	public Data AbilityData;
 	public int Golds;
 	public int Rerolls;
-	public List<CollectibleType> CollectibleTypes ;
+	/// <summary>
+	/// Bag slots of the inventory (null = empty slot): collectibles, weapons...
+	/// </summary>
+	[SerializeReference] public List<InventoryItem> InventoryItems ;
 	public EffectsDataDictionary PlayerEffects ;
 	public List<PlayerAllyData> PlayerAllies ;
 	public EntityPositionDictionary LastAlliesPositions ;
@@ -96,6 +99,10 @@ public class PlayerState
 	/// Visible state of the relics that only the owner makes evolve (<see cref="INetworkRelicState"/>), shown by the other machines.
 	/// </summary>
 	public List<RelicNetworkState> RelicNetworkStates ;
+	/// <summary>
+	/// Damage dealt per type by the player in the run.
+	/// </summary>
+	public DamageDealtDictionary DamageDealtPerType ;
 
 	/// <summary>
 	/// Copies the state of the local player.
@@ -163,7 +170,15 @@ public class RunState
 	/// </summary>
 	public int ReviveCount;
 	public DamageDealtDictionary DamageDealtPerType ;
-	
+	/// <summary>
+	/// Mastery level of the weapons at their first experience gain in the run (see <see cref="RunData.WeaponMasteryStartLevels"/>).
+	/// </summary>
+	public WeaponMasteryStartDictionary WeaponMasteryStartLevels ;
+	/// <summary>
+	/// Weapons discovered for the first time in the run (see <see cref="RunData.NewWeapons"/>).
+	/// </summary>
+	public List<WeaponId> NewWeapons ;
+
 	/// <summary>
 	/// Seed of the gameplay randomness (<see cref="GameRandom.RunSeed"/>), long since JsonUtility does not handle ulong.
 	/// </summary>

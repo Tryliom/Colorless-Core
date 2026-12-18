@@ -162,7 +162,18 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
     public void OnAwake()
 {throw new System.NotImplementedException();}
     public void OnRelease()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: the enemy fell in a hole for the host, it falls here too from the host position
+    /// (the local AI may have stopped it at the edge of the hole).
+    /// </summary>
+    public void StartFallingFromNetwork(Vector3 position)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Stacks of Stolen Speed on the enemy, the ones it had when its boss death animation started if its effects were cleared since.
+    /// </summary>
+    public int GetStolenSpeedStacks()
+{throw new System.NotImplementedException();}
     public void FinishDying()
 {throw new System.NotImplementedException();}    
     public void Die(DeathSource deathSource)
@@ -175,7 +186,7 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
     /// <summary>
     /// Online host: damage of a hit of a guest (already computed by the guest), the death is decided here.
     /// </summary>
-    public void ApplyNetworkDamage(float toHealth, float toArmor, DamageType type = DamageType.Typeless, bool isCritical = false, PlayerContext fromPlayer = null)
+    public void ApplyNetworkDamage(float toHealth, float toArmor, DamageType type = DamageType.Typeless, bool isCritical = false, PlayerContext fromPlayer = null, bool isExecuted = false)
 {throw new System.NotImplementedException();}
     public Damage GetKillingDamage()
 {throw new System.NotImplementedException();}

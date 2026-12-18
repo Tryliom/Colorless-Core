@@ -71,8 +71,11 @@ public class GridManager : MonoBehaviour
     public bool IsNotOnValidCell(Vector3 position)
 {throw new System.NotImplementedException();}    
     public bool IsInHole(Vector3 position, float range = -1f)
-{throw new System.NotImplementedException();}    
-    public CompositeCollider2D GetSolidHoleCollider()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Collider blocking walkers from entering holes: the room's custom hole shape if any, the composite of the hole tiles otherwise.
+    /// </summary>
+    public Collider2D GetSolidHoleCollider()
 {throw new System.NotImplementedException();}
     // Get all the positions of the walls on the upper part of the room (except the corners)
     public List<Vector3> GetUpperWallsPosition()

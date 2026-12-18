@@ -30,6 +30,11 @@ public class HeartCollectible : Collectible
 {throw new System.NotImplementedException();}    
     protected override bool CanBePickedUp()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// A character without red hearts never collects red hearts (the red containers become shields for it).
+    /// </summary>
+    public override bool CanBeCollectedBy(PlayerContext player)
+{throw new System.NotImplementedException();}
     public void SetHeartType(HeartCollectibleType heartType)
 {throw new System.NotImplementedException();}    
     public HeartCollectibleType GetHeartType()

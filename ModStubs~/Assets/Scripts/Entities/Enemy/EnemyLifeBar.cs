@@ -12,6 +12,11 @@ public class EnemyLifeBar : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}
     public void OnRelease()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// World position of the bottom center of the bar, valid even while the bar is hidden.
+    /// </summary>
+    public Vector3 GetBottomCenter()
+{throw new System.NotImplementedException();}
     public void OnSetHealthAndArmor()
 {throw new System.NotImplementedException();}
     /// <summary>

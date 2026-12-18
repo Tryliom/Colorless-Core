@@ -43,15 +43,17 @@ public class LocalizationData : ScriptableObject
     public string GetGlossary(string key) {throw new System.NotImplementedException();}    public bool GlossaryExists(string key) {throw new System.NotImplementedException();}    /// <summary>
     /// Returns whether the glossary entry exists and has a non-empty localized text.
     /// </summary>
-    public bool GlossaryHasText(string key) {throw new System.NotImplementedException();}    /// <summary>
-    /// UI text of <paramref name="key"/>, or <paramref name="fallback"/> when the entry is missing or empty.
-    /// </summary>
-    public string GetUIOrDefault(string key, string fallback) {throw new System.NotImplementedException();}    public bool RelicExists(string key) {throw new System.NotImplementedException();}
+    public bool GlossaryHasText(string key) {throw new System.NotImplementedException();}    public bool RelicExists(string key) {throw new System.NotImplementedException();}
     /// <summary>
     /// Fills <paramref name="keys"/> with the keys of the glossary table starting with <paramref name="prefix"/>.
     /// </summary>
     public void GetGlossaryKeys(string prefix, List<string> keys)
 {throw new System.NotImplementedException();}    public bool WeaponExists(string key) {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Fills <paramref name="keys"/> with the keys of the menu table starting with <paramref name="prefix"/>.
+    /// </summary>
+    public void GetMenuKeys(string prefix, List<string> keys)
+{throw new System.NotImplementedException();}
     /**
      * Convert an icon to icon + localized name
      */

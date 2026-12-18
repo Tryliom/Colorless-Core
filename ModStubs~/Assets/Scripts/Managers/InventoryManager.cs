@@ -51,6 +51,8 @@ public class InventoryManager
 {
     
     public readonly List<Action> OnUpdateWeapons ;
+    
+    public const int BagSize = 5;
 
     public InventoryManager(RunData runData) {}
     public InventoryManager(RunData runData, PlayerContext owner)
@@ -113,6 +115,11 @@ public class InventoryManager
 {throw new System.NotImplementedException();}
     public bool CanRelicBePickup(Relic relic)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// True if the player has <paramref name="relic"/>, whatever its level.
+    /// </summary>
+    public bool OwnsRelic(Relic relic)
+{throw new System.NotImplementedException();}
     public bool CanRelicBeUpgrade(Relic relic)
 {throw new System.NotImplementedException();}    
     public int GetRelicLevel(Relic relic)
@@ -138,9 +145,22 @@ public class InventoryManager
     public void SetRightWeaponCooldown(float cooldown)
 {throw new System.NotImplementedException();}
     public void InfuseColorToLeftWeapon(ThemeColor themeColor)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public void InfuseColorToRightWeapon(ThemeColor themeColor)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Infuses <paramref name="themeColor"/> into <paramref name="weapon"/>, held in a hand or stored in the bag.
+    /// </summary>
+    public void InfuseColor(WeaponData weapon, ThemeColor themeColor)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when another color can be infused into <paramref name="weapon"/>.
+    /// </summary>
+    public static bool CanBeInfused(WeaponData weapon)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when a weapon of the hands or of the bag can receive another color.
+    /// </summary>
     public bool CanWeaponsBeUpgraded()
 {throw new System.NotImplementedException();}    
     public bool CanRelicsBeUpgraded()
@@ -163,24 +183,68 @@ public class InventoryManager
     public void SetSpecialAbility(SpecialAbility specialAbility)
 {throw new System.NotImplementedException();}    
     public void PickupCollectible(ICollectible collectible, bool displayImageMover = true)
-{throw new System.NotImplementedException();}    
-    public void PickupCollectible(Collectible collectible, bool displayImageMover = true)
-{throw new System.NotImplementedException();}    
-    public bool IsUsableCollectibleFull()
-{throw new System.NotImplementedException();}    
-    public void UseCollectible(int index)
 {throw new System.NotImplementedException();}
-    /**
-     * Drop collectible from the inventory to the ground (player position)
-     */
-    public void DropCollectible(int index)
-{throw new System.NotImplementedException();}    
-    public List<Collectible> GetUsableCollectibles()
+    /// <summary>
+    /// Stores <paramref name="collectible"/> (a prefab) in the first empty bag slot, with the saved fields of the ground object it comes from.
+    /// </summary>
+    public void PickupCollectible(Collectible collectible, bool displayImageMover = true, Data data = null)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Stores <paramref name="weaponData"/> in the first empty bag slot. Returns the index of the slot, -1 when the bag is full.
+    /// </summary>
+    public int AddWeaponToBag(WeaponData weaponData)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Puts <paramref name="item"/> in the first empty bag slot (never stacked). Returns the index of the slot, -1 when the bag is full.
+    /// </summary>
+    public int AddItem(InventoryItem item)
+{throw new System.NotImplementedException();}
+    public bool IsBagFull()
+{throw new System.NotImplementedException();}
+    public IReadOnlyList<InventoryItem> GetBagItems()
+{throw new System.NotImplementedException();}
+    public InventoryItem GetBagItem(int index)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Replaces the content of a bag slot, without any other effect (no drop, no event).
+    /// </summary>
+    public void SetBagItem(int index, InventoryItem item)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Content of <paramref name="slot"/>, null when empty. A hand is returned as a new <see cref="WeaponItem"/> sharing its <see cref="WeaponData"/>.
+    /// </summary>
+    public InventoryItem GetItem(InventorySlot slot)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when <paramref name="item"/> (null = nothing) can be put in <paramref name="slot"/>: the hands only hold weapons.
+    /// </summary>
+    public static bool CanPlace(InventoryItem item, InventorySlot slot)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Moves the item of <paramref name="from"/> to <paramref name="to"/>, swapping it with the item already there.
+    /// Returns false (nothing changes) when one of the items cannot go in its new slot.
+    /// </summary>
+    public bool MoveItem(InventorySlot from, InventorySlot to)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Removes the item of <paramref name="slot"/> and drops it on the ground at the position of the player.
+    /// </summary>
+    public bool DropItem(InventorySlot slot)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Uses the item of the bag slot <paramref name="index"/> (a collectible is consumed, a weapon is swapped with the left hand).
+    /// </summary>
+    public void UseItem(int index)
 {throw new System.NotImplementedException();}
     public bool IsSlotNotEmpty(int index)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public bool IsSlotUsable(int index)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False for the only weapon held: it cannot be thrown on the ground (it can still be stored in the bag).
+    /// </summary>
+    public bool CanDrop(InventorySlot slot)
+{throw new System.NotImplementedException();}
     public void AddGold(int gold, bool ignoreGoldGainPercentage = false)
 {throw new System.NotImplementedException();}    
     public int GetGold()

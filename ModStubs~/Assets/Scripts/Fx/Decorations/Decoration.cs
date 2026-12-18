@@ -24,7 +24,17 @@ public class Decoration : MonoBehaviour
 {
     [FormerlySerializedAs("_breakNumberType")]
     [SerializeField] private ScrapNumberType _scrapNumberType;
-    
+
+    /// <summary>
+    /// True when the decoration can be broken (by damage or by contact), like crates and pots.
+    /// </summary>
+    public bool IsBreakable =>throw null;
+
+    /// <summary>
+    /// Breaks the decoration as if it was hit (scraps, loot, statistics). Does nothing if it is not breakable.
+    /// </summary>
+    public void ForceBreak(Vector2 direction)
+{throw new System.NotImplementedException();}    
     public int GetTotalSprites()
 {throw new System.NotImplementedException();}    
     public void SetSpriteIndex(int index)

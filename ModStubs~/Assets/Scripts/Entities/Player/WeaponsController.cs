@@ -26,7 +26,10 @@ public class WeaponsController : PlayerBehaviour
 {throw new System.NotImplementedException();}
     public float GetWeaponCooldownPercentage()
 {throw new System.NotImplementedException();}    
-    public bool IsWeaponInPerfectTiming()
+    /// <summary>
+    /// True when a weapon can shoot with a perfect timing, or will be able to within <paramref name="anticipation"/> seconds.
+    /// </summary>
+    public bool IsWeaponInPerfectTiming(float anticipation = 0f)
 {throw new System.NotImplementedException();}    
     public float GetLeftWeaponCooldownPercentage()
 {throw new System.NotImplementedException();}    

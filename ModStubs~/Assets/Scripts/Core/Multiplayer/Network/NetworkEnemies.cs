@@ -40,6 +40,12 @@ public class NetworkEnemies : MonoBehaviour
 		public int HostPatternSequence;
 		public int AppliedPatternSequence ;
 		public float PatternMismatchTime;
+		// Guest: the host plays the attack animation of the enemy, time this guest plays it while the host does not
+		public bool HostAttackAnimation;
+		public float AttackAnimationMismatchTime;
+		// Guest: target of the last teleport started by the host, for a teleport started here a bit later
+		public Vector3 TeleportTarget;
+		public float TeleportTargetTime ;
 	}
 
 	/// <summary>
@@ -62,6 +68,8 @@ public class NetworkEnemies : MonoBehaviour
 		public float Armor;
 		public DamageType Type;
 		public bool IsCritical;
+		// The enemy was executed by a local hit (the execution rate of the guest is unknown to the host)
+		public bool IsExecuted;
 	}
 
 	private struct PendingEffect
@@ -82,6 +90,12 @@ public class NetworkEnemies : MonoBehaviour
 	public static bool IsClient =>throw null;
 
 	/// <summary>
+	/// Teleport pattern starting on <paramref name="enemy"/>: the host sends its target, a guest takes the one received from the host
+	/// (its own AI may pick another place, e.g. around another player). Returns the target to use.
+	/// </summary>
+	public static Vector3 SyncTeleportTarget(EnemyComponents enemy, Vector3 target)
+{throw new System.NotImplementedException();}
+	/// <summary>
 	/// True if <paramref name="damage"/> on <paramref name="enemy"/> must be ignored here: hit of the copy of a player of another machine
 	/// on a synchronized enemy (its owner sends it).
 	/// </summary>
@@ -98,6 +112,11 @@ public class NetworkEnemies : MonoBehaviour
 	/// (only the host decides the deaths).
 	/// </summary>
 	public static bool OnLocalDamage(EnemyComponents enemy, float toHealth, float toArmor, DamageType type = DamageType.Typeless, bool isCritical = false)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Guest: a local hit executed a synchronized enemy, the host executes it too with the next damage message.
+	/// </summary>
+	public static void OnLocalExecution(EnemyComponents enemy)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// The enemies die normally on every machine (death animations included), a guest spawns again an enemy still alive for the host.

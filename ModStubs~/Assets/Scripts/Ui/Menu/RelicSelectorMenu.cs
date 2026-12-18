@@ -12,6 +12,11 @@ public class RelicSelectorMenu : BaseMenu
 {throw new System.NotImplementedException();}
     public void Display(RelicSelector relicSelector)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Closes the menu if it shows <paramref name="relicSelector"/>: a shared selector was taken by a player of another machine.
+    /// </summary>
+    public void CloseIfDisplaying(RelicSelector relicSelector)
+{throw new System.NotImplementedException();}
     protected override void OnHide(bool byEscape = false)
 {throw new System.NotImplementedException();}
     public void RefreshRelics()

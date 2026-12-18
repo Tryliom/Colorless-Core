@@ -2,6 +2,7 @@
 using ColorlessOdyssey;
 using System;
 using System.Collections.Generic;
+using MyInspector;
 using TryliomUtility;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -99,6 +100,11 @@ public class Enemy : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void SetLastSensitiveHoleDirection(Vector2 direction)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// True while the attack animation (or the one before it) is played.
+    /// </summary>
+    public bool IsPlayingAttackAnimation =>throw null;
+
     public void StartAttackAnimation()
 {throw new System.NotImplementedException();}    
     public void StopAttackAnimation()

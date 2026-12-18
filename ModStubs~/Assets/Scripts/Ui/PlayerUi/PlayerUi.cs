@@ -10,7 +10,13 @@ using UnityEngine.UI;
 
 public class PlayerUi : MonoBehaviour
 {
-    
+
+    /// <summary>
+    /// Displays the bag again now (the slots are otherwise refreshed by Update, which is skipped while in a menu,
+    /// e.g. while dragging an item).
+    /// </summary>
+    public void RefreshSlots()
+{throw new System.NotImplementedException();}    
     public void Init()
 {throw new System.NotImplementedException();}
     public void UpdateLevelText()
@@ -24,7 +30,7 @@ public class PlayerUi : MonoBehaviour
     public EnemyId GetBossName()
 {throw new System.NotImplementedException();}    
     public void UpdateGold(int gold, bool reveal = true)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public void UpdateRerollDices(int rerollDices, bool reveal = true)
 {throw new System.NotImplementedException();}    
     public void UpdateColorShards()

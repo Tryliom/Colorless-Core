@@ -2,12 +2,19 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 public class CameraManager : MonoBehaviour
 {
 	
 	public CinemachineCamera PlayerCamera =>throw null;
 	public Camera WorldSpaceCamera =>throw null;
+
+	/// <summary>
+	/// Screen area (in pixels) where the game is rendered: the whole screen, or less when pillarboxed.
+	/// UI clamping must use it instead of Screen.width/height.
+	/// </summary>
+	public Rect ViewportPixelRect =>throw null;
 
 	public void Init()
 {throw new System.NotImplementedException();}

@@ -141,6 +141,7 @@ internal struct StaticParticleSystem
 	public ParticleSystem ParticleSystem;
 	public GameObject Particle;
 	public Transform Transform;
+	public ParticleSystemRenderer Renderer;
 	public float Time;
 
 	public void Update(float deltaTime)
@@ -154,7 +155,7 @@ internal class ParticleSettingsDictionary : UnitySerializedDictionary<ParticleTy
  */
 public class ParticleManager : MonoBehaviour
 {
-    
+
     public Gradient DefaultGradient =>throw null;
     
     public void ResetGracePeriod()
@@ -233,6 +234,6 @@ public class ParticleManager : MonoBehaviour
     public void DisableTrailParticle(int index)
 {throw new System.NotImplementedException();}
     public void ClearAllParticles()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public bool LimitParticles =>throw null;
 }

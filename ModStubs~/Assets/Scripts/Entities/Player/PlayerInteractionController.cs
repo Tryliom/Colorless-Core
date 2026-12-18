@@ -23,7 +23,25 @@ public class PlayerInteractionController : PlayerBehaviour
     /// </summary>
     public void DisplayRevivePrompt(string text, string secondaryText)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True while a text is displayed under the player (the share hint does not count: any other text replaces it).
+    /// </summary>
     public bool IsDisplayingText()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Ghost of a player of this machine: the ghost color shards collected and the number needed to revive, under the player.
+    /// </summary>
+    public void DisplayGhostShards(int collected, int needed)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online: "[Share key] Share" under the player while a collectible next to it can be shared, only when nothing else is displayed.
+    /// </summary>
+    public void DisplayShareHint()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Hides the share hint (not the other texts).
+    /// </summary>
+    public void CloseShareHint()
+{throw new System.NotImplementedException();}
     public void CloseText()
 {throw new System.NotImplementedException();}}

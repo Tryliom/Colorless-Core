@@ -14,5 +14,10 @@ public class AfterImage : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void OnUpdate(float deltaTime)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Replaces the sorting copied from the source sprite.
+    /// </summary>
+    public void SetSorting(int sortingLayerID, int sortingOrder)
+{throw new System.NotImplementedException();}
     public void Setup(SpriteRenderer spriteRenderer, bool scaleOverTime)
 {throw new System.NotImplementedException();}}

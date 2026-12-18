@@ -5,6 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Multiplayer settings of the player (Multiplayer tab of the settings), saved with the other settings.
+/// The gameplay values of the multiplayer are in <see cref="MultiplayerSettingsData"/>.
 /// </summary>
 [CreateAssetMenu(fileName = "MultiplayerData", menuName = "ScriptableObjects/MultiplayerData", order = 1)]
 public class MultiplayerData : ScriptableObject

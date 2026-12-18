@@ -22,8 +22,8 @@ public enum Icon
     UniqueRarity, ShortCircuit, NormalDamage, FireDamage, FrostDamage, ElectricDamage, PoisonDamage, SoulDamage, Explosion, FallingStar,
     Level, Experience, Ammo, CriticalGuarantee, FireStorm, PsionicCharge, IllOmen, Energy, EnergyMax, EnergyPerShot, Mana, ManaMax, ManaRegeneration, ManaCost,
     Ricochet,
-    // 123 is another sprite of the icons sprite asset; Haunted temporarily uses the Shadow Curse sprite
-    Haunted = 124,
+    // 123 is another sprite of the icons sprite asset;
+    Haunted = 124, AbilityCharge,
     // No icon
     PerfectTiming = -1, SummonWeapon = -2, ChargeWeapon = -3, EnergyWeapon = -4, ManaWeapon = -5, EnergizedAttack = -6, ManaOverload = -7, Recycle = -8, ReleaseCharge = -9,
 }

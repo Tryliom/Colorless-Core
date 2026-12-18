@@ -8,6 +8,11 @@ public class Dash : PlayerBehaviour
 {
 
     /// <summary>
+    /// Height added to what is displayed above the player (dashes, name, hearts) because of the taller character of the new player animator.
+    /// </summary>
+    public float AboveHeightOffset =>throw null;
+
+    /// <summary>
     /// Effective duration of a dash in seconds.
     /// </summary>
     public float DashDuration =>throw null;
@@ -17,6 +22,8 @@ public class Dash : PlayerBehaviour
         public int DashIndex;
         public Vector3 Center;
         public Vector3 Offset;
+        /// <summary>Pool generation of the sprite when it was taken, see <see cref="SpriteRendererData.IsOwned"/>.</summary>
+        public int Generation;
     }
 
     /// <summary>

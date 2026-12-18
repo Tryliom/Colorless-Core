@@ -97,6 +97,11 @@ public class EnemyPattern : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void SetWillDie()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Online guest: moves the teleport being prepared to the target of the host. Returns false if no teleport is prepared.
+    /// </summary>
+    public bool ApplyNetworkTeleportTarget(Vector3 target)
+{throw new System.NotImplementedException();}
     public void SetExecuteNextPatterns()
 {throw new System.NotImplementedException();}
     /**

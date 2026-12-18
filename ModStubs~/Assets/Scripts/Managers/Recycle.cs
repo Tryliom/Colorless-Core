@@ -13,7 +13,15 @@ public class Recycler : MonoBehaviour
 {throw new System.NotImplementedException();}
 	public void Hover(Weapon weapon, bool isOnTheGround, bool isLeft = false)
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// Weapon stored in the bag slot <paramref name="bagIndex"/> of the local player.
+	/// </summary>
+	public void Hover(Weapon weapon, int bagIndex)
+{throw new System.NotImplementedException();}
 	public void Unhover()
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// Recycles a weapon left on the ground, unless it was dropped by a player of another machine (recycled by its owner).
+	/// </summary>
 	public void RecycleWeaponOnGround(Weapon weapon)
 {throw new System.NotImplementedException();}}

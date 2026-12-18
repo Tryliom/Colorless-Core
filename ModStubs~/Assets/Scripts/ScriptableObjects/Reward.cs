@@ -13,7 +13,9 @@ public enum RoomType
 
 public enum Condition
 {
-    None, PlayerIsNotFullLife
+    None, PlayerIsNotFullLife,
+    /// <summary>Solo: the player has a relic to upgrade. Always met in multiplayer (the inventories of the other players may be late).</summary>
+    PlayerHasRelicToUpgrade,
 }
 
 [Serializable]
@@ -23,6 +25,8 @@ public class RewardCondition
     public List<int> GuaranteedLevelNumbers;
     [Tooltip("Not available in rooms with this number")]
     public List<int> PreventedLevelNumbers;
+    [Tooltip("Not available before this floor (sub level, 1 = first floor), 0 = no restriction")]
+    public int MinFloor;
     public int MaxPerFortress ;
     public int MaxPerRun ;
     public bool PreventTwiceInARow;

@@ -14,6 +14,9 @@ using Random = UnityEngine.Random;
 public class DamageDealtDictionary : UnitySerializedDictionary<DamageType, ulong> {}
 
 [Serializable]
+public class WeaponMasteryStartDictionary : UnitySerializedDictionary<WeaponId, int> {}
+
+[Serializable]
 public class PlayerAllyData
 {
     public EnemyId Name;
@@ -81,6 +84,7 @@ public class RunData : ScriptableObject
     public IconData IconData;
     public InputIconData InputIconData;
     public EffectData EffectData;
+    public MultiplayerSettingsData MultiplayerSettingsData;
     public CollectibleData CollectibleData;
     public PrefabData PrefabData;
     /// <summary>
@@ -99,7 +103,15 @@ public class RunData : ScriptableObject
     public float Dps { get; private set; }
     public float BestDps { get; private set; }
     public readonly DamageDealtDictionary DamageDealtPerType ;
-    
+    /// <summary>
+    /// Mastery level of each weapon that gained experience in the run, before its first gain (shown on the end screen).
+    /// </summary>
+    public readonly WeaponMasteryStartDictionary WeaponMasteryStartLevels ;
+    /// <summary>
+    /// Weapons discovered for the first time in the run (shown as new on the end screen).
+    /// </summary>
+    public readonly List<WeaponId> NewWeapons ;
+
     [Header("Managers")]
     public EntityManager EntityManager;
     public TimeStorage TimeStorage;
@@ -212,15 +224,6 @@ public class RunData : ScriptableObject
 =>throw null;    }
 
     /// <summary>
-    /// Health of the enemies added per player beyond the first one (+100%).
-    /// </summary>
-    public const float EnemyHealthPerExtraPlayer = 1f;
-    /// <summary>
-    /// Number of enemies added per player beyond the first one (+50%).
-    /// </summary>
-    public const float EnemyCountPerExtraPlayer = 0.5f;
-
-    /// <summary>
     /// Number of players beyond the first one (local and online), the same on every machine of the session.
     /// </summary>
     public int ExtraPlayerCount =>throw null;
@@ -235,7 +238,21 @@ public class RunData : ScriptableObject
     /// </summary>
     public long RoomKey =>throw null;
 
-    public float EnemyHealthMultiplier =>throw null;
+    /// <summary>
+    /// Room prefab instantiated by the room setup of the current scene (not the next one).
+    /// </summary>
+    [System.NonSerialized] public Room LoadedRoom;
+
+    /// <summary>
+    /// Level 0: 1 or 2 while the local player is in a room of the tutorial (each machine can be in the tutorial or in the hub),
+    /// 0 in the hub and during a run. Part of <see cref="RoomKey"/>: the players of another area are hidden and ignored by the doors.
+    /// </summary>
+    public int TutorialArea
+    {
+        get
+=>throw null;    }
+
+    // The stats added to the enemies per extra player are in MultiplayerSettingsData (MultiplayerRules.EnemyStatsPerExtraPlayer)
     public float EnemyCountMultiplier =>throw null;
 
     /// <summary>
@@ -317,6 +334,22 @@ public class RunData : ScriptableObject
     /// The players go through each other: they cannot push or block each other.
     /// </summary>
     public void IgnoreCollisionsBetweenPlayers(PlayerComponents components)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Damage dealt per type in the run by <paramref name="player"/>: counted here for the players of this machine, sent by their owner for the others.
+    /// </summary>
+    public DamageDealtDictionary GetDamagePerType(PlayerContext player)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Total damage dealt in the run by <paramref name="player"/>, see <see cref="GetDamagePerType"/>.
+    /// </summary>
+    public ulong GetTotalDamage(PlayerContext player)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Gives back the damage dealt in the run by <paramref name="player"/> (saved state). The local player keeps the damage
+    /// already counted when it is higher (e.g. loaded from its own save).
+    /// </summary>
+    public void SetDamagePerType(PlayerContext player, DamageDealtDictionary damages)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Context of the player being instantiated by <see cref="SpawnPlayer"/>, the local player otherwise (player already in the scene).
@@ -411,6 +444,8 @@ public class RunData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public float GetHealth(float ratio, int level)
 {throw new System.NotImplementedException();}    
+    public const int MaxWeaponMasteryLevel = 30;
+
     public float GetWeaponMasteryExperiencePercentage(WeaponId weaponName)
 {throw new System.NotImplementedException();}    
     public void AddExperienceToWeapon(WeaponId weaponName, int experience)

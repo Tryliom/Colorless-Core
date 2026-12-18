@@ -43,7 +43,7 @@ public class Collectible : GroundItem
     /// <summary>
     /// True for a collectible only the ghosts (dead players) of this machine attract and pick up.
     /// </summary>
-    protected virtual bool IsForGhosts =>throw null;
+    public virtual bool IsForGhosts =>throw null;
     
     protected void PickedUp()
 {throw new System.NotImplementedException();}
@@ -54,6 +54,17 @@ public class Collectible : GroundItem
     public virtual bool CanBeUsed()
 {throw new System.NotImplementedException();}
     public void ForcePickup()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// End of the room: picked up at once by the local player if it can collect it.
+    /// Returns false (nothing given) if it cannot.
+    /// </summary>
+    public bool TryForcePickup()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False if <paramref name="player"/> must never collect this collectible (e.g. a red heart for a character without red hearts).
+    /// </summary>
+    public virtual bool CanBeCollectedBy(PlayerContext player)
 {throw new System.NotImplementedException();}
     // What happens when the object is picked up
     protected virtual void OnPickedUp() {throw new System.NotImplementedException();}    
@@ -68,6 +79,12 @@ public class Collectible : GroundItem
     public CollectibleUseType GetCollectibleUseType()
 {throw new System.NotImplementedException();}    
     public SpriteRenderer GetSpriteRenderer()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Attracts this collectible to the local player to pick it up (end of the room).
+    /// Returns false if it cannot fly to a player (picked up manually, only for the ghosts or not started yet).
+    /// </summary>
+    public bool AttractToPlayer()
 {throw new System.NotImplementedException();}
     public void TriggerCollect()
 {throw new System.NotImplementedException();}}

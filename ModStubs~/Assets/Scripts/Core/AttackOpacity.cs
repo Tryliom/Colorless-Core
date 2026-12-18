@@ -16,6 +16,11 @@ public class AttackOpacity : MonoBehaviour
 	public float Opacity =>throw null;
 
 	/// <summary>
+	/// Sets the projectile or aoe type of the attack, used by the opacity per type of the own attacks.
+	/// </summary>
+	public void SetType(string typeId, bool isAoe)
+{throw new System.NotImplementedException();}
+	/// <summary>
 	/// Component of <paramref name="target"/>, added the first time.
 	/// </summary>
 	public static AttackOpacity Get(GameObject target)

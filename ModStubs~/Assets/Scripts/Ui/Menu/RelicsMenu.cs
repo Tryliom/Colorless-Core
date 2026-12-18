@@ -4,7 +4,8 @@ using TryliomUtility;
 using UnityEngine;
 
 /// <summary>
-/// Lists the relics of the local player, sliding from the side of the screen. Its content is defined by the
+/// Lists the relics of the local player (or of the player chosen in its header in multiplayer, see <see cref="ViewedPlayer"/>),
+/// sliding from the side of the screen. Its content is defined by the
 /// <see cref="UiWindow"/> of the same object: two tabs, the relics found during the run and the base relics
 /// (passives of the class and its levels, altar relics), populated from code.
 /// </summary>

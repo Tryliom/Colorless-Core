@@ -95,6 +95,11 @@ public class PermanentData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public bool HasUnfinishedRun()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Continues the last run, finished by a victory, in the endless mode: saved in the same entry instead of a new one.
+    /// </summary>
+    public void ReopenLastRun()
+{throw new System.NotImplementedException();}
     public void RemoveLastUnfinishedRun()
 {throw new System.NotImplementedException();}    
     public void Check(RunData runData)

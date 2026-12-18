@@ -57,6 +57,26 @@ public class SpecialAbility : MonoBehaviour
 
     public float Cooldown =>throw null;
     public float CurrentCooldown =>throw null;
+
+    /// <summary>
+    /// Maximum number of charges: one base charge plus the AbilityCharges stat.
+    /// </summary>
+    public int MaxCharges =>throw null;
+
+    /// <summary>
+    /// Number of charges ready to be used.
+    /// </summary>
+    public int CurrentCharges =>throw null;
+
+    /// <summary>
+    /// Progress (0 to 1) of the charge being recharged, 0 when every charge is ready.
+    /// </summary>
+    public float RechargeProgress =>throw null;
+
+    /// <summary>
+    /// True when the ability can be used: a charge is ready, or it is in use (pressing again is handled by the ability).
+    /// </summary>
+    public bool IsReady =>throw null;
     public float InUseTime =>throw null;
     public float MaxUseTime =>throw null;
     public SpriteRenderer SpriteRenderer =>throw null;
@@ -76,18 +96,28 @@ public class SpecialAbility : MonoBehaviour
     protected virtual void OnRemove() {throw new System.NotImplementedException();}    
     public virtual void Use() {throw new System.NotImplementedException();}    
     protected virtual void OnEndUseTime() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Whether the end of the use time consumes a charge. False for abilities calling StartCooldown themselves
+    /// at the end of their use (each call consumes a charge).
+    /// </summary>
+    protected virtual bool StartsCooldownOnEndUseTime =>throw null;
+
     /**
      * Trigger the OnRemove event to unsubscribe from events and do other necessary things when passing to another room/scene
      */
     public void Remove()
 {throw new System.NotImplementedException();}    
     protected virtual void Update()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     /// <summary>
-    /// Makes the ability usable immediately (admin tools).
+    /// Makes every charge of the ability usable immediately (admin tools, copy of a remote player).
     /// </summary>
     public void ResetCooldown()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Consumes a charge. Starts recharging it if no charge was recharging, otherwise the reduction
+    /// shortens the charge being recharged.
+    /// </summary>
     protected void StartCooldown(float reductionPercent = 0f)
 {throw new System.NotImplementedException();}    
     protected void SetUseTime(float time)
