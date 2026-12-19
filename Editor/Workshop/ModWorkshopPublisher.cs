@@ -26,6 +26,8 @@ namespace ColorlessOdyssey
         private UGCUpdateHandle_t _updateHandle;
         private bool _isUploading;
         private bool _needsLegalAgreement;
+        // Set by the callbacks: Steam cannot be shut down while it dispatches them, the publication ends after the dispatch
+        private bool _isFinishRequested;
 
         private ModWorkshopPublisher(ModWorkshopRequest request)
         {
@@ -191,7 +193,8 @@ namespace ColorlessOdyssey
 
             if (ioFailure || result.m_eResult != EResult.k_EResultOK)
             {
-                Fail($"The upload of {_request.Title} failed ({(ioFailure ? "IO failure" : result.m_eResult.ToString())}).");
+                Fail($"The upload of {_request.Title} failed ({(ioFailure ? "IO failure" : result.m_eResult.ToString())})." +
+                     (result.m_eResult == EResult.k_EResultInvalidParam ? InvalidParamHint : string.Empty));
 
                 return;
             }
@@ -207,12 +210,23 @@ namespace ColorlessOdyssey
             }
 
             Application.OpenURL(url);
-            Finish();
+            _isFinishRequested = true;
         }
+
+        private const string InvalidParamHint = " Check in the Steamworks settings of the app that the Workshop allows the " +
+                                                "file transfer with ISteamUGC and that the Steam Cloud has a byte quota, then " +
+                                                "publish the changes of the app.";
 
         private void Update()
         {
             SteamAPI.RunCallbacks();
+
+            if (_isFinishRequested)
+            {
+                Finish();
+
+                return;
+            }
 
             if (!_isUploading)
             {
@@ -238,14 +252,22 @@ namespace ColorlessOdyssey
             };
         }
 
+        /// <summary>Called from the callbacks of Steam: the publication ends after their dispatch, in <see cref="Update"/>.</summary>
         private void Fail(string message)
         {
             Debug.LogError($"[ModWorkshop] {message}");
-            Finish();
+            _isUploading = false;
+            _isFinishRequested = true;
         }
 
+        /// <summary>Stops Steam: never from a callback of Steam, it would crash the editor when the dispatch resumes.</summary>
         private void Finish()
         {
+            if (_current != this)
+            {
+                return;
+            }
+
             EditorApplication.update -= Update;
             AssemblyReloadEvents.beforeAssemblyReload -= Finish;
             EditorUtility.ClearProgressBar();
