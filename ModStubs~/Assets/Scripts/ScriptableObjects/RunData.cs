@@ -53,6 +53,9 @@ public class RunData : ScriptableObject
     public bool ExpoMode;
     public bool LanMode; // Unlock all classes at level 1 and altar but no color shard gain
     public bool AskLanguageOnStart;
+
+    public const uint FullGameAppId = ColorlessOdyssey.ModPaths.WorkshopAppId;
+    public const uint DemoAppId = 2898860;
     
     [Title("Debug"),InfoBox("Start game with these items when isDebug is enabled")]
     [ValueDropdown(nameof(GetRelicOptions))]

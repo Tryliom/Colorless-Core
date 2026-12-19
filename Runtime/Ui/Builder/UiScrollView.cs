@@ -44,6 +44,25 @@ public class UiScrollView : MonoBehaviour
     }
 
     /// <summary>
+    /// The first layout of a window measures the content before its elements are sized: the scroll rect believes it
+    /// overflows and shrinks the viewport for the scrollbar. It hides the scrollbar later but keeps the viewport shrunk until
+    /// another layout, so the elements suddenly get wider at the next change (e.g. a toggle). The layout is redone then.
+    /// </summary>
+    private void LateUpdate()
+    {
+        var scrollbar = _scrollRect.verticalScrollbar;
+        var viewport = _scrollRect.viewport;
+
+        if (_scrollRect.verticalScrollbarVisibility != ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport
+            || !scrollbar || scrollbar.gameObject.activeSelf || !viewport || viewport.sizeDelta.x >= 0f)
+        {
+            return;
+        }
+
+        LayoutRebuilder.MarkLayoutForRebuild((RectTransform) _scrollRect.transform);
+    }
+
+    /// <summary>
     /// Anchors the content at the top of the viewport and makes it grow with its preferred height.
     /// </summary>
     public static void ConfigureContent(RectTransform content)
