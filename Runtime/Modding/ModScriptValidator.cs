@@ -82,6 +82,8 @@ namespace ColorlessOdyssey.Modding
             "UnityEngine.MonoBehaviour.Invoke", "UnityEngine.MonoBehaviour.InvokeRepeating",
             // Player saves
             "RunData.SavePermanentData", "RunData.PermanentData", "RunData.DefaultPermanentData", "RunData.GeneralData",
+            // Demo or full game: a mod could unlock the content of the full game in the demo
+            "RunData.IsDemo", "RunData.SteamAppId",
             "RunData.SteamAchievements"
         };
 
