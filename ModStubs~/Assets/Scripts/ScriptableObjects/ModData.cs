@@ -37,6 +37,21 @@ public class ModData : ScriptableObject
 	public ulong WorkshopId;
 	[Foldout("Steam Workshop")]
 	public ModWorkshopVisibility Visibility = ModWorkshopVisibility.Public;
+
+#if UNITY_EDITOR
+	[Foldout("Steam Workshop"),Button("Open the Workshop page")]
+	private void OpenWorkshopPage()
+	{
+		if (WorkshopId == 0)
+		{
+			Debug.LogWarning("[ModWorkshop] The mod is not published yet: publish it first.", this);
+
+			return;
+		}
+
+		Application.OpenURL($"https://steamcommunity.com/sharedfiles/filedetails/?id={WorkshopId}");
+	}
+#endif
 	[Foldout("Steam Workshop"),InfoBox("Tags of the Workshop item, ex: Weapons")]
 	public List<string> WorkshopTags = new();
 	[Foldout("Steam Workshop"),ResizableTextArea,InfoBox("Notes of this version, shown in the change notes of the Workshop item.")]
