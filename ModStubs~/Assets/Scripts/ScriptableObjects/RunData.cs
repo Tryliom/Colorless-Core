@@ -368,7 +368,7 @@ public class RunData : ScriptableObject
     public void Update()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Loads or reloads the mod of the TestMod folder. A loaded mod enables the mod testing and the admin tools.
+    /// Mod testing: loads the mod of the TestMod folder again, after a new export.
     /// </summary>
     public void ReloadMod()
 {throw new System.NotImplementedException();}

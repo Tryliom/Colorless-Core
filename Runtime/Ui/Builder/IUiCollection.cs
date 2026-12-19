@@ -137,6 +137,43 @@ public class UiCollectionRow
         return element;
     }
 
+    /// <summary>
+    /// Checkbox with its label, using the remaining width.
+    /// </summary>
+    public UiToggleElement AddToggle(UiText label, Func<bool> getter, Action<bool> setter)
+    {
+        var element = Add(InterfaceData.Asset.TogglePrefab, 1f);
+
+        if (!element)
+        {
+            return null;
+        }
+
+        element.SetLabel(label);
+        element.Bind(getter, setter);
+
+        return element;
+    }
+
+    /// <summary>
+    /// Button of a fixed size with its text (e.g. an action on the line).
+    /// </summary>
+    public UiButtonElement AddButton(UiText text, Action onClick, Vector2 size)
+    {
+        var element = Add(InterfaceData.Asset.ButtonPrefab, 0f);
+
+        if (!element)
+        {
+            return null;
+        }
+
+        element.SetLabel(text);
+        element.SetSize(size);
+        element.OnClick(onClick);
+
+        return element;
+    }
+
     public UiButtonElement AddButton(UiText text, Action onClick, float size = DefaultImageSize)
     {
         var element = Add(InterfaceData.Asset.ButtonPrefab, 0f);

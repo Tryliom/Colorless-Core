@@ -756,6 +756,57 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
             }
         }
     }
+
+    /// <summary>
+    /// Moves every child of the weapon (sprites, shooting point...) so that the visual center of the sprites is on the root,
+    /// e.g. after a pivot change. Held weapons are not affected (placed from the pivot of their first sprite),
+    /// the shop and the ground drops center the weapon at runtime anyway.
+    /// </summary>
+    
+#if UNITY_EDITOR
+[Button("Center Sprites On Root"),Foldout("Setup Tools")]
+    private void CenterSpritesOnRoot()
+    {
+        var bounds = new Bounds();
+        var initialized = false;
+
+        foreach (var spriteRenderer in _spritesPerLevel)
+        {
+            if (!spriteRenderer)
+            {
+                continue;
+            }
+
+            var spriteTransform = spriteRenderer.transform;
+            var localPosition = transform.InverseTransformPoint(spriteTransform.position);
+            var localRotation = Quaternion.Inverse(transform.rotation) * spriteTransform.rotation;
+            var localScale = Vector3.Scale(spriteTransform.lossyScale, new Vector3(1f / transform.lossyScale.x, 1f / transform.lossyScale.y, 1f));
+
+            SpriteBoundsUtility.Encapsulate(ref bounds, ref initialized, spriteRenderer.sprite, localPosition, localRotation, localScale);
+        }
+
+        if (!initialized)
+        {
+            return;
+        }
+
+        var offset = new Vector3(bounds.center.x, bounds.center.y, 0f);
+
+        if (offset.sqrMagnitude < 0.000001f)
+        {
+            return;
+        }
+
+        foreach (Transform child in transform)
+        {
+            UnityEditor.Undo.RecordObject(child, "Center Sprites On Root");
+            child.localPosition -= offset;
+        }
+
+        Debug.Log($"{name}: children moved by {-offset} to center the sprites on the root.", this);
+    }
+
+#endif
     
     /**
      * Set the class target instance to save and load its data using [SaveData] attribute on the fields of the class between rooms

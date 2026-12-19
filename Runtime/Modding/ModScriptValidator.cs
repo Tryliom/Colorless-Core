@@ -67,7 +67,10 @@ namespace ColorlessOdyssey.Modding
             // Game: saves, serialization by type name, Steam, links, mod loading
             "TryliomUtility.ScriptableObjectUtility", "TryliomUtility.SerializableObject",
             "TryliomUtility.SerializableSystemType", "SteamAchievements", "SteamManager", "RunState",
-            "LinkButtonController", "MainMenu", "PauseMenu", "SaveSelection", "ModLoader"
+            "LinkButtonController", "MainMenu", "PauseMenu", "SaveSelection", "ModLoader",
+            // Mods and Workshop: loading, downloads, publication, mod testing
+            "ModLibrary", "ModFolderValidator", "WorkshopBrowser", "ModTestSession", "ModTestingOverlay", "ModsMenu",
+            "ModsWorkshopView", "ColorlessOdyssey.ModWorkshop", "ColorlessOdyssey.ModManifest"
         };
 
         private static readonly HashSet<string> ForbiddenMembers = new(StringComparer.Ordinal)
@@ -81,6 +84,15 @@ namespace ColorlessOdyssey.Modding
             "RunData.SavePermanentData", "RunData.PermanentData", "RunData.DefaultPermanentData", "RunData.GeneralData",
             "RunData.SteamAchievements"
         };
+
+        /// <summary>
+        /// True when an asset of a mod bundle (component or ScriptableObject) can be of <paramref name="type"/>: the bundle
+        /// holds no code, but its data could configure a component of the game doing something unwanted (open a link...).
+        /// </summary>
+        public static bool IsAllowedAssetType(Type type)
+        {
+            return type != null && AllowedAssemblies.Contains(type.Assembly.GetName().Name) && !ForbiddenTypes.Contains(type.FullName);
+        }
 
         private static readonly string[] ReservedNamespaces = { "System", "UnityEngine", "UnityEditor", "Unity", "Microsoft", "Mono" };
 

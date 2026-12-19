@@ -3,6 +3,15 @@ using System.Collections.Generic;
 using MyInspector;
 using UnityEngine;
 
+/// <summary>Who can see the mod on the Steam Workshop (same values as the Steam visibility).</summary>
+public enum ModWorkshopVisibility
+{
+	Public = 0,
+	FriendsOnly = 1,
+	Private = 2,
+	Unlisted = 3
+}
+
 /// <summary>
 /// Groups all the prefabs of a mod, used as the entry point to export it.
 /// </summary>
@@ -14,6 +23,24 @@ public class ModData : ScriptableObject
 
 	/// <summary>Name shown in the logs, the asset name when the mod name is empty.</summary>
 	public string DisplayName => string.IsNullOrWhiteSpace(ModName) ? name : ModName.Trim();
+
+	[InfoBox("Version shown next to the name in the mods menu of the game, ex: 1.0.0")]
+	public string Version = "1.0.0";
+	[InfoBox("Shown in the mods menu of the game (tooltip) and on the Steam Workshop page.")]
+	[ResizableTextArea]
+	public string Description;
+	[InfoBox("Square icon shown on the left of the mod name in the game, also used as the Workshop preview. Exported as a png of at least 256x256 (small pixel art is scaled up without blur) and at most 512x512.")]
+	[ShowAssetPreview]
+	public Texture2D Icon;
+
+	[Foldout("Steam Workshop"),ReadOnly,InfoBox("Id of the Workshop item, filled by the first publication. Reset it to 0 to publish the mod as a new item.")]
+	public ulong WorkshopId;
+	[Foldout("Steam Workshop")]
+	public ModWorkshopVisibility Visibility = ModWorkshopVisibility.Public;
+	[Foldout("Steam Workshop"),InfoBox("Tags of the Workshop item, ex: Weapons")]
+	public List<string> WorkshopTags = new();
+	[Foldout("Steam Workshop"),ResizableTextArea,InfoBox("Notes of this version, shown in the change notes of the Workshop item.")]
+	public string ChangeNote;
 	
 	[InfoBox("All the prefabs of the mod must be added here, otherwise they won't be exported. This is the entry point for the mod export process.")]
     public List<Projectile> Projectiles = new();
@@ -97,7 +124,7 @@ public class ModData : ScriptableObject
 
     [PropertySpace]
     [Button("Export to TestMod")]
-    [InfoBox("Exports this ModData, its dependencies and the scripts they need to the TestMod folder of the game. The mod scripts of the prefabs are temporarily replaced by a ModScriptHost, which keeps their values. Reload the mod in game with ctrl + F1.")]
+    [InfoBox("Exports this ModData, its dependencies and the scripts they need to the TestMod folder of the game. The mod scripts of the prefabs are temporarily replaced by a ModScriptHost, which keeps their values. Test it in game with the Test button of the Mods menu, reload it after a new export from the Modding tab of the admin menu.")]
     private void ExportToTestMod()
     {
         // A bundle cannot be built while the inspector is being drawn
@@ -173,6 +200,141 @@ public class ModData : ScriptableObject
 
         // Windows ignores the trailing dots and spaces, and ".." would target the parent folder
         return folderName.Trim().TrimEnd('.', ' ');
+    }
+
+    [PropertySpace]
+    [Button("Publish to Steam Workshop")]
+    [InfoBox("Exports the mod and uploads it to the Steam Workshop of the game (Steam must be running, with an account owning the game). The first publication creates the item and fills the Workshop id, the next ones update it. Uses Steamworks.NET, installed automatically in a mod project.")]
+    private void PublishToWorkshop()
+    {
+        // Neither the dialogs nor the bundle build can run while the inspector is being drawn
+        UnityEditor.EditorApplication.delayCall += PublishNow;
+    }
+
+    private const string WorkshopStagingRoot = "Temp/ModWorkshop";
+
+    private void PublishNow()
+    {
+        if (ColorlessOdyssey.ModWorkshop.Publisher == null)
+        {
+            Debug.LogError("[ModWorkshop] Steamworks.NET is missing: it is installed automatically in a mod project, check the " +
+                           "Package Manager.", this);
+
+            return;
+        }
+
+        var folderName = GetExportFolderName();
+
+        if (string.IsNullOrEmpty(folderName))
+        {
+            Debug.LogError("[ModExport] Fill the mod name before publishing the mod.", this);
+
+            return;
+        }
+
+        var message = WorkshopId != 0
+            ? $"Update the Workshop item {WorkshopId} with {DisplayName} {Version}?"
+            : $"Create a new Workshop item for {DisplayName} ({Visibility})?";
+
+        if (!UnityEditor.EditorUtility.DisplayDialog("Steam Workshop", message, "Publish", "Cancel"))
+        {
+            return;
+        }
+
+        // Only the exported files are uploaded
+        var contentFolder = System.IO.Path.GetFullPath(System.IO.Path.Combine(WorkshopStagingRoot, folderName));
+
+        if (System.IO.Directory.Exists(contentFolder))
+        {
+            System.IO.Directory.Delete(contentFolder, true);
+        }
+
+        if (!RunExport(contentFolder))
+        {
+            return;
+        }
+
+        var previewPath = System.IO.Path.Combine(contentFolder, ColorlessOdyssey.ModPaths.IconFileName);
+
+        if (!System.IO.File.Exists(previewPath))
+        {
+            Debug.LogWarning($"[ModWorkshop] {DisplayName} has no icon, the Workshop item will have no preview.", this);
+            previewPath = null;
+        }
+
+        ColorlessOdyssey.ModWorkshop.Publisher(new ColorlessOdyssey.ModWorkshopRequest
+        {
+            WorkshopId = WorkshopId,
+            Title = DisplayName,
+            Description = Description,
+            Visibility = (int) Visibility,
+            Tags = new List<string>(WorkshopTags),
+            ChangeNote = ChangeNote,
+            ContentFolder = contentFolder,
+            PreviewPath = previewPath,
+            OnItemCreated = SaveWorkshopId
+        });
+    }
+
+    private void SaveWorkshopId(ulong id)
+    {
+        UnityEditor.Undo.RecordObject(this, "Workshop id");
+        WorkshopId = id;
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.AssetDatabase.SaveAssetIfDirty(this);
+    }
+
+    // The Workshop preview must be under 1 MB: a 512x512 png always is
+    private const int IconMinSize = 256;
+    private const int IconMaxSize = 512;
+
+    /// <summary>
+    /// Writes <see cref="Icon"/> as a png in <paramref name="target"/>, removes the previous one when there is no icon.
+    /// A blit is used so the texture does not need to be readable.
+    /// </summary>
+    private void ExportIcon(string target)
+    {
+        var path = System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.IconFileName);
+
+        if (!Icon)
+        {
+            if (System.IO.File.Exists(path))
+            {
+                System.IO.File.Delete(path);
+            }
+
+            return;
+        }
+
+        if (Icon.width != Icon.height)
+        {
+            Debug.LogWarning($"[ModExport] The icon of {DisplayName} is not square, it is stretched.", this);
+        }
+
+        var sourceSize = Mathf.Max(Icon.width, Icon.height);
+        // Small icons (pixel art) are scaled up by a whole factor without filtering, the big ones are scaled down
+        var size = sourceSize < IconMinSize ? sourceSize * Mathf.CeilToInt((float) IconMinSize / sourceSize) : Mathf.Min(sourceSize, IconMaxSize);
+        var renderTexture = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var previousActive = RenderTexture.active;
+        var previousFilter = Icon.filterMode;
+
+        if (sourceSize < IconMinSize)
+        {
+            Icon.filterMode = FilterMode.Point;
+        }
+
+        Graphics.Blit(Icon, renderTexture);
+        Icon.filterMode = previousFilter;
+        RenderTexture.active = renderTexture;
+
+        var copy = new Texture2D(size, size, TextureFormat.RGBA32, false);
+
+        copy.ReadPixels(new Rect(0f, 0f, size, size), 0, 0);
+        copy.Apply();
+        RenderTexture.active = previousActive;
+        RenderTexture.ReleaseTemporary(renderTexture);
+        System.IO.File.WriteAllBytes(path, copy.EncodeToPNG());
+        DestroyImmediate(copy);
     }
 
     private bool RunExport(string target)
@@ -257,6 +419,10 @@ public class ModData : ScriptableObject
 
         System.IO.File.Copy(System.IO.Path.Combine(buildFolder, bundleName),
             System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.BundleFileName), true);
+
+        new ColorlessOdyssey.ModManifest { Name = DisplayName, Description = Description, Version = Version, WorkshopId = WorkshopId }
+            .Write(target);
+        ExportIcon(target);
 
         foreach (var script in scripts)
         {

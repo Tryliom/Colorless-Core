@@ -41,13 +41,19 @@ public static class ViewedPlayer
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Header of a window: previous arrow, name of the viewed player, next arrow. Its name is updated by <see cref="Refresh"/>.
+	/// <paramref name="onCycle"/> replaces <see cref="Cycle"/> (e.g. players of a saved run), called with -1 or 1.
 	/// </summary>
-	public static Header CreateHeader(UiWindow window, float spacing)
+	public static Header CreateHeader(UiWindow window, float spacing, Action<int> onCycle = null)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Shows the header only with several players and updates the name of the viewed player.
 	/// </summary>
 	public static void Refresh(Header header)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Shows the name of a player in <paramref name="header"/> (header not bound to the viewed player).
+	/// </summary>
+	public static void SetName(Header header, string name)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Elements of a header created by <see cref="CreateHeader"/>.

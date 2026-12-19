@@ -30,9 +30,6 @@ public class WeaponTooltip : MonoBehaviour
     public bool HasMinifiedDescription =>throw null;
 
     /// <summary>
-    /// Rebuilds the description text, using the minified version unless details are shown.
-    /// </summary>
-    /// <summary>
     /// Always shows the detailed description, whatever the "more/less details" state (e.g. glossary).
     /// </summary>
     public void ForceDetails(bool force)
