@@ -69,7 +69,7 @@ namespace ColorlessOdyssey.Modding
             "TryliomUtility.SerializableSystemType", "SteamAchievements", "SteamManager", "RunState",
             "LinkButtonController", "MainMenu", "PauseMenu", "SaveSelection", "ModLoader",
             // Mods and Workshop: loading, downloads, publication, mod testing
-            "ModLibrary", "ModFolderValidator", "WorkshopBrowser", "ModTestSession", "ModTestingOverlay", "ModsMenu",
+            "ModLibrary", "InstalledMod", "ModFolderValidator", "ModPackage", "HostModsJoin", "HostMod", "WorkshopBrowser", "ModTestSession", "ModTestingOverlay", "ModsMenu",
             "ModsWorkshopView", "ColorlessOdyssey.ModWorkshop", "ColorlessOdyssey.ModManifest"
         };
 
