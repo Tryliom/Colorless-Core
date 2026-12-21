@@ -13,6 +13,8 @@ public class UiButtonElement : UiElement
     private const float IconPadding = 8f;
     private const float TextRatio = 0.3f;
     private const float TextHorizontalPadding = 20f;
+    // Width of the area of the icon when the text is at its right
+    private const float SideIconWidth = 56f;
 
     [SerializeField] private Button _button;
     [Tooltip("Optional image displayed instead of or with the text")]
@@ -31,6 +33,9 @@ public class UiButtonElement : UiElement
 
     public Button Button => _button;
     public Image Icon => _icon;
+
+    // The whole button: its label is disabled when it only shows an icon
+    protected override GameObject TooltipTarget => _button.gameObject;
 
     /// <summary>
     /// Id of the section displayed by this button (tab), empty if none. See <see cref="UiWindow.SelectLink"/>.
@@ -239,7 +244,7 @@ public class UiButtonElement : UiElement
         {
             var textRect = _label.rectTransform;
 
-            if (!hasIcon)
+            if (!hasIcon || _textPosition == UiButtonTextPosition.Right)
             {
                 SetAnchors(textRect, 0f, 1f);
             }
@@ -264,7 +269,9 @@ public class UiButtonElement : UiElement
             }
             else
             {
-                textRect.offsetMin = new Vector2(TextHorizontalPadding * 0.5f, 0f);
+                var isTextAtRight = hasIcon && _textPosition == UiButtonTextPosition.Right;
+
+                textRect.offsetMin = new Vector2(isTextAtRight ? SideIconWidth : TextHorizontalPadding * 0.5f, 0f);
                 textRect.offsetMax = new Vector2(-TextHorizontalPadding * 0.5f, 0f);
             }
         }
@@ -275,6 +282,16 @@ public class UiButtonElement : UiElement
         }
 
         var iconRect = _icon.rectTransform;
+
+        if (hasText && _textPosition == UiButtonTextPosition.Right)
+        {
+            iconRect.anchorMin = Vector2.zero;
+            iconRect.anchorMax = Vector2.up;
+            iconRect.offsetMin = new Vector2(_iconPadding, _iconPadding);
+            iconRect.offsetMax = new Vector2(SideIconWidth - _iconPadding, -_iconPadding);
+
+            return;
+        }
 
         if (!hasText)
         {

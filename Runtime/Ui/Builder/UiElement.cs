@@ -66,6 +66,11 @@ public abstract class UiElement : MonoBehaviour
     }
 
     /// <summary>
+    /// Object whose hover displays the tooltip.
+    /// </summary>
+    protected virtual GameObject TooltipTarget => _label.gameObject;
+
+    /// <summary>
     /// Called after the label is set (shown or hidden).
     /// </summary>
     protected virtual void OnLabelChanged() {}
@@ -131,7 +136,8 @@ public abstract class UiElement : MonoBehaviour
         }
 
         var hasTooltip = description != null && !description.IsEmpty;
-        var trigger = _label.GetComponent<UiTooltipTrigger>();
+        var target = TooltipTarget;
+        var trigger = target.GetComponent<UiTooltipTrigger>();
 
         if (!hasTooltip)
         {
@@ -145,7 +151,7 @@ public abstract class UiElement : MonoBehaviour
 
         if (!trigger)
         {
-            trigger = _label.gameObject.AddComponent<UiTooltipTrigger>();
+            trigger = target.AddComponent<UiTooltipTrigger>();
         }
 
         // The label must receive the pointer events

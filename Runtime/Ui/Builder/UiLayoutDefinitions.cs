@@ -43,7 +43,8 @@ public enum UiButtonSize
 public enum UiButtonTextPosition
 {
     Bottom,
-    Top
+    Top,
+    Right
 }
 
 public enum UiValueFormat
