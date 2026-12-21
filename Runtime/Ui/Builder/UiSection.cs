@@ -59,6 +59,11 @@ public class UiSection : MonoBehaviour
     public UiScrollView ScrollView => _scrollView;
     public IReadOnlyList<UiElement> Elements => _elements;
 
+    /// <summary>
+    /// Sections shown and hidden with this one (see <see cref="AddFollower"/>).
+    /// </summary>
+    public IReadOnlyList<UiSection> Followers => _followers;
+
     private void OnDestroy()
     {
         _titleTarget?.Release();

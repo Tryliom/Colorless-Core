@@ -23,10 +23,18 @@ public class UiWindow : MonoBehaviour
     [SerializeField, InlineProperty(false), Title("Layout")] 
     private UiWindowLayout _layout = new ();
 
+    private const float SectionEntranceDuration = 0.2f;
+    private const float SectionEntranceDistance = 60f;
+
     private readonly List<UiSection> _sections = new ();
     private readonly HashSet<UiButtonElement> _linkedButtons = new ();
+    // Entrance of the sections when their content changes (tabs), created on first use
+    private readonly Dictionary<UiSection, UiTransitionGroup> _sectionTransitions = new ();
 
     private UiWindowFrame _frame;
+    private RectTransform _backdrop;
+    // Opening and closing of the window (see PlayOpenTransition), created on first use
+    private UiTransitionGroup _openTransition;
     private RectTransform _container;
     private RectTransform _stickyContainer;
     private RectTransform _stickyTopContainer;
@@ -221,6 +229,35 @@ public class UiWindow : MonoBehaviour
         _titleTarget = null;
         _sections.Clear();
         _linkedButtons.Clear();
+
+        // The transitions of the destroyed sections
+        foreach (var transition in _sectionTransitions.Values)
+        {
+            if (!transition)
+            {
+                continue;
+            }
+
+            transition.Clear();
+
+            if (Application.isPlaying)
+            {
+                Destroy(transition);
+            }
+            else
+            {
+                DestroyImmediate(transition);
+            }
+        }
+
+        _sectionTransitions.Clear();
+
+        if (_openTransition)
+        {
+            _openTransition.Clear();
+        }
+
+        _backdrop = null;
         _container = null;
         _stickyContainer = null;
         _stickyTopContainer = null;
@@ -483,7 +520,7 @@ public class UiWindow : MonoBehaviour
                 var owner = section;
 
                 _linkedButtons.Add(button);
-                button.OnClick(() => SelectLink(owner, button));
+                button.OnClick(() => SelectLink(owner, button, true));
 
                 if (!first)
                 {
@@ -511,6 +548,20 @@ public class UiWindow : MonoBehaviour
     /// </summary>
     public void SelectLink(UiSection owner, UiButtonElement button)
     {
+        SelectLink(owner, button, false);
+    }
+
+    /// <summary>
+    /// Same as <see cref="SelectLink(UiSection, UiButtonElement)"/>. With <paramref name="animate"/>, the newly displayed section
+    /// slides from the button of the section displayed before toward its own button while fading in.
+    /// </summary>
+    public void SelectLink(UiSection owner, UiButtonElement button, bool animate)
+    {
+        var index = 0;
+        var previousIndex = -1;
+        var selectedIndex = -1;
+        UiSection selectedTarget = null;
+
         foreach (var element in owner.Elements)
         {
             if (element is not UiButtonElement other || string.IsNullOrEmpty(other.LinkedSection))
@@ -525,8 +576,105 @@ public class UiWindow : MonoBehaviour
 
             if (target)
             {
+                if (target.IsActive && !isSelected)
+                {
+                    previousIndex = index;
+                }
+
+                if (isSelected)
+                {
+                    selectedIndex = index;
+                    selectedTarget = target;
+                }
+
                 target.SetActive(isSelected);
             }
+
+            index++;
+        }
+
+        // Only when another section was displayed (not at the initialization or when selecting the current tab again).
+        // The content moves from the previous tab toward the new one: a tab on the right comes from the left
+        if (animate && selectedTarget && previousIndex >= 0)
+        {
+            PlaySectionEntrance(selectedTarget, selectedIndex > previousIndex ? UiTransitionDirection.Left : UiTransitionDirection.Right);
+        }
+    }
+
+    /// <summary>
+    /// Adds the window to <paramref name="group"/>: its frame slides toward <paramref name="direction"/>,
+    /// its backdrop (darkening the whole screen) only fades.
+    /// </summary>
+    public void AddTransitionTargets(UiTransitionGroup group, UiTransitionDirection direction)
+    {
+        if (_backdrop)
+        {
+            group.Add(_backdrop, UiTransitionDirection.None);
+        }
+
+        group.Add(_frame ? (RectTransform) _frame.transform : (RectTransform) transform, direction);
+    }
+
+    /// <summary>
+    /// Plays the opening of the window: its frame comes from the bottom while fading in, its backdrop fades in.
+    /// To call once its content is built.
+    /// </summary>
+    public void PlayOpenTransition()
+    {
+        if (!_openTransition)
+        {
+            _openTransition = gameObject.AddComponent<UiTransitionGroup>();
+        }
+
+        // Targets taken again: the frame and the backdrop are recreated by a rebuild
+        _openTransition.Clear();
+        AddTransitionTargets(_openTransition, UiTransitionDirection.Down);
+        _openTransition.ShowFromHidden();
+    }
+
+    /// <summary>
+    /// Plays the closing of the window (reverse of <see cref="PlayOpenTransition"/>), then calls <paramref name="onClosed"/>
+    /// (e.g. to destroy the window). Without opening transition, <paramref name="onClosed"/> is called right away.
+    /// </summary>
+    public void PlayCloseTransition(System.Action onClosed)
+    {
+        if (!_openTransition || !isActiveAndEnabled)
+        {
+            onClosed?.Invoke();
+
+            return;
+        }
+
+        _openTransition.Hide(onClosed);
+    }
+
+    /// <summary>
+    /// Plays the entrance of <paramref name="section"/> (and of its followers): it slides in from <paramref name="from"/>
+    /// while fading in, e.g. when its content was just replaced by a tab.
+    /// </summary>
+    public void PlaySectionEntrance(UiSection section, UiTransitionDirection from)
+    {
+        if (!section || !section.IsActive || !isActiveAndEnabled)
+        {
+            return;
+        }
+
+        if (!_sectionTransitions.TryGetValue(section, out var transition) || !transition)
+        {
+            transition = gameObject.AddComponent<UiTransitionGroup>()
+                .Configure(SectionEntranceDuration, SectionEntranceDuration, SectionEntranceDistance)
+                // No hover (tooltips of the weapons, relics...) on the elements passing under the cursor
+                .SetBlockInputWhileShowing(true)
+                .Add((RectTransform) section.transform);
+            _sectionTransitions[section] = transition;
+        }
+
+        transition.SetDirection(from);
+        transition.ShowFromHidden();
+
+        foreach (var follower in section.Followers)
+        {
+            PlaySectionEntrance(follower, from);
         }
     }
 
@@ -628,6 +776,7 @@ public class UiWindow : MonoBehaviour
         rectTransform.offsetMin = Vector2.zero;
         rectTransform.offsetMax = Vector2.zero;
         rectTransform.SetAsFirstSibling();
+        _backdrop = rectTransform;
 
         var image = backdropObject.GetComponent<Image>();
 
