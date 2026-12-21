@@ -11,10 +11,14 @@ public class ButtonController : MonoBehaviour
     
     private void Awake()
     {
-        _button = GetComponentInChildren<Button>();
-        _text = GetComponentInChildren<TextMeshProUGUI>();
+        // Inactive children included: the text is disabled on a button showing only an icon
+        _button = GetComponentInChildren<Button>(true);
+        _text = GetComponentInChildren<TextMeshProUGUI>(true);
         
-        if (_doNotScaleText) return;
+        if (_doNotScaleText || !_text)
+        {
+            return;
+        }
         
         _text.fontSizeMin /= _button.transform.localScale.x;
         _text.fontSizeMax /= _button.transform.localScale.x;
@@ -22,6 +26,11 @@ public class ButtonController : MonoBehaviour
     
     private void Update()
     {
+        if (!_text)
+        {
+            return;
+        }
+        
         _text.color = _button.interactable ? Color.white : new Color(1, 1, 1, 0.7f);
     }
     
@@ -29,7 +38,7 @@ public class ButtonController : MonoBehaviour
     {
         if (!_button)
         {
-            _button = GetComponentInChildren<Button>();
+            _button = GetComponentInChildren<Button>(true);
         }
         
         return _button;
