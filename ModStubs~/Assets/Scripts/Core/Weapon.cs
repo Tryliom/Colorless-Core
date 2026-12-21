@@ -341,7 +341,7 @@ public class ShootSettings
     [BoolTitle,Foldout("Projectile type"),ShowIf(nameof(CanOverrideDamageType))]
     public bool OverrideDamageType;
     [ShowIf(nameof(CanOverrideDamageType)),ShowNonSerializedField]
-    [HideLabel]
+    [HideLabel,DisplayAsString(false, 12, TextAlignment.Left)]
     [Tab("Projectile type")]
     private string _damageType;
     [ShowIf(nameof(OverrideDamageType)),Foldout("Projectile type")]
@@ -602,6 +602,15 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 
 #endif
     
+    [ShowNonSerializedField,Space]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center),OnInspectorInit(nameof(UpdateDescription))]
+    [VerticalGroup("Description")]
+    private string _desc;
+    
+    [ShowNonSerializedField,Space,Foldout("Glossary Description")]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center),OnInspectorInit(nameof(UpdateGlossaryDescription))]
+    private string _glossaryDesc;
+    
     [Title("Information")]
     [SerializeField] private WeaponId _weaponId;
     [SerializeField] private Rarity _rarity;
@@ -736,7 +745,80 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 {throw new System.NotImplementedException();}
     /// <summary>Forgets the cooldown applied after skipping shots, used when a real shot or cooldown end takes over.</summary>
     public void ClearAppliedCooldown()
-{throw new System.NotImplementedException();}
+{throw new System.NotImplementedException();}    
+    [Button]
+    [VerticalGroup("Description")]
+    private void UpdateDescription()
+    {
+	    var key = _weaponId.ToLocalizeKey(); 
+	    var title = key + "_NAME";
+	    var desc = key + "_DESC";
+
+	    if (!RunData.LocalizationData.WeaponExists(title))
+	    {
+		    _desc = "Localization key not found: " + ModLocalization.ToLocalKey(title);
+		    return;
+	    }
+	    
+	    if (!RunData.LocalizationData.WeaponExists(desc))
+	    {
+		    _desc = "Localization key not found: " + ModLocalization.ToLocalKey(desc);
+		    return;
+	    }
+	    
+	    var description = RunData.LocalizationData.GetWeapon(desc);
+			
+	    if (string.IsNullOrEmpty(description))
+	    {
+		    _desc = "Localization key not found: " + ModLocalization.ToLocalKey(desc);
+		    return;
+	    }
+		
+	    description = ToPreview(description, key);
+		
+	    _desc = $"{RunData.LocalizationData.GetWeapon(title)}\n{description}";
+	    
+	    if (RunData.LocalizationData.WeaponExists(key + "_DESC" + LocalizationData.MinifiedSuffix))
+	    {
+		    _desc += "\n\n" + RunData.LocalizationData.GetWeapon(key + "_DESC" + LocalizationData.MinifiedSuffix);
+	    }
+    }
+
+    /// <summary>
+    /// Text shown in the inspector. For a mod weapon, the icons are replaced by their name (the inspector cannot draw them).
+    /// The unknown icons and the variables only known by the game stay as they are written.
+    /// </summary>
+    private string ToPreview(string text, string key)
+    {
+	    if (!ModLocalization.IsModKey(key))
+	    {
+		    return StringUtility.InsertVariablesFromClass(text, this);
+	    }
+
+	    text = StringUtility.InsertVariablesFromClass(text, this, logUnresolved: false);
+
+	    return System.Text.RegularExpressions.Regex.Replace(text, @"\{[!?-]?(\w+)\}", match =>
+	    {
+		    var iconName = match.Groups[1].Value;
+
+		    return RunData.LocalizationData.StatExists(iconName) ? RunData.LocalizationData.GetStat(iconName) : match.Value;
+	    });
+    }
+    
+    [Button,Foldout("Glossary Description")]
+    private void UpdateGlossaryDescription()
+    {
+	    var key = _weaponId.ToLocalizeKey(ModLocalization.WeaponGlossaryPrefix);
+	    
+	    if (!RunData.LocalizationData.GlossaryExists(key))
+	    {
+		    _glossaryDesc = "No glossary entry found for: " + ModLocalization.ToLocalKey(key);
+		    return;
+	    }
+	    
+	    _glossaryDesc = ToPreview(RunData.LocalizationData.GetGlossary(key), key);
+    }
+
     /// <summary>Returns the material of the weapon sprites. Also usable on a prefab asset, e.g. to display it in a shop.</summary>
     public Material ResolveMaterial()
     {

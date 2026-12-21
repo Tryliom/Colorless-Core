@@ -42,14 +42,18 @@ namespace ColorlessOdyssey
         public static string ToDisplayName(this WeaponId id) => ProjectileIdRegistry.ToDisplayName(id.Value);
 
         /// <summary>
-        /// "colorless_odyssey:ice_pop" becomes "ICE_POP" (same format as the former enum based localization keys).
+        /// "colorless_odyssey:ice_pop" becomes "ICE_POP" (same format as the former enum based localization keys),
+        /// "my_mod:ball" becomes "MY_MOD:BALL" (see <see cref="ModLocalization"/>).
         /// </summary>
-        public static string ToLocalizeKey(this WeaponId id)
+        /// <param name="id">Id of the weapon</param>
+        /// <param name="prefix">Start of the key, placed after the namespace of a mod: "MY_MOD:WEAPON_BALL"</param>
+        public static string ToLocalizeKey(this WeaponId id, string prefix = "")
         {
             var value = id.Value;
-            var separatorIndex = value.IndexOf(ProjectileIdRegistry.Separator);
+            var localIndex = value.IndexOf(ProjectileIdRegistry.Separator) + 1;
+            var key = prefix + value.Substring(localIndex).ToUpperInvariant();
 
-            return (separatorIndex < 0 ? value : value.Substring(separatorIndex + 1)).ToUpperInvariant();
+            return localIndex == 0 || ProjectileIdRegistry.IsBaseGameId(value) ? key : value.Substring(0, localIndex).ToUpperInvariant() + key;
         }
     }
 

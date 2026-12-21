@@ -55,27 +55,34 @@ public class BurstExplosionSettings : ParticleSystemSettings
 	public override void ApplySettings(ParticleSystem system, ParticleSystem originalSystem)
 {throw new System.NotImplementedException();}}
 
+/// <summary>
+/// A homemade particle: no GameObject, drawn every frame with Graphics.RenderSprite (see ParticleManager.RenderParticle).
+/// </summary>
 internal struct ParticleData
 {
-    public readonly GameObject GameObject;
-    public readonly Transform Transform;
-    public readonly SpriteRenderer SpriteRenderer;
-    
+    public bool IsActive;
+
     public int ParticleSpriteIndex;
     public int SpritesCount;
     public float LifeTime;
     public float TimeBetweenSprites;
     
     public float Scale;
+    public float CurrentScale;
     
+    public Vector3 Position;
+    public Quaternion Rotation;
     public Vector3 Velocity;
     public Color Color;
+    public Sprite Sprite;
     public ParticleType ParticleType;
     public bool DownScaleOverTime;
     public bool AlphaScaleOverTime;
 
-    public ParticleData(GameObject gameObject)
-{throw new System.NotImplementedException();}    
+    public int Layer;
+    public int SortingLayerID;
+    public int SortingOrder;
+    
     public void Reset()
 {throw new System.NotImplementedException();}
     public void Update(float deltaTime, Sprite[] sprites)
@@ -157,7 +164,7 @@ public class ParticleManager : MonoBehaviour
 {
 
     public Gradient DefaultGradient =>throw null;
-    
+
     public void ResetGracePeriod()
 {throw new System.NotImplementedException();}
     public class ParticleTrailSettings

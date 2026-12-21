@@ -64,6 +64,106 @@ public class ModData : ScriptableObject
     public List<Aoe> Aoes = new();
 
 #if UNITY_EDITOR
+    [InfoBox("Texts of the mod. The keys are written without namespace, ex: THE_ORB_NAME, it is added by the export.")]
+    [SerializeField] private ColorlessOdyssey.ModLocalizationData _localization;
+
+    [Button("Create the missing localization entries")]
+    [InfoBox("Creates the localization of the mod if needed (empty tables), then the keys of every weapon of the list above.")]
+    private void CreateMissingLocalization()
+    {
+        // The tables cannot be created while the inspector is being drawn
+        UnityEditor.EditorApplication.delayCall += AddMissingLocalization;
+    }
+
+    private void AddMissingLocalization()
+    {
+        var modFolder = GetModFolder();
+
+        if (modFolder == null)
+        {
+            return;
+        }
+
+        var folder = modFolder + "/Localization";
+
+        if (!_localization)
+        {
+            if (!UnityEditor.AssetDatabase.IsValidFolder(folder))
+            {
+                UnityEditor.AssetDatabase.CreateFolder(modFolder, "Localization");
+            }
+
+            _localization = CreateInstance<ColorlessOdyssey.ModLocalizationData>();
+            UnityEditor.AssetDatabase.CreateAsset(_localization,
+                UnityEditor.AssetDatabase.GenerateUniqueAssetPath($"{folder}/ModLocalizationData.asset"));
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+
+        // The names of the tables are also file names
+        var tablePrefix = GetExportFolderName();
+
+        _localization.CreateMissingTables(folder, string.IsNullOrEmpty(tablePrefix) ? name : tablePrefix);
+
+        var count = _localization.AddMissingKeys(GetWeaponIds());
+
+        UnityEditor.AssetDatabase.SaveAssets();
+        Debug.Log($"[ModData] {count} localization key(s) added, fill them in Tools > Colorless Core > Localization Table Editor.", _localization);
+    }
+
+    private List<ColorlessOdyssey.WeaponId> GetWeaponIds()
+    {
+        var ids = new List<ColorlessOdyssey.WeaponId>();
+
+        foreach (var weapon in Weapons)
+        {
+            if (weapon)
+            {
+                ids.Add(weapon.WeaponName);
+            }
+        }
+
+        return ids;
+    }
+
+    /// <summary>Writes the texts in <paramref name="target"/>, removes the previous ones when the mod has none.</summary>
+    private static void ExportLocalization(string target, ColorlessOdyssey.ModLocalizationFile file)
+    {
+        if (file != null && file.Tables.Count > 0)
+        {
+            file.Write(target);
+
+            return;
+        }
+
+        var path = System.IO.Path.Combine(target, ColorlessOdyssey.ModPaths.LocalizationFileName);
+
+        if (System.IO.File.Exists(path))
+        {
+            System.IO.File.Delete(path);
+        }
+    }
+
+    /// <summary>Warning about the weapons without name or description, null when there is none.</summary>
+    private string GetMissingTextsWarning(List<ColorlessOdyssey.WeaponId> weapons)
+    {
+        if (weapons.Count == 0)
+        {
+            return null;
+        }
+
+        if (!_localization)
+        {
+            return $"[ModExport] {DisplayName} has no localization, its weapons will have no description. Use the " +
+                   "\"Create the missing localization entries\" button of the ModData.";
+        }
+
+        var missingKeys = new List<string>();
+
+        _localization.FindMissingTexts(weapons, missingKeys);
+
+        return missingKeys.Count == 0 ? null : $"[ModExport] {DisplayName} has no English text for: {string.Join(", ", missingKeys)}";
+    }
+
     [Button("Add all prefabs of the mod folder")]
     [InfoBox("Adds every Projectile, Ray, Aoe and Weapon prefab of the folder of this ModData whose id is not none.")]
     private void AddAllPrefabs()
@@ -377,6 +477,10 @@ public class ModData : ScriptableObject
         // The dependencies are read from the saved assets
         UnityEditor.AssetDatabase.SaveAssets();
 
+        // Read first: the bundle build unloads the weapons and the localization
+        var weaponIds = GetWeaponIds();
+        var localizationFile = _localization ? _localization.BuildFile(weaponIds) : null;
+        var missingTextsWarning = GetMissingTextsWarning(weaponIds);
         var rootTypeNames = new HashSet<string>();
         var prefabsToBake = new List<string>();
 
@@ -439,6 +543,8 @@ public class ModData : ScriptableObject
             .Write(target);
         ExportIcon(target);
 
+        ExportLocalization(target, localizationFile);
+
         foreach (var script in scripts)
         {
             // The path inside the project is kept, so scripts with the same file name do not collide
@@ -450,6 +556,12 @@ public class ModData : ScriptableObject
 
         // The build floods the console with "Serialization depth limit" errors, caused by the recursive on hit settings
         ClearConsole();
+
+        if (missingTextsWarning != null)
+        {
+            Debug.LogWarning(missingTextsWarning, this);
+        }
+
         Debug.Log($"[ModExport] {DisplayName} exported with {scripts.Count} script(s) to {target}\n{string.Join("\n", scripts)}");
 
         return true;

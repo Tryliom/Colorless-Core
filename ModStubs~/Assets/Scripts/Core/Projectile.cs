@@ -685,7 +685,8 @@ private string GetToolAssignmentSummary()
     [SerializeField,ShowIf(nameof(_scrapNumberType), ScrapNumberType.AnyPixelsSquare)]
     private int _pixelsSquare;
     [SerializeField] private bool _forceSpawnAllBrokenParts;
-    [SerializeField] private bool _useOpacityMap;
+    [SerializeField,FormerlySerializedAs("_useOpacityMap"),Tooltip("Irregular (Voronoi) shards instead of the opaque pixels of each grid cell")]
+    private bool _irregularShards;
     
     [Title("Shader")]
     [SerializeField] private float _baseSaturation;

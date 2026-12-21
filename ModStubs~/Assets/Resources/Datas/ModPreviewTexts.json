@@ -1,0 +1,2677 @@
+{
+    "Tables": [
+        {
+            "Name": "Stats",
+            "Language": "en",
+            "Entries": [
+                {
+                    "Key": "RED_HEART_CONTAINERS",
+                    "Text": "Permanent Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RED_HEARTS",
+                    "Text": "Red Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHIELDS",
+                    "Text": "Shield",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GREEN_HEARTS",
+                    "Text": "Green Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED",
+                    "Text": "Movement Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_CHANCE",
+                    "Text": "Critical Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_DAMAGE",
+                    "Text": "Critical Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Attack Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE_PERCENTAGE",
+                    "Text": "Weapon Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED_PERCENTAGE",
+                    "Text": "Movement Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Elemental Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED_PERCENTAGE",
+                    "Text": "Projectile Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE_PERCENTAGE",
+                    "Text": "Projectile Size",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE_PERCENTAGE",
+                    "Text": "Projectile Duration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK_PERCENTAGE",
+                    "Text": "Projectile Knockback",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_BOUNCE_DAMAGE_PERCENTAGE",
+                    "Text": "Bounce Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_NUMBER",
+                    "Text": "Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING_SHOTS",
+                    "Text": "Homing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCE_SHOTS",
+                    "Text": "Piercing Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_SHOTS",
+                    "Text": "Bouncing Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH_WALL",
+                    "Text": "Pass Through Walls",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED_SHOTS",
+                    "Text": "Controlled Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REFIRE",
+                    "Text": "Chance to Refire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGES",
+                    "Text": "Dash Charges",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN_REDUCTION_PERCENTAGE",
+                    "Text": "Dash Cooldown Reduction",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE_PERCENTAGE",
+                    "Text": "Area Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RADIUS_PERCENTAGE",
+                    "Text": "Area Radius",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN_PERCENTAGE",
+                    "Text": "Gold Gain",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LUCK",
+                    "Text": "Luck",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_PERCENTAGE",
+                    "Text": "Summoning Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH_PERCENTAGE",
+                    "Text": "Summoning Health",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED_PERCENTAGE",
+                    "Text": "Summoning Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Summoning Attack Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING_PERCENTAGE",
+                    "Text": "Summoning Healing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_PERCENTAGE",
+                    "Text": "Summoning Armor",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_FLAT",
+                    "Text": "Summoning Flat Armor",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL_PERCENTAGE",
+                    "Text": "Summoning Life Steal",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD",
+                    "Text": "Gold",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REROLL_TOKEN",
+                    "Text": "Reroll Token",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTED",
+                    "Text": "Executed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COLOR_SHARD",
+                    "Text": "Color Shard",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_HIT",
+                    "Text": "Critical Hit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEAL",
+                    "Text": "Heal",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER",
+                    "Text": "Thunder",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLEED",
+                    "Text": "Bleed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BURN",
+                    "Text": "Burn",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COSMIC_RADIATION",
+                    "Text": "Cosmic Radiation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_BURN",
+                    "Text": "Frost Burn",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY",
+                    "Text": "Holy",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON",
+                    "Text": "Poison",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_RED_HEART",
+                    "Text": "Half Red Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_SHIELD",
+                    "Text": "Half Shield",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_GREEN_HEART",
+                    "Text": "Half Green Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DECAY",
+                    "Text": "Decay",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARMED",
+                    "Text": "Charmed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BUBBLE",
+                    "Text": "Bubble",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY_AURA",
+                    "Text": "Holy Aura",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "INVULNERABLE",
+                    "Text": "Invincibility",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_LEVEL",
+                    "Text": "Weapon Mastery",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEARTS",
+                    "Text": "Hearts",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEALTH",
+                    "Text": "HP",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Total Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_PERCENTAGE",
+                    "Text": "Armor Penetration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_FLAT",
+                    "Text": "Flat Armor Penetration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ANGULAR_SPEED",
+                    "Text": "Angular Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STOLEN_SPEED",
+                    "Text": "Stolen Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_SWORD",
+                    "Text": "Soul Sword",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MIND_CONTROL",
+                    "Text": "Mind Control",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DANGER_ROOM",
+                    "Text": "Danger Room",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTION_RATE",
+                    "Text": "Execution Threshold",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHADOW_CURSE",
+                    "Text": "Shadow Curse",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RUNE",
+                    "Text": "Rune",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STAR_FRAGMENT",
+                    "Text": "Star Fragment",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_REFIRE",
+                    "Text": "Area Refire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_CRITICAL_CHANCE",
+                    "Text": "Area Critical Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCK",
+                    "Text": "Block",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGE_CHANCE",
+                    "Text": "Dodge Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DODGE_CHANCE",
+                    "Text": "Summon Dodge Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCKED",
+                    "Text": "Blocked",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGED",
+                    "Text": "Dodged",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MINI_STAR",
+                    "Text": "Mini Star",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TARGET",
+                    "Text": "Target",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CURSE",
+                    "Text": "Thunder Curse",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHAIN_LIGHTNING",
+                    "Text": "Chain Lightning",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CHARGE",
+                    "Text": "Thunder Charge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COMMON_RARITY",
+                    "Text": "Common Rarity",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RARE_RARITY",
+                    "Text": "Rare Rarity",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EPIC_RARITY",
+                    "Text": "Epic Rarity",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEGENDARY_RARITY",
+                    "Text": "Legendary Rarity",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "UNIQUE_RARITY",
+                    "Text": "Unique Rarity",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHORT_CIRCUIT",
+                    "Text": "Short circuit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE",
+                    "Text": "Normal Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE",
+                    "Text": "Fire Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE",
+                    "Text": "Frost Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE",
+                    "Text": "Electric Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE",
+                    "Text": "Poison Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE",
+                    "Text": "Soul Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPLOSION",
+                    "Text": "Explosion",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FALLING_STAR",
+                    "Text": "Falling Star",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_REDUCTION",
+                    "Text": "Summon Damage Reduction",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR",
+                    "Text": "Armor",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THERMAL_REACTION",
+                    "Text": "Thermal Reaction",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ACID",
+                    "Text": "Acid",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEVEL",
+                    "Text": "Level",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPERIENCE",
+                    "Text": "Experience",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_SUMMON",
+                    "Text": "Max Summon",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_WEAPON",
+                    "Text": "Summon Weapon",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON",
+                    "Text": "Summon",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_EXPERIENCE",
+                    "Text": "Summon Experience",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARGE_WEAPON",
+                    "Text": "Weapon to Charge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERFECT_TIMING",
+                    "Text": "Perfect Timing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO",
+                    "Text": "Ammunition",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_RUSH",
+                    "Text": "Gold Rush",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_GUARANTEE",
+                    "Text": "Critical Guarantee",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_STORM",
+                    "Text": "Fire Storm",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PSIONIC_CHARGE",
+                    "Text": "Psionic Charge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ILL_OMEN",
+                    "Text": "Ill Omen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY",
+                    "Text": "Energy",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY",
+                    "Text": "Max Energy",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY_PERCENTAGE",
+                    "Text": "Max Energy",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT",
+                    "Text": "Energy per Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT_PERCENTAGE",
+                    "Text": "Energy per Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_WEAPON",
+                    "Text": "Energy Weapon",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX",
+                    "Text": "Max Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX_PERCENTAGE",
+                    "Text": "Max Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION",
+                    "Text": "Mana Regeneration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION_PERCENTAGE",
+                    "Text": "Mana Regeneration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_WEAPON",
+                    "Text": "Mana Weapon",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA",
+                    "Text": "Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGIZED_ATTACK",
+                    "Text": "Energized Attack",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_OVERLOAD",
+                    "Text": "Mana Overload",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RECYCLE",
+                    "Text": "Recycle",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST",
+                    "Text": "Mana Cost",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RICOCHET",
+                    "Text": "Ricochet",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HAUNTED",
+                    "Text": "Haunted",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RELEASE_CHARGE",
+                    "Text": "Released Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGES",
+                    "Text": "Ability Charges",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERMANENT_HEART",
+                    "Text": "Permanent Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_RED_HEART",
+                    "Text": "Red Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_SHIELD",
+                    "Text": "Shield",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_GREEN_HEART",
+                    "Text": "Green Heart",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE",
+                    "Text": "Weapon Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED",
+                    "Text": "Attack Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED",
+                    "Text": "Projectile Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE",
+                    "Text": "Projectile Size",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE",
+                    "Text": "Elemental Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE",
+                    "Text": "Projectile Duration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK",
+                    "Text": "Projectile Knockback",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_DAMAGE",
+                    "Text": "Bounce Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING",
+                    "Text": "Homing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCING",
+                    "Text": "Piercing Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH",
+                    "Text": "Pass Through Walls",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED",
+                    "Text": "Controlled Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGE",
+                    "Text": "Dash Charges",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN",
+                    "Text": "Dash Cooldown Reduction",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE",
+                    "Text": "Area Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RANGE",
+                    "Text": "Area Radius",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN",
+                    "Text": "Gold Gain",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE",
+                    "Text": "Summoning Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH",
+                    "Text": "Summoning Health",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED",
+                    "Text": "Summoning Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED",
+                    "Text": "Summoning Attack Speed",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING",
+                    "Text": "Summoning Healing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR",
+                    "Text": "Summoning Armor",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL",
+                    "Text": "Summoning Life Steal",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING",
+                    "Text": "Bouncing Shot",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE",
+                    "Text": "Total Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_MAX",
+                    "Text": "Max Energy",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGE",
+                    "Text": "Ability Charges",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE_PERCENTAGE",
+                    "Text": "Normal Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE_PERCENTAGE",
+                    "Text": "Fire Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE_PERCENTAGE",
+                    "Text": "Frost Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE_PERCENTAGE",
+                    "Text": "Electric Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE_PERCENTAGE",
+                    "Text": "Poison Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE_PERCENTAGE",
+                    "Text": "Soul Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO_PERCENTAGE",
+                    "Text": "Ammunition",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST_PERCENTAGE",
+                    "Text": "Mana Cost",
+                    "IsSmart": false
+                }
+            ]
+        },
+        {
+            "Name": "Stats",
+            "Language": "fr",
+            "Entries": [
+                {
+                    "Key": "RED_HEART_CONTAINERS",
+                    "Text": "Coeur Permanent",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RED_HEARTS",
+                    "Text": "Coeur Rouge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHIELDS",
+                    "Text": "Bouclier",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GREEN_HEARTS",
+                    "Text": "Coeur Vert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED",
+                    "Text": "Vitesse de Déplacement",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_CHANCE",
+                    "Text": "Chance de Critique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_DAMAGE",
+                    "Text": "Dégâts Critique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Vitesse d'Attaque",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts d'Arme",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED_PERCENTAGE",
+                    "Text": "Vitesse de Déplacement",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts Élémentaire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED_PERCENTAGE",
+                    "Text": "Vitesse de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE_PERCENTAGE",
+                    "Text": "Taille de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE_PERCENTAGE",
+                    "Text": "Durée de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK_PERCENTAGE",
+                    "Text": "Repousse de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_BOUNCE_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Rebond",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_NUMBER",
+                    "Text": "Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING_SHOTS",
+                    "Text": "Tête Chercheuse",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCE_SHOTS",
+                    "Text": "Tir Perçant",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_SHOTS",
+                    "Text": "Tir Rebondissant",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH_WALL",
+                    "Text": "Traverse les Murs",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED_SHOTS",
+                    "Text": "Tir Contrôlé",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REFIRE",
+                    "Text": "Chance de Re-Tirer",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGES",
+                    "Text": "Utilisation de Ruée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN_REDUCTION_PERCENTAGE",
+                    "Text": "Réduction de Recharge de Ruée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RADIUS_PERCENTAGE",
+                    "Text": "Portée de Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN_PERCENTAGE",
+                    "Text": "Gain d'Or",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LUCK",
+                    "Text": "Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH_PERCENTAGE",
+                    "Text": "Vie d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED_PERCENTAGE",
+                    "Text": "Vitesse d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Vitesse d'Attaque d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING_PERCENTAGE",
+                    "Text": "Soin d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_PERCENTAGE",
+                    "Text": "Armure d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_FLAT",
+                    "Text": "Armure Brute d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL_PERCENTAGE",
+                    "Text": "Vol de Vie d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD",
+                    "Text": "Or",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REROLL_TOKEN",
+                    "Text": "Jeton de Relance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTED",
+                    "Text": "Exécuté",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COLOR_SHARD",
+                    "Text": "Fragment Coloré",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_HIT",
+                    "Text": "Coup Critique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEAL",
+                    "Text": "Soin",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER",
+                    "Text": "Foudre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLEED",
+                    "Text": "Saignement",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BURN",
+                    "Text": "Brûlure",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COSMIC_RADIATION",
+                    "Text": "Radiation Cosmique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_BURN",
+                    "Text": "Brûlure de Givre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY",
+                    "Text": "Sacré",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON",
+                    "Text": "Poison",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_RED_HEART",
+                    "Text": "Demi-Coeur Rouge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_SHIELD",
+                    "Text": "Demi-Bouclier",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_GREEN_HEART",
+                    "Text": "Demi-Coeur Vert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DECAY",
+                    "Text": "Pourriture",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARMED",
+                    "Text": "Charmé",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BUBBLE",
+                    "Text": "Bulle",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY_AURA",
+                    "Text": "Aura Sacrée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "INVULNERABLE",
+                    "Text": "Invincibilité",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_LEVEL",
+                    "Text": "Maîtrise d'Arme",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEARTS",
+                    "Text": "Coeurs",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEALTH",
+                    "Text": "PV",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts Totaux",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_PERCENTAGE",
+                    "Text": "Pénétration d'Armure",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_FLAT",
+                    "Text": "Pénétration d'Armure Brute",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ANGULAR_SPEED",
+                    "Text": "Vitesse Angulaire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STOLEN_SPEED",
+                    "Text": "Vitesse Volée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_SWORD",
+                    "Text": "Épée d'Âme",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MIND_CONTROL",
+                    "Text": "Contrôle Mental",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DANGER_ROOM",
+                    "Text": "Salle Dangereuse",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTION_RATE",
+                    "Text": "Seuil d'Exécution",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHADOW_CURSE",
+                    "Text": "Malédiction de l'Ombre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RUNE",
+                    "Text": "Rune",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STAR_FRAGMENT",
+                    "Text": "Fragment d'Étoile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_REFIRE",
+                    "Text": "Chance de Relancer la Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_CRITICAL_CHANCE",
+                    "Text": "Chance Critique de Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCK",
+                    "Text": "Bloquage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGE_CHANCE",
+                    "Text": "Chance d'Esquiver",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DODGE_CHANCE",
+                    "Text": "Chance d'Esquiver d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCKED",
+                    "Text": "Bloqué",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGED",
+                    "Text": "Esquivé",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MINI_STAR",
+                    "Text": "Mini Étoile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TARGET",
+                    "Text": "Cible",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CURSE",
+                    "Text": "Foudre Maudite",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHAIN_LIGHTNING",
+                    "Text": "Éclair en Chaîne",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CHARGE",
+                    "Text": "Charge de Foudre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COMMON_RARITY",
+                    "Text": "Rareté Commune",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RARE_RARITY",
+                    "Text": "Rareté Rare",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EPIC_RARITY",
+                    "Text": "Rareté Épique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEGENDARY_RARITY",
+                    "Text": "Rareté Légendaire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "UNIQUE_RARITY",
+                    "Text": "Rareté Unique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHORT_CIRCUIT",
+                    "Text": "Court-circuit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE",
+                    "Text": "Dégâts Normaux",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE",
+                    "Text": "Dégâts de Feu",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE",
+                    "Text": "Dégâts de Givre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE",
+                    "Text": "Dégâts Électriques",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE",
+                    "Text": "Dégâts de Poison",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE",
+                    "Text": "Dégâts d'Âmes",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPLOSION",
+                    "Text": "Explosion",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FALLING_STAR",
+                    "Text": "Étoile Filante",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_REDUCTION",
+                    "Text": "Réduction des Dégâts d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR",
+                    "Text": "Armure",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THERMAL_REACTION",
+                    "Text": "Réaction Thermique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ACID",
+                    "Text": "Acide",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEVEL",
+                    "Text": "Niveau",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPERIENCE",
+                    "Text": "Expérience",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_SUMMON",
+                    "Text": "Invocation Maximale",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_WEAPON",
+                    "Text": "Arme d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON",
+                    "Text": "Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_EXPERIENCE",
+                    "Text": "Expérience d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARGE_WEAPON",
+                    "Text": "Arme à Charger",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERFECT_TIMING",
+                    "Text": "Timing Parfait",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO",
+                    "Text": "Munitions",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_RUSH",
+                    "Text": "Ruée vers l'Or",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_GUARANTEE",
+                    "Text": "Garantie de Critique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_STORM",
+                    "Text": "Tempête de Feu",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PSIONIC_CHARGE",
+                    "Text": "Charge Psionique",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ILL_OMEN",
+                    "Text": "Mauvaise Augure",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY",
+                    "Text": "Énergie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY",
+                    "Text": "Énergie Maximum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY_PERCENTAGE",
+                    "Text": "Énergie Maximum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT",
+                    "Text": "Énergie par Tir",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT_PERCENTAGE",
+                    "Text": "Énergie par Tir",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_WEAPON",
+                    "Text": "Arme à Énergie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX",
+                    "Text": "Mana Maximum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX_PERCENTAGE",
+                    "Text": "Mana Maximum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION",
+                    "Text": "Régénération de Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION_PERCENTAGE",
+                    "Text": "Régénération de Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_WEAPON",
+                    "Text": "Arme à Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA",
+                    "Text": "Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGIZED_ATTACK",
+                    "Text": "Attaque Énergisée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_OVERLOAD",
+                    "Text": "Surcharge de Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RECYCLE",
+                    "Text": "Recyclage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST",
+                    "Text": "Coût en Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RICOCHET",
+                    "Text": "Ricochet",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HAUNTED",
+                    "Text": "Hantise",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RELEASE_CHARGE",
+                    "Text": "Tir Relâché",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGES",
+                    "Text": "Charges de Compétence",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERMANENT_HEART",
+                    "Text": "Coeur Permanent",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_RED_HEART",
+                    "Text": "Coeur Rouge",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_SHIELD",
+                    "Text": "Bouclier",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_GREEN_HEART",
+                    "Text": "Coeur Vert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE",
+                    "Text": "Dégâts d'Arme",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED",
+                    "Text": "Vitesse d'Attaque",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED",
+                    "Text": "Vitesse de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE",
+                    "Text": "Taille de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE",
+                    "Text": "Dégâts Élémentaire",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE",
+                    "Text": "Durée de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK",
+                    "Text": "Repousse de Projectile",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_DAMAGE",
+                    "Text": "Dégâts de Rebond",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING",
+                    "Text": "Tête Chercheuse",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCING",
+                    "Text": "Tir Perçant",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH",
+                    "Text": "Traverse les Murs",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED",
+                    "Text": "Tir Contrôlé",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGE",
+                    "Text": "Utilisation de Ruée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN",
+                    "Text": "Réduction de Recharge de Ruée",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE",
+                    "Text": "Dégâts de Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RANGE",
+                    "Text": "Portée de Zone",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN",
+                    "Text": "Gain d'Or",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE",
+                    "Text": "Dégâts d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH",
+                    "Text": "Vie d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED",
+                    "Text": "Vitesse d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED",
+                    "Text": "Vitesse d'Attaque d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING",
+                    "Text": "Soin d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR",
+                    "Text": "Armure d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL",
+                    "Text": "Vol de Vie d'Invocation",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING",
+                    "Text": "Tir Rebondissant",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE",
+                    "Text": "Dégâts Totaux",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_MAX",
+                    "Text": "Énergie Maximum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGE",
+                    "Text": "Charges de Compétence",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts Normaux",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Feu",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Givre",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts Électriques",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Poison",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts d'Âmes",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO_PERCENTAGE",
+                    "Text": "Munitions",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST_PERCENTAGE",
+                    "Text": "Coût en Mana",
+                    "IsSmart": false
+                }
+            ]
+        },
+        {
+            "Name": "Stats",
+            "Language": "de",
+            "Entries": [
+                {
+                    "Key": "RED_HEART_CONTAINERS",
+                    "Text": "Permanentes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RED_HEARTS",
+                    "Text": "Rotes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHIELDS",
+                    "Text": "Schild",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GREEN_HEARTS",
+                    "Text": "Grünes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED",
+                    "Text": "Fahrgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_CHANCE",
+                    "Text": "Kritische Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_DAMAGE",
+                    "Text": "Kritischer Schaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Angriffsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE_PERCENTAGE",
+                    "Text": "Waffenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SPEED_PERCENTAGE",
+                    "Text": "Fahrgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Elementarschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED_PERCENTAGE",
+                    "Text": "Projektilgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE_PERCENTAGE",
+                    "Text": "Projektilgröße",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE_PERCENTAGE",
+                    "Text": "Projektildauer",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK_PERCENTAGE",
+                    "Text": "Projektil-Rückstoß",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_BOUNCE_DAMAGE_PERCENTAGE",
+                    "Text": "Abprallschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_NUMBER",
+                    "Text": "Projektil",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING_SHOTS",
+                    "Text": "Zielsuchend",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCE_SHOTS",
+                    "Text": "Durchdringender Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_SHOTS",
+                    "Text": "Abprallender Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH_WALL",
+                    "Text": "Durchdringt Wände",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED_SHOTS",
+                    "Text": "Gesteuerter Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REFIRE",
+                    "Text": "Nachschusschance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGES",
+                    "Text": "Dash-Ladungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN_REDUCTION_PERCENTAGE",
+                    "Text": "Dash-Abklingzeitreduzierung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE_PERCENTAGE",
+                    "Text": "Flächenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RADIUS_PERCENTAGE",
+                    "Text": "Flächenradius",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN_PERCENTAGE",
+                    "Text": "Goldgewinn",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LUCK",
+                    "Text": "Glück",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_PERCENTAGE",
+                    "Text": "Beschwörungsschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH_PERCENTAGE",
+                    "Text": "Beschwörungs-LP",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED_PERCENTAGE",
+                    "Text": "Beschwörungsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED_PERCENTAGE",
+                    "Text": "Beschwörungs-Angriffsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING_PERCENTAGE",
+                    "Text": "Beschwörungsheilung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_PERCENTAGE",
+                    "Text": "Beschwörungsrüstung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR_FLAT",
+                    "Text": "Pauschale Beschwörungsrüstung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL_PERCENTAGE",
+                    "Text": "Beschwörungs-Lebensraub",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD",
+                    "Text": "Gold",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "REROLL_TOKEN",
+                    "Text": "Neuwurf-Marke",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTED",
+                    "Text": "Exekutiert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COLOR_SHARD",
+                    "Text": "Farbsplitter",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_HIT",
+                    "Text": "Kritischer Treffer",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEAL",
+                    "Text": "Heilung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER",
+                    "Text": "Blitz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLEED",
+                    "Text": "Blutung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BURN",
+                    "Text": "Verbrennung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COSMIC_RADIATION",
+                    "Text": "Kosmische Strahlung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_BURN",
+                    "Text": "Frostbrand",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY",
+                    "Text": "Heilig",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON",
+                    "Text": "Gift",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_RED_HEART",
+                    "Text": "Halbes Rotes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_SHIELD",
+                    "Text": "Halber Schild",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HALF_GREEN_HEART",
+                    "Text": "Halbes Grünes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DECAY",
+                    "Text": "Verfall",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARMED",
+                    "Text": "Bezaubert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BUBBLE",
+                    "Text": "Blase",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOLY_AURA",
+                    "Text": "Heilige Aura",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "INVULNERABLE",
+                    "Text": "Unverwundbarkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_LEVEL",
+                    "Text": "Waffenmeisterschaft",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEARTS",
+                    "Text": "Herzen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HEALTH",
+                    "Text": "LP",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE_PERCENTAGE",
+                    "Text": "Gesamtschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_PERCENTAGE",
+                    "Text": "Rüstungsdurchdringung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR_PENETRATION_FLAT",
+                    "Text": "Pauschale Rüstungsdurchdringung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ANGULAR_SPEED",
+                    "Text": "Winkelgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STOLEN_SPEED",
+                    "Text": "Gestohlene Geschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_SWORD",
+                    "Text": "Seelenschwert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MIND_CONTROL",
+                    "Text": "Gedankenkontrolle",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DANGER_ROOM",
+                    "Text": "Gefahrenraum",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXECUTION_RATE",
+                    "Text": "Hinrichtungsschwelle",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHADOW_CURSE",
+                    "Text": "Schattenfluch",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RUNE",
+                    "Text": "Rune",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "STAR_FRAGMENT",
+                    "Text": "Sternenfragment",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_REFIRE",
+                    "Text": "Flächen-Nachschusschance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_CRITICAL_CHANCE",
+                    "Text": "Flächen-Kritische Chance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCK",
+                    "Text": "Block",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGE_CHANCE",
+                    "Text": "Ausweichchance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DODGE_CHANCE",
+                    "Text": "Beschwörungs-Ausweichchance",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BLOCKED",
+                    "Text": "Blockiert",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DODGED",
+                    "Text": "Ausgewichen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MINI_STAR",
+                    "Text": "Ministern",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TARGET",
+                    "Text": "Ziel",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CURSE",
+                    "Text": "Blitzfluch",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHAIN_LIGHTNING",
+                    "Text": "Kettenblitz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THUNDER_CHARGE",
+                    "Text": "Blitzladung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "COMMON_RARITY",
+                    "Text": "Gewöhnliche Seltenheit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RARE_RARITY",
+                    "Text": "Seltene Seltenheit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EPIC_RARITY",
+                    "Text": "Epische Seltenheit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEGENDARY_RARITY",
+                    "Text": "Legendäre Seltenheit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "UNIQUE_RARITY",
+                    "Text": "Einzigartige Seltenheit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SHORT_CIRCUIT",
+                    "Text": "Kurzschluss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE",
+                    "Text": "Normaler Schaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE",
+                    "Text": "Feuerschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE",
+                    "Text": "Frostschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE",
+                    "Text": "Blitzschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE",
+                    "Text": "Giftschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE",
+                    "Text": "Seelenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPLOSION",
+                    "Text": "Explosion",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FALLING_STAR",
+                    "Text": "Sternschnuppe",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE_REDUCTION",
+                    "Text": "Beschwörungs-Schadensreduktion",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ARMOR",
+                    "Text": "Rüstung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "THERMAL_REACTION",
+                    "Text": "Thermische Reaktion",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ACID",
+                    "Text": "Säure",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "LEVEL",
+                    "Text": "Stufe",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "EXPERIENCE",
+                    "Text": "Erfahrung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_SUMMON",
+                    "Text": "Max. Beschwörungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_WEAPON",
+                    "Text": "Beschwörungswaffe",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON",
+                    "Text": "Beschwörung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_EXPERIENCE",
+                    "Text": "Beschwörungserfahrung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CHARGE_WEAPON",
+                    "Text": "Waffe zum Aufladen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERFECT_TIMING",
+                    "Text": "Perfektes Timing",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO",
+                    "Text": "Munition",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_RUSH",
+                    "Text": "Goldrausch",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CRITICAL_GUARANTEE",
+                    "Text": "Garantierter Kritischer Treffer",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_STORM",
+                    "Text": "Feuersturm",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PSIONIC_CHARGE",
+                    "Text": "Psionische Ladung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ILL_OMEN",
+                    "Text": "Böses Omen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY",
+                    "Text": "Energie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY",
+                    "Text": "Max. Energie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MAX_ENERGY_PERCENTAGE",
+                    "Text": "Max. Energie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT",
+                    "Text": "Energie pro Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_PER_SHOT_PERCENTAGE",
+                    "Text": "Energie pro Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_WEAPON",
+                    "Text": "Energiewaffe",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX",
+                    "Text": "Max. Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_MAX_PERCENTAGE",
+                    "Text": "Max. Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION",
+                    "Text": "Manaregeneration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_REGENERATION_PERCENTAGE",
+                    "Text": "Manaregeneration",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_WEAPON",
+                    "Text": "Manawaffe",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA",
+                    "Text": "Mana",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGIZED_ATTACK",
+                    "Text": "Energiegeladener Angriff",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_OVERLOAD",
+                    "Text": "Mana-Überladung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RECYCLE",
+                    "Text": "Recyceln",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST",
+                    "Text": "Manakosten",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RICOCHET",
+                    "Text": "Querschläger",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HAUNTED",
+                    "Text": "Heimsuchung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "RELEASE_CHARGE",
+                    "Text": "Loslass-Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGES",
+                    "Text": "Fähigkeitsladungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PERMANENT_HEART",
+                    "Text": "Permanentes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_RED_HEART",
+                    "Text": "Rotes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_SHIELD",
+                    "Text": "Schild",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FULL_GREEN_HEART",
+                    "Text": "Grünes Herz",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "WEAPON_DAMAGE",
+                    "Text": "Waffenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ATTACK_SPEED",
+                    "Text": "Angriffsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SPEED",
+                    "Text": "Projektilgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_SIZE",
+                    "Text": "Projektilgröße",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELEMENTAL_DAMAGE",
+                    "Text": "Elementarschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_RANGE",
+                    "Text": "Projektildauer",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PROJECTILE_KNOCKBACK",
+                    "Text": "Projektil-Rückstoß",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING_DAMAGE",
+                    "Text": "Abprallschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "HOMING",
+                    "Text": "Zielsuchend",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PIERCING",
+                    "Text": "Durchdringender Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "PASS_THROUGH",
+                    "Text": "Durchdringt Wände",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "CONTROLLED",
+                    "Text": "Gesteuerter Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_CHARGE",
+                    "Text": "Dash-Ladungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DASH_COOLDOWN",
+                    "Text": "Dash-Abklingzeitreduzierung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_DAMAGE",
+                    "Text": "Flächenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AOE_RANGE",
+                    "Text": "Flächenradius",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "GOLD_GAIN",
+                    "Text": "Goldgewinn",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_DAMAGE",
+                    "Text": "Beschwörungsschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALTH",
+                    "Text": "Beschwörungs-LP",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_SPEED",
+                    "Text": "Beschwörungsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ATTACK_SPEED",
+                    "Text": "Beschwörungs-Angriffsgeschwindigkeit",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_HEALING",
+                    "Text": "Beschwörungsheilung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_ARMOR",
+                    "Text": "Beschwörungsrüstung",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SUMMON_LIFE_STEAL",
+                    "Text": "Beschwörungs-Lebensraub",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "BOUNCING",
+                    "Text": "Abprallender Schuss",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TOTAL_DAMAGE",
+                    "Text": "Gesamtschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ENERGY_MAX",
+                    "Text": "Max. Energie",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ABILITY_CHARGE",
+                    "Text": "Fähigkeitsladungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "NORMAL_DAMAGE_PERCENTAGE",
+                    "Text": "Normaler Schaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FIRE_DAMAGE_PERCENTAGE",
+                    "Text": "Feuerschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "FROST_DAMAGE_PERCENTAGE",
+                    "Text": "Frostschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "ELECTRIC_DAMAGE_PERCENTAGE",
+                    "Text": "Blitzschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "POISON_DAMAGE_PERCENTAGE",
+                    "Text": "Giftschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SOUL_DAMAGE_PERCENTAGE",
+                    "Text": "Seelenschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "AMMO_PERCENTAGE",
+                    "Text": "Munition",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "MANA_COST_PERCENTAGE",
+                    "Text": "Manakosten",
+                    "IsSmart": false
+                }
+            ]
+        }
+    ]
+}

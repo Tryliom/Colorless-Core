@@ -18,6 +18,11 @@ public class BaseMenu : MonoBehaviour
 	public bool IsOpen =>throw null;
 	
 	protected virtual void OnUpdate() {throw new System.NotImplementedException();}
+	/// <summary>
+	/// Called when escape is pressed on the menu: returns true when handled (e.g. back from a sub menu), the menu is closed otherwise.
+	/// </summary>
+	protected virtual bool OnEscape()
+{throw new System.NotImplementedException();}
 	/**
 	 * Need to be called to display the menu or by other components to display it.
 	 */

@@ -6,7 +6,8 @@
     "Unity.TextMeshPro",
     "UnityEngine.UI",
     "Unity.Localization",
-    "Unity.Localization.Editor"
+    "Unity.Localization.Editor",
+    "Unity.Addressables.Editor"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

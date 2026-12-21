@@ -22,6 +22,11 @@ public class ExplanationManager : MonoBehaviour
 	public void Close()
 {throw new System.NotImplementedException();}
 	/// <summary>
+	/// Shows the explanations without the hover delay, when they are not displayed by a hover (e.g. item close to the player, door).
+	/// </summary>
+	public void SkipRevealDelay()
+{throw new System.NotImplementedException();}
+	/// <summary>
 	/// Displays the explanation manager attached to a RectTransform. By default, only a hint text
 	/// inviting the player to press the "more info" key is shown, and the full explanation windows
 	/// are toggled on/off with that key. Set <paramref name="showExplanationsByDefault"/> to true
@@ -39,7 +44,9 @@ public class ExplanationManager : MonoBehaviour
 	 * By default, only a hint text is shown and the explanation windows are toggled on/off with
 	 * the "more info" key. Set showExplanationsByDefault to true to show the explanation windows
 	 * immediately (e.g. for doors).
+	 * With canToggle false, the explanations are always shown, without the "less details" hint,
+	 * and the "more info" key does nothing (e.g. doors).
 	 * Nothing is displayed at all if nameAndDescriptions is empty.
 	 */
-	public void Display(Vector3 position, Vector2 size, List<(string, string)> nameAndDescriptions, bool forceLeft = false, bool forceRight = false, bool showExplanationsByDefault = false)
+	public void Display(Vector3 position, Vector2 size, List<(string, string)> nameAndDescriptions, bool forceLeft = false, bool forceRight = false, bool showExplanationsByDefault = false, bool canToggle = true)
 {throw new System.NotImplementedException();}}

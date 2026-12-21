@@ -100,6 +100,7 @@ public class RunData : ScriptableObject
     public PermanentData DefaultPermanentData;
     public GeneralData GeneralData;
     public MultiplayerData MultiplayerData;
+    public GraphicsData GraphicsData;
     public KeybindData KeybindData;
     public int SaveIndex;
     public ulong CurrentFrameDamage { get; set; }
@@ -365,8 +366,11 @@ public class RunData : ScriptableObject
     /**
      * Get the singleton asset of RunData
      */
-    public static RunData Asset =>throw null;
+    public static RunData Asset => _asset ??= Resources.Load<RunData>("Datas/RunData");
     public static Camera MainCamera =>throw null;
+    
+    // DO NOT ACCESS THIS DIRECTLY. USE RunData.Asset INSTEAD.
+    private static RunData _asset;
     
     public void Update()
 {throw new System.NotImplementedException();}

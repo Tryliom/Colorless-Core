@@ -42,4 +42,14 @@ public class WeaponTooltip : MonoBehaviour
     public void SetBuyHint(string text)
 {throw new System.NotImplementedException();}
     public void Close()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Whether the tooltip is shown (false while it fades out).
+    /// </summary>
+    public bool IsDisplayed =>throw null;
+
+    /// <summary>
+    /// Shows the tooltip without the hover delay, when it is not displayed by a hover (e.g. weapon close to the player).
+    /// </summary>
+    public void SkipRevealDelay()
 {throw new System.NotImplementedException();}}

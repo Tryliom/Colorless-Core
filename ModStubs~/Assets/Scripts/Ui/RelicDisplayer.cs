@@ -38,6 +38,11 @@ public class RelicDisplayer : MonoBehaviour
 	public void SkipAnimation()
 {throw new System.NotImplementedException();}	
     public void Setup(Relic relic, bool upgradeRelic = false)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Shows the displayer without the hover delay, when it is not displayed by a hover (e.g. relic close to the player).
+    /// </summary>
+    public void SkipRevealDelay()
 {throw new System.NotImplementedException();}    
     public void EnableHoverAnimation(bool enable)
 {throw new System.NotImplementedException();}    

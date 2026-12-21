@@ -25,4 +25,14 @@ public class InformationTooltip : MonoBehaviour, IUiTooltip
     void IUiTooltip.Display(string title, string description)
 {throw new System.NotImplementedException();}
     public void Close()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Whether the tooltip is shown (false while it fades out).
+    /// </summary>
+    public bool IsDisplayed =>throw null;
+
+    /// <summary>
+    /// Shows the tooltip without the hover delay, when it is not displayed by a hover (e.g. item close to the player).
+    /// </summary>
+    public void SkipRevealDelay()
 {throw new System.NotImplementedException();}}

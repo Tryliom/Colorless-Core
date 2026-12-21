@@ -12,6 +12,8 @@ namespace ColorlessOdyssey
         public const string ManifestFileName = "mod.json";
         /// <summary>Square icon of the mod, shown in the mods menu and used as the Workshop preview.</summary>
         public const string IconFileName = "icon.png";
+        /// <summary>Texts of the mod (<see cref="ModLocalizationFile"/>), missing when it has none.</summary>
+        public const string LocalizationFileName = "localization.json";
         /// <summary>Steam app of the game, owner of the Workshop.</summary>
         public const uint WorkshopAppId = 2898850;
 

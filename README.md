@@ -7,6 +7,14 @@ To publish a mod on the Steam Workshop (Publish button of the ModData), the pack
 Tools > Colorless Odyssey > Install Steamworks.NET to retry) and writes the `steam_appid.txt` of the game (2898850) at the
 root of the project. Keep Steam running with an account owning the game.
 
+## Localization
+- "Create the missing localization entries" on the ModData creates the tables of the mod (en, fr, de) and the keys of its weapons.
+- Fill them in Tools > Colorless Core > Localization Table Editor. The keys are the id of the weapon without the namespace of the
+  mod, which is added by the export: `THE_ORB_NAME`, `THE_ORB_DESC`, `THE_ORB_DESC_MIN` (short description, optional) and
+  `WEAPON_THE_ORB` for the glossary (optional).
+- The inspector of a weapon shows its description. A variable only known by the game stays as written, ex: `<MaxDamage>`.
+- A text missing in the language of the player is displayed in English.
+
 ## Testing a mod
 - Export the ModData with "Export to TestMod".
 - In the game, open Mods > Test: a game starts with a save dedicated to modding, the mod loaded alone and its weapons

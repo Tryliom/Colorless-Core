@@ -70,7 +70,8 @@ namespace ColorlessOdyssey.Modding
             "LinkButtonController", "MainMenu", "PauseMenu", "SaveSelection", "ModLoader",
             // Mods and Workshop: loading, downloads, publication, mod testing
             "ModLibrary", "InstalledMod", "ModFolderValidator", "ModPackage", "HostModsJoin", "HostMod", "WorkshopBrowser", "ModTestSession", "ModTestingOverlay", "ModsMenu",
-            "ModsWorkshopView", "ColorlessOdyssey.ModWorkshop", "ColorlessOdyssey.ModManifest"
+            "ModsWorkshopView", "ColorlessOdyssey.ModWorkshop", "ColorlessOdyssey.ModManifest",
+            "ColorlessOdyssey.ModLocalization", "ColorlessOdyssey.ModLocalizationFile"
         };
 
         private static readonly HashSet<string> ForbiddenMembers = new(StringComparer.Ordinal)

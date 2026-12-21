@@ -27,6 +27,11 @@ namespace TryliomUtility
          */
         public static string FormatExtraDescription(string str)
 {throw new System.NotImplementedException();}
+        // Static cache: maps (rootType, variableName, priorityMembersKey) to a compiled value extractor.
+        // Stores captured FieldInfo/PropertyInfo chains — not runtime values — so the cache is always valid.
+        // The resolver returns a boxed float, a string, or null.
+        private static readonly Dictionary<(Type, string, string), Func<object, int, object>> ResolverCache = new ();
+
         /// <summary>
         /// Replace any variable in string surrounded by &lt;&gt; from the class input, using reflection.
         /// The member access path for each variable is resolved once per type and cached to avoid repeated lookups.
@@ -41,8 +46,769 @@ namespace TryliomUtility
 	        string fromString,
 	        T fromObject,
 	        int indexInList = -1,
-	        IList<string> priorityMembers = null)
-{throw new System.NotImplementedException();}
+	        IList<string> priorityMembers = null,
+	        bool logUnresolved = true)
+        {
+	        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+	        
+	        var regex = new Regex(@"\<(.*?)\>");
+	        var variables = regex.Matches(fromString);
+
+	        // Use the actual runtime type so subclasses (e.g. Pyro : Relic) expose their own fields
+	        var type = fromObject?.GetType() ?? typeof(T);
+	        var priorityKey = priorityMembers is {Count: > 0}
+		        ? string.Join(",", priorityMembers)
+		        : "";
+
+	        for (var i = 0; i < variables.Count; i++)
+	        {
+		        var token = variables[i].ToString();
+		        var variableName = token.Replace("<", "").Replace(">", "");
+
+		        // Skip TextMeshPro rich text tags (e.g. <size=25px>, </size>, <color=#FFFFFF>, <b>, <i>, <align="center">)
+		        // so they are not mistakenly treated as reflection variables.
+		        if (IsTextMeshProTag(variableName))
+		        {
+			        continue;
+		        }
+
+		        var isPercentage = fromString.Contains(token + "%");
+
+		        // Detect explicit index syntax: <memberName[2]> — overrides indexInList for this token only
+		        var explicitIndex = -1;
+		        var memberName = variableName;
+		        var bracketMatch = Regex.Match(variableName, @"^(.*?)\[(\d+)\]$");
+
+		        if (bracketMatch.Success)
+		        {
+			        memberName = bracketMatch.Groups[1].Value;
+			        explicitIndex = int.Parse(bracketMatch.Groups[2].Value);
+		        }
+
+		        var effectiveIndex = explicitIndex >= 0 ? explicitIndex : indexInList;
+		        var cacheKey = (type, memberName, priorityKey);
+
+		        // Get or build the cached resolver for this (type, member, priority) combination
+		        if (!ResolverCache.TryGetValue(cacheKey, out var resolver))
+		        {
+			        resolver = BuildResolver(type, memberName, priorityMembers, flags);
+			        ResolverCache[cacheKey] = resolver;
+		        }
+
+		        object resolved;
+
+		        try
+		        {
+			        resolved = resolver?.Invoke(fromObject, effectiveIndex);
+		        }
+		        catch (Exception) when (!logUnresolved)
+		        {
+			        // The members of the game throw in a mod project
+			        resolved = null;
+		        }
+
+		        if (resolved is float fResolved)
+		        {
+			        fromString = ReplaceValue(token, fResolved, isPercentage);
+		        }
+		        else if (resolved is string sResolved)
+		        {
+			        // String variables: replace token (and trailing % if present) directly
+			        fromString = fromString.Replace(isPercentage ? token + "%" : token, sResolved);
+		        }
+		        else if (logUnresolved)
+		        {
+			        // Variable not resolved: either the resolver was not built (member not found at cache-build time)
+			        // or the resolver returned null at runtime (e.g. list index out of range).
+			        var reason = resolver == null
+				        ? $"member '{memberName}' not found on type '{type.Name}' (checked fields, properties, lists, methods)"
+				        : $"member '{memberName}' resolved to null at runtime on type '{type.Name}' (index={effectiveIndex}, list empty or out of range?)";
+
+			        Debug.LogError($"[StringUtility] Unresolved variable {token} in string: \"{fromString}\"\n  Reason: {reason}");
+		        }
+	        }
+
+	        return fromString;
+
+	        // Replaces the token (and optional trailing %) in fromString with the formatted number
+	        string ReplaceValue(string tok, float number, bool withPercent)
+	        {
+		        if (withPercent)
+		        {
+			        number *= 100f;
+
+			        return fromString.Replace(tok + "%", number.ToString("0.##", CultureInfo.InvariantCulture) + "%");
+		        }
+
+		        var numStr = Mathf.Approximately(number, Mathf.Round(number))
+			        ? ((int)number).ToString(CultureInfo.InvariantCulture)
+			        : number.ToString("0.##", CultureInfo.InvariantCulture);
+
+		        return fromString.Replace(tok, numStr);
+	        }
+        }
+
+        /// <summary>
+        /// Set of known TextMeshPro rich text tag names (lowercase, without leading '/' or trailing '=value').
+        /// Used to distinguish TMP tags like &lt;size=25px&gt; or &lt;/size&gt; from reflection variables like &lt;SpeedPercentage&gt;.
+        /// </summary>
+        private static readonly HashSet<string> TextMeshProTagNames = new (StringComparer.OrdinalIgnoreCase)
+        {
+	        "align", "allcaps", "alpha", "b", "br", "color", "cspace", "font", "font-weight",
+	        "gradient", "i", "indent", "line-height", "line-indent", "link", "lowercase",
+	        "margin", "mark", "material", "mspace", "noparse", "nobr", "page", "pos", "rotate",
+	        "s", "size", "smallcaps", "space", "sprite", "strikethrough", "style", "sub", "sup",
+	        "u", "uppercase", "voffset", "width", "quad", "underline", "gradient key"
+        };
+
+        /// <summary>
+        /// Returns true if the given token content (without surrounding &lt;&gt;) looks like a TextMeshPro
+        /// rich text tag (e.g. "size=25px", "/size", "b", "/b", "color=#FFFFFF", "sprite index=0")
+        /// rather than a reflection variable name.
+        /// </summary>
+        private static bool IsTextMeshProTag(string variableName)
+        {
+	        if (string.IsNullOrEmpty(variableName))
+	        {
+		        return false;
+	        }
+
+	        var name = variableName;
+
+	        // Closing tag, e.g. "/size", "/b"
+	        if (name.StartsWith('/'))
+	        {
+		        name = name[1..];
+	        }
+
+	        // Extract the tag name before an optional "=value" (e.g. "size=25px" -> "size")
+	        var equalIndex = name.IndexOf('=');
+
+	        if (equalIndex >= 0)
+	        {
+		        name = name[..equalIndex];
+	        }
+
+	        // Some tags have a sub-attribute separated by a space, e.g. "sprite index=0" -> "sprite"
+	        var spaceIndex = name.IndexOf(' ');
+
+	        if (spaceIndex >= 0)
+	        {
+		        name = name[..spaceIndex];
+	        }
+
+	        return TextMeshProTagNames.Contains(name.Trim());
+        }
+
+        /// <summary>
+        /// Builds a resolver Func that extracts a named variable from a given type.
+        /// All FieldInfo/PropertyInfo/MethodInfo are captured at build time; no runtime type discovery on subsequent calls.
+        /// Returns null when the variable cannot be located in the type.
+        /// The returned object is a boxed float or a string.
+        /// </summary>
+        private static Func<object, int, object> BuildResolver(
+	        Type type,
+	        string variableName,
+	        IList<string> priorityMembers,
+	        BindingFlags flags)
+        {
+	        // 0. Dot notation: "A.B.C" — each segment before the last acts as a navigation step.
+	        // e.g. <Stats.SpeedPercentage> → navigate to Stats field/property, then find SpeedPercentage within it.
+	        if (variableName.Contains('.'))
+	        {
+		        var parts = variableName.Split('.');
+
+		        return BuildDotChainResolver(type, parts, 0, flags);
+	        }
+
+	        // 1. Priority members: resolve the priority field/property first, then chain into it.
+	        // If the priority member is itself an IList, get list[indexInList] then chain into the item.
+	        if (priorityMembers != null)
+	        {
+		        foreach (var pm in priorityMembers)
+		        {
+			        var pmField = FindFieldInHierarchy(type, pm, flags);
+			        var pmProp = pmField == null ? FindPropertyInHierarchy(type, pm, flags) : null;
+			        var pmType = pmField?.FieldType ?? pmProp?.PropertyType;
+
+			        if (pmType == null) continue;
+
+			        var cField = pmField;
+			        var cProp = pmProp;
+
+			        // Priority member is a list: chain starts from list[indexInList]
+			        if (typeof(IList).IsAssignableFrom(pmType))
+			        {
+				        var elemType = GetListElementType(pmType);
+
+				        if (elemType == null || IsSimpleType(elemType)) continue;
+
+				        var chain = BuildChain(elemType, variableName, flags, 0);
+
+				        if (chain == null) continue;
+
+				        var cChain = chain;
+
+				        return (root, idx) =>
+				        {
+					        if ((cField != null ? cField.GetValue(root) : cProp?.GetValue(root, null)) is not IList list || idx < 0 || idx >= list.Count) return null;
+
+					        var item = list[idx];
+
+					        return item == null ? null : cChain(item, idx);
+				        };
+			        }
+			        else
+			        {
+				        var chain = BuildChain(pmType, variableName, flags, 0);
+
+				        if (chain == null) continue;
+
+				        var cChain = chain;
+
+				        return (root, idx) =>
+				        {
+					        var pmVal = cField != null ? cField.GetValue(root) : cProp?.GetValue(root, null);
+
+					        return pmVal == null ? null : cChain(pmVal, idx);
+				        };
+			        }
+		        }
+	        }
+
+	        // 2. Direct field by name — walk hierarchy to find private fields on base classes
+	        {
+		        var f = FindFieldInHierarchy(type, variableName, flags);
+
+		        if (f != null) return BuildDirectMemberResolver(f.FieldType, variableName, flags, f.GetValue);
+	        }
+
+	        // 3. Direct property by name — walk hierarchy
+	        {
+		        var p = FindPropertyInHierarchy(type, variableName, flags);
+
+		        if (p != null) return BuildDirectMemberResolver(p.PropertyType, variableName, flags,
+			        root => { try { return p.GetValue(root, null); } catch { return null; } });
+	        }
+
+	        // 4. IList fields/properties on type, walking hierarchy to include private base-class fields
+	        {
+		        var listResolver = BuildListMembersResolver(type, variableName, flags, searchFields: true)
+		                        ?? BuildListMembersResolver(type, variableName, flags, searchFields: false);
+
+		        if (listResolver != null) return listResolver;
+	        }
+
+	        // 5. Method by name — walk hierarchy
+	        {
+		        var m = FindMethodInHierarchy(type, variableName, flags);
+
+		        if (m != null && m.GetParameters().Length == 0)
+		        {
+			        return (root, _) =>
+			        {
+				        var result = m.Invoke(root, null);
+
+				        if (TryConvertToFloat(result, out var mv)) return mv;
+
+				        return result as string;
+			        };
+		        }
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Builds a resolver that navigates a dot-separated member path at build time.
+        /// Each segment except the last is resolved as a field or property to navigate into.
+        /// A segment may carry an explicit list index: "myList[2]" accesses myList at index 2
+        /// instead of falling back to the runtime indexInList parameter.
+        /// The last segment is resolved as a value (float or string).
+        /// e.g. parts = ["_levels[0]", "ShootSettings", "ProjectileNumber"] →
+        ///      root._levels[0].ShootSettings.ProjectileNumber
+        /// </summary>
+        private static Func<object, int, object> BuildDotChainResolver(Type type, string[] parts, int partIndex, BindingFlags flags)
+        {
+	        // Parse optional explicit index from the current segment, e.g. "_manaOverchargeShootSettings[0]"
+	        var rawSegment = parts[partIndex];
+	        var segBracket = Regex.Match(rawSegment, @"^(.*?)\[(\d+)\]$");
+	        var segmentName = segBracket.Success ? segBracket.Groups[1].Value : rawSegment;
+	        var segmentExplicitIndex = segBracket.Success ? int.Parse(segBracket.Groups[2].Value) : -1;
+
+	        if (partIndex == parts.Length - 1)
+	        {
+		        // Last segment: resolve the actual value within the current type.
+		        // If a bracket index was given on the last segment, forward it as the fixed index.
+		        var chain = BuildChain(type, segmentName, flags, 0);
+
+		        if (chain == null) return null;
+
+		        if (segmentExplicitIndex >= 0)
+		        {
+			        var cChain = chain;
+			        var cIdx = segmentExplicitIndex;
+
+			        return (root, _) => cChain(root, cIdx);
+		        }
+
+		        return chain;
+	        }
+
+	        // Navigate to the next segment
+	        var f = FindFieldInHierarchy(type, segmentName, flags);
+	        var p = f == null ? FindPropertyInHierarchy(type, segmentName, flags) : null;
+	        var nextType = f?.FieldType ?? p?.PropertyType;
+
+	        if (nextType == null)
+	        {
+		        Debug.LogError($"[StringUtility] Cannot resolve segment '{segmentName}' on type '{type.Name}'" +
+		                       $" (segment {partIndex + 1}/{parts.Length} of path '{string.Join(".", parts)}')." +
+		                       $" No field or property with that name found.");
+		        return null;
+	        }
+
+	        // If the navigation segment is a list, use explicit index or fall back to runtime idx
+	        if (typeof(IList).IsAssignableFrom(nextType))
+	        {
+		        var elemType = GetListElementType(nextType);
+
+		        if (elemType == null || IsSimpleType(elemType))
+		        {
+			        Debug.LogError($"[StringUtility] Segment '{segmentName}' on type '{type.Name}' is a list" +
+			                       $" but its element type '{elemType?.Name ?? "unknown"}' is simple or unknown." +
+			                       $" Cannot navigate into it for path '{string.Join(".", parts)}'.");
+			        return null;
+		        }
+
+		        var sub = BuildDotChainResolver(elemType, parts, partIndex + 1, flags);
+
+		        if (sub == null) return null;
+
+		        var cField = f;
+		        var cProp = p;
+		        var cSub = sub;
+		        var cExplicitIndex = segmentExplicitIndex;
+
+		        return (root, idx) =>
+		        {
+			        var list = (cField != null ? cField.GetValue(root) : cProp?.GetValue(root, null)) as IList;
+			        var useIdx = cExplicitIndex >= 0 ? cExplicitIndex : idx;
+
+			        if (list == null || useIdx < 0 || useIdx >= list.Count) return null;
+
+			        var item = list[useIdx];
+
+			        return item == null ? null : cSub(item, idx);
+		        };
+	        }
+	        else
+	        {
+		        var sub = BuildDotChainResolver(nextType, parts, partIndex + 1, flags);
+
+		        if (sub == null) return null;
+
+		        if (f != null)
+		        {
+			        var cF = f;
+			        var cSub = sub;
+
+			        return (root, idx) =>
+			        {
+				        var val = cF.GetValue(root);
+
+				        return val == null ? null : cSub(val, idx);
+			        };
+		        }
+		        else
+		        {
+			        var cP = p;
+			        var cSub = sub;
+
+			        return (root, idx) =>
+			        {
+				        try
+				        {
+					        var val = cP.GetValue(root, null);
+
+					        return val == null ? null : cSub(val, idx);
+				        }
+				        catch { return null; }
+			        };
+		        }
+	        }
+        }
+
+        /// <summary>
+        /// Builds a resolver for a member that may be a list (uses indexInList) or a direct value.
+        /// The member type is used statically to determine if a list chain is needed.
+        /// Returns a boxed float or a string.
+        /// </summary>
+        private static Func<object, int, object> BuildDirectMemberResolver(
+	        Type memberType,
+	        string variableName,
+	        BindingFlags flags,
+	        Func<object, object> getVal)
+        {
+	        if (typeof(IList).IsAssignableFrom(memberType))
+	        {
+		        var elemType = GetListElementType(memberType);
+		        var itemChain = elemType != null && !IsSimpleType(elemType)
+			        ? BuildChain(elemType, variableName, flags, 0)
+			        : null;
+
+		        var cGet = getVal;
+		        var cChain = itemChain;
+
+		        return (root, idx) =>
+		        {
+			        var list = cGet(root) as IList;
+
+			        if (list == null || idx < 0 || idx >= list.Count) return null;
+
+			        var item = list[idx];
+
+			        if (TryConvertToFloat(item, out var lv)) return lv;
+			        if (item is string ls) return ls;
+
+			        return cChain?.Invoke(item, idx);
+		        };
+	        }
+
+	        var cGetScalar = getVal;
+
+	        return (root, _) =>
+	        {
+		        var val = cGetScalar(root);
+
+		        if (TryConvertToFloat(val, out var fv)) return fv;
+
+		        return val as string;
+	        };
+        }
+
+        /// <summary>
+        /// Iterates IList fields (or properties) on a type and builds a resolver that reads list[index]
+        /// and extracts the variable from the item using a pre-built chain.
+        /// </summary>
+        private static Func<object, int, object> BuildListMembersResolver(
+	        Type type,
+	        string variableName,
+	        BindingFlags flags,
+	        bool searchFields)
+        {
+	        // Walk the full type hierarchy with DeclaredOnly to include private fields from base classes
+	        var current = type;
+
+	        while (current != null && !IsSystemOrUnityType(current))
+	        {
+		        if (searchFields)
+		        {
+			        foreach (var f in current.GetFields(flags | BindingFlags.DeclaredOnly))
+			        {
+				        if (!typeof(IList).IsAssignableFrom(f.FieldType)) continue;
+
+				        var resolver = BuildListItemChainResolver(f, f.FieldType, variableName, flags);
+
+				        if (resolver != null) return resolver;
+			        }
+		        }
+		        else
+		        {
+			        foreach (var p in current.GetProperties(flags | BindingFlags.DeclaredOnly))
+			        {
+				        if (p.GetIndexParameters().Length > 0) continue;
+				        if (!typeof(IList).IsAssignableFrom(p.PropertyType)) continue;
+
+				        var resolver = BuildListItemChainResolver(p, p.PropertyType, variableName, flags);
+
+				        if (resolver != null) return resolver;
+			        }
+		        }
+
+		        current = current.BaseType;
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Builds a resolver that reads list[index] from a list member and extracts the variable from the item.
+        /// The item chain is built statically from the element type.
+        /// </summary>
+        private static Func<object, int, object> BuildListItemChainResolver(
+	        MemberInfo listMember,
+	        Type listType,
+	        string variableName,
+	        BindingFlags flags)
+        {
+	        var elemType = GetListElementType(listType);
+
+	        if (elemType == null) return null;
+
+	        // Simple element types (primitives, enums) have no named sub-fields to search.
+	        // Direct access to a named list field is handled in step 2 of BuildResolver, not here.
+	        if (IsSimpleType(elemType)) return null;
+
+	        var chain = BuildChain(elemType, variableName, flags, 0);
+
+	        if (chain == null) return null;
+
+	        var cMember = listMember;
+	        var cChain = chain;
+
+	        return (root, idx) =>
+	        {
+		        IList list;
+
+		        if (cMember is FieldInfo fi) list = fi.GetValue(root) as IList;
+		        else
+		        {
+			        try { list = ((PropertyInfo)cMember).GetValue(root, null) as IList; }
+			        catch { return null; }
+		        }
+
+		        if (list == null || idx < 0 || idx >= list.Count) return null;
+
+		        return cChain(list[idx], idx);
+	        };
+        }
+
+        /// <summary>
+        /// Recursively builds a value extractor chain through a type's member tree, looking for memberName.
+        /// Captures FieldInfo/PropertyInfo at build time — no runtime type discovery when the chain is invoked.
+        /// Returns null if the member is not reachable within the depth limit.
+        /// The returned object is a boxed float or a string.
+        /// </summary>
+        private static Func<object, int, object> BuildChain(Type type, string memberName, BindingFlags flags, int depth)
+        {
+	        if (depth > 5 || type == null || IsSimpleType(type)) return null;
+
+	        // Direct field by name — walk hierarchy to catch private base-class fields
+	        {
+		        var f = FindFieldInHierarchy(type, memberName, flags);
+
+		        if (f != null)
+		        {
+			        return (obj, _) =>
+			        {
+				        var val = f.GetValue(obj);
+
+				        if (TryConvertToFloat(val, out var v)) return v;
+
+				        return val as string;
+			        };
+		        }
+	        }
+
+	        // Direct property by name — walk hierarchy
+	        {
+		        var p = FindPropertyInHierarchy(type, memberName, flags);
+
+		        if (p != null)
+		        {
+			        return (obj, _) =>
+			        {
+				        try
+				        {
+					        var val = p.GetValue(obj, null);
+
+					        if (TryConvertToFloat(val, out var v)) return v;
+
+					        return val as string;
+				        }
+				        catch { return null; }
+			        };
+		        }
+	        }
+
+	        // Recurse into non-simple fields — walk hierarchy with DeclaredOnly
+	        var currentType = type;
+
+	        while (currentType != null && !IsSimpleType(currentType))
+	        {
+		        foreach (var f in currentType.GetFields(flags | BindingFlags.DeclaredOnly))
+		        {
+			        if (IsSimpleType(f.FieldType)) continue;
+
+			        var sub = BuildChain(f.FieldType, memberName, flags, depth + 1);
+
+			        if (sub == null) continue;
+
+			        var cF = f;
+			        var cSub = sub;
+
+			        return (obj, idx) =>
+			        {
+				        var val = cF.GetValue(obj);
+
+				        return val == null ? null : cSub(val, idx);
+			        };
+		        }
+
+		        currentType = currentType.BaseType;
+	        }
+
+	        // Recurse into non-simple properties — walk hierarchy with DeclaredOnly
+	        currentType = type;
+
+	        while (currentType != null && !IsSimpleType(currentType))
+	        {
+		        foreach (var p in currentType.GetProperties(flags | BindingFlags.DeclaredOnly))
+		        {
+			        if (IsSimpleType(p.PropertyType)) continue;
+			        if (p.GetIndexParameters().Length > 0) continue;
+
+			        var sub = BuildChain(p.PropertyType, memberName, flags, depth + 1);
+
+			        if (sub == null) continue;
+
+			        var cP = p;
+			        var cSub = sub;
+
+			        return (obj, idx) =>
+			        {
+				        try
+				        {
+					        var val = cP.GetValue(obj, null);
+
+					        return val == null ? null : cSub(val, idx);
+				        }
+				        catch { return null; }
+			        };
+		        }
+
+		        currentType = currentType.BaseType;
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Finds a field by name walking up the type hierarchy.
+        /// Required because GetField with NonPublic does NOT return private fields from base classes.
+        /// Stops before reaching System/UnityEngine types.
+        /// </summary>
+        private static FieldInfo FindFieldInHierarchy(Type type, string name, BindingFlags flags)
+        {
+	        var current = type;
+
+	        while (current != null && !IsSystemOrUnityType(current))
+	        {
+		        var f = current.GetField(name, flags | BindingFlags.DeclaredOnly);
+
+		        if (f != null) return f;
+
+		        current = current.BaseType;
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Finds a property by name walking up the type hierarchy.
+        /// Stops before reaching System/UnityEngine types.
+        /// </summary>
+        private static PropertyInfo FindPropertyInHierarchy(Type type, string name, BindingFlags flags)
+        {
+	        var current = type;
+
+	        while (current != null && !IsSystemOrUnityType(current))
+	        {
+		        var p = current.GetProperty(name, flags | BindingFlags.DeclaredOnly);
+
+		        if (p != null) return p;
+
+		        current = current.BaseType;
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Finds a method by name walking up the type hierarchy.
+        /// Stops before reaching System/UnityEngine types.
+        /// </summary>
+        private static MethodInfo FindMethodInHierarchy(Type type, string name, BindingFlags flags)
+        {
+	        var current = type;
+
+	        while (current != null && !IsSystemOrUnityType(current))
+	        {
+		        var m = current.GetMethod(name, flags | BindingFlags.DeclaredOnly);
+
+		        if (m != null) return m;
+
+		        current = current.BaseType;
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Returns the element type of an IList type (generic list or array). Returns null for non-generic IList.
+        /// </summary>
+        private static Type GetListElementType(Type listType)
+        {
+	        if (listType == null) return null;
+	        if (listType.IsArray) return listType.GetElementType();
+
+	        foreach (var iface in listType.GetInterfaces())
+	        {
+		        if (!iface.IsGenericType) continue;
+		        if (iface.GetGenericTypeDefinition() != typeof(IList<>)) continue;
+
+		        return iface.GetGenericArguments()[0];
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Attempts to convert an object to a float. Returns true if the conversion is valid.
+        /// </summary>
+        private static bool TryConvertToFloat(object value, out float result)
+        {
+	        result = 0f;
+
+	        switch (value)
+	        {
+		        case float f:
+			        result = f;
+			        return true;
+		        case int n:
+			        result = n;
+			        return true;
+		        case double d:
+			        result = (float)d;
+			        return true;
+		        case long l:
+			        result = l;
+			        return true;
+		        case bool b:
+			        result = b ? 1f : 0f;
+			        return true;
+		        default:
+			        return false;
+	        }
+        }
+
+        /// <summary>
+        /// Returns true if the type is considered "simple": primitive, enum, string, decimal, or from System/UnityEngine namespace.
+        /// Used to avoid recursing into these types during chain building.
+        /// </summary>
+        private static bool IsSimpleType(Type type)
+        {
+	        return type.IsPrimitive || type.IsEnum || type == typeof(string) || type == typeof(decimal) || IsSystemOrUnityType(type);
+        }
+
+        /// <summary>
+        /// Returns true if the type belongs to the System or UnityEngine namespace.
+        /// </summary>
+        private static bool IsSystemOrUnityType(Type type)
+        {
+	        return type?.Namespace != null && (type.Namespace.StartsWith("System") || type.Namespace.StartsWith("UnityEngine"));
+        }
     }
     
     public static class StringExtensions

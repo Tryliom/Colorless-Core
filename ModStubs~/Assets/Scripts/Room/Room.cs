@@ -26,6 +26,9 @@ public class Room : MonoBehaviour
 	[Tooltip("If true, the back room will be able to spawn")]
 	public bool AllowBackRoom ;
 	public bool SurroundWithWalls ;
+	[Tooltip("The room has water reflecting the sprites (if the Water Reflection graphics setting is on). " +
+		"Otherwise the reflection objects, the reflection camera and their render textures are disabled in this room")]
+	public bool HasWaterReflection;
 	[HideIf(nameof(SurroundWithWalls)),InfoBox("If true, tiles will be still be spawned under wall or holes")]
 	public bool AllowMisplacedTiles;
 	[InfoBox("If the number of door is odd, the grid floor count must be even, otherwise the doors will not be able to spawn correctly")]

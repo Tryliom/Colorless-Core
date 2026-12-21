@@ -10,6 +10,15 @@ public class SpecialAbility : MonoBehaviour
     [Header("Information")]
     [SerializeField] private string _localizedPrefix;
     
+    [ShowNonSerializedField,Space]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center),OnInspectorInit(nameof(UpdateDescription))]
+    [VerticalGroup("Description")]
+    private string _desc;
+    
+    [ShowNonSerializedField,Space,Foldout("Glossary Description")]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center),OnInspectorInit(nameof(UpdateGlossaryDescription))]
+    private string _glossaryDesc;
+    
     [Header("Tags")]
     [SerializeField] private List<Tag> _tags;
 
@@ -27,7 +36,7 @@ public class SpecialAbility : MonoBehaviour
 
     public void SetOwner(PlayerContext owner)
 {throw new System.NotImplementedException();}    
-    public string Name =>throw null;
+    public string Name => RunData.LocalizationData.GetSpecialAbility(_localizedPrefix + "_NAME");
     public string Description => GetDescription();
 
     /// <summary>
@@ -80,6 +89,27 @@ public class SpecialAbility : MonoBehaviour
     public float InUseTime =>throw null;
     public float MaxUseTime =>throw null;
     public SpriteRenderer SpriteRenderer =>throw null;
+
+    [Button]
+    [VerticalGroup("Description")]
+    private void UpdateDescription()
+    {
+	    var description = RunData.LocalizationData.GetSpecialAbility(_localizedPrefix + "_DESC");
+	    
+	    description = StringUtility.InsertVariablesFromClass(description, this);
+	    
+	    _desc = $"{Name}\n{description}\n\n{RunData.LocalizationData.GetSpecialAbility(_localizedPrefix + "_DESC" + LocalizationData.MinifiedSuffix)}";
+    }
+    
+    [Button,Foldout("Glossary Description")]
+    private void UpdateGlossaryDescription()
+    {
+	    var description = RunData.LocalizationData.GetGlossary("ABILITY_" + _localizedPrefix);
+	    
+	    description = StringUtility.InsertVariablesFromClass(description, this);
+	    
+	    _glossaryDesc = $"{description}";
+    }
     
     public Data GetData()
 {throw new System.NotImplementedException();}

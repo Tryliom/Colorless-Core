@@ -1,0 +1,10 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: d9f7442aec48ec84c8b064d6443f6b7e, type: 3}
+  m_Name: RunData
+  LocalizationData: {fileID: 11400000, guid: 1dd9f2f87dab15f4195b33bf156f1f0f, type: 2}

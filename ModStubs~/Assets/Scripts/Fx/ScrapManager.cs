@@ -4,12 +4,6 @@ using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-internal class BreakData
-{
-    public Vector2 UVOffset;
-    public Vector2 UVScale;
-}
-
 public enum ScrapNumberType
 {
     TwoHorizontal,
@@ -53,7 +47,10 @@ public class ScrapsSpawnSettings
     public float MaxScale ;
 
     public bool ForceAllBrokenParts;
-    public bool UseOpacityMap;
+    /// <summary>Irregular (Voronoi) shards instead of the opaque pixels of each grid cell, see ScrapShards.</summary>
+    public bool IrregularShards;
+    /// <summary>Speed added outward from the sprite center, scaled by the distance of the shard to it (0 to 1).</summary>
+    public float RadialSpeed;
 }
 
 public class ScrapManager : MonoBehaviour

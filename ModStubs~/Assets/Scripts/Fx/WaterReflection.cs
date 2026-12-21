@@ -4,7 +4,8 @@ using MyInspector;
 using UnityEngine;
 
 /**
- * This component creates a reflection of the sprite on the water. It only works in the first main level, as it is disabled in all other levels to save performance (for the moment).
+ * This component creates a reflection of the sprite on the water. It only works in the rooms with water (Room.HasWaterReflection, e.g. the hub)
+ * and when the Water Reflection graphics setting is on (see IsActive): otherwise no reflection object is created.
  */
 public class WaterReflection : MonoBehaviour, IPoolable
 {
@@ -17,6 +18,22 @@ public class WaterReflection : MonoBehaviour, IPoolable
     [SerializeField,Tooltip("If true, the reflection will be static and won't update its position or rotation.")]
     private bool _static;
 
+    /// <summary>
+    /// True when the reflections are rendered: in a room with water (<see cref="Room.HasWaterReflection"/>), with the Water Reflection
+    /// graphics setting on. Also read by the reflection camera, the aura capture feature and the full screen shader.
+    /// </summary>
+    public static bool IsActive
+    {
+	    get
+=>throw null;    }
+
+    /// <summary>
+    /// Creates (<see cref="IsActive"/>) or removes the reflections of every living component, when the setting changes or a room is loaded
+    /// (the objects kept between rooms, e.g. the players, follow the water of the new room).
+    /// The active objects are created in two passes, like Awake then Start, so each one finds the reflection of its parent.
+    /// </summary>
+    public static void Refresh()
+{throw new System.NotImplementedException();}
     public void SetReflectionOffset(float reflectionOffset)
 {throw new System.NotImplementedException();}    
     public void SetUseTextureBottomPivot(bool useTextureBottomPivot)

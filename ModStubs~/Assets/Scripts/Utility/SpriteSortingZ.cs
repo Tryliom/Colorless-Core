@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using MyInspector;
 using UnityEngine;
+using UnityEngine.U2D;
 
 public enum SortingOrderMode
 {
@@ -11,8 +12,8 @@ public enum SortingOrderMode
 /**
  * Used to change Z position of the transform based on its Y position with additional settings like offset.
  * Also encodes this object's Z height percentage (relative to every other tracked SpriteSortingZ
- * instance) directly into its own SpriteRenderer's MaterialPropertyBlock, under the _DepthColor
- * property read by the DepthOccluder material. That material is later used as an
+ * instance) directly into its own SpriteRenderer's Renderer Shader User Value (SetShaderUserValue),
+ * read by the DepthOccluder material. That material is later used as an
  * AuraRenderTexturesFeature "override material" pass over the ORIGINAL sprites (no duplicated
  * SpriteRenderer needed) to produce the _WorldFullColorOccluderRenderTexture channel used by
  * PP_PlayerAura to compare which element is drawn in front of/behind another.
@@ -28,11 +29,11 @@ public class SpriteSortingZ : MonoBehaviour, IPoolable
     
     private bool UseCustomOffset => _useCustomOffset || _sortingOrderMode == SortingOrderMode.Custom;
 
-
     /// <summary>
-    /// Returns the occlusion depth color of this object, for renderers sharing its depth without owning a SpriteSortingZ.
+    /// Returns the occlusion depth value of this object (Renderer Shader User Value read by the DepthOccluder material),
+    /// for renderers sharing its depth without owning a SpriteSortingZ.
     /// </summary>
-    public Color GetDepthColor(int layer)
+    public uint GetDepthValue(int layer)
 {throw new System.NotImplementedException();}
     /**
      * Sets up the SpriteSortingZ component with the specified parameters.
