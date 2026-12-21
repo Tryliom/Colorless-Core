@@ -44,8 +44,8 @@ public static class UiBuilderPrefabGenerator
     private const float ButtonHeight = 50f;
     private const float ToggleHeight = 40f;
     private const float SliderHeight = 75f;
-    private const float ScrollSensitivity = 6f;
-    private const float DropdownScrollSensitivity = 2f;
+    private const float ScrollSensitivity = 9f;
+    private const float DropdownScrollSensitivity = 3f;
     private const float SearchLabelWidth = 0.3f;
     private const float SearchTextPadding = 12f;
     private const float SearchClearWidth = 40f;

@@ -304,7 +304,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: c5a852da0b96f0c4e933ad6cb9e6b93a, type: 2}
     - target: {fileID: 5042896655492344583, guid: 8e2a431fb394388448527b757f8ee7d2, type: 3}
       propertyPath: m_ScrollSensitivity
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6404513134749899628, guid: 8e2a431fb394388448527b757f8ee7d2, type: 3}
       propertyPath: m_Enabled

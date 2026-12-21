@@ -23,6 +23,8 @@ public class UiDropdownElement : UiElement
     private const float ImageSpacing = 6f;
     // Minimum height in pixels of the options of a dropdown with images, so the images stay readable
     private const float ImageItemHeight = 48f;
+    // Name given by TMP_Dropdown to the list it creates when it opens
+    private const string OpenedListName = "Dropdown List";
 
     private Func<int> _getter;
     private Action<int> _setter;
@@ -30,6 +32,7 @@ public class UiDropdownElement : UiElement
     private UiMemberBinding _binding;
     private bool _isListening;
     private bool _isListeningLocale;
+    private bool _wasExpanded;
     private bool _hasDefaultFieldStart;
     private float _defaultFieldStart;
 
@@ -47,6 +50,82 @@ public class UiDropdownElement : UiElement
     private void Awake()
     {
         Listen();
+    }
+
+    /// <summary>
+    /// The list of options is created when it opens: it is scrolled to center the selected option instead of starting at the top.
+    /// </summary>
+    private void LateUpdate()
+    {
+        var isExpanded = _dropdown.IsExpanded;
+
+        if (isExpanded && !_wasExpanded)
+        {
+            ScrollListToSelected();
+        }
+
+        _wasExpanded = isExpanded;
+    }
+
+    private void ScrollListToSelected()
+    {
+        var list = FindOpenedList();
+        var scroll = list ? list.GetComponent<ScrollRect>() : null;
+
+        if (!scroll || !scroll.content || !scroll.viewport)
+        {
+            return;
+        }
+
+        var content = scroll.content;
+        var hidden = content.rect.height - scroll.viewport.rect.height;
+
+        if (hidden <= 0f)
+        {
+            return;
+        }
+
+        // Selected option: the only toggle turned on (the items are created from the template, which is inactive)
+        RectTransform selected = null;
+
+        for (var i = 0; i < content.childCount; i++)
+        {
+            var child = content.GetChild(i);
+
+            if (child.gameObject.activeSelf && child.TryGetComponent<Toggle>(out var toggle) && toggle.isOn)
+            {
+                selected = (RectTransform) child;
+                break;
+            }
+        }
+
+        if (!selected)
+        {
+            return;
+        }
+
+        var center = content.InverseTransformPoint(selected.TransformPoint(selected.rect.center)).y;
+        var fromTop = content.rect.yMax - center;
+        var offset = Mathf.Clamp(fromTop - scroll.viewport.rect.height * 0.5f, 0f, hidden);
+
+        scroll.verticalNormalizedPosition = 1f - offset / hidden;
+    }
+
+    private Transform FindOpenedList()
+    {
+        var parent = _dropdown.template ? _dropdown.template.parent : _dropdown.transform;
+
+        for (var i = 0; i < parent.childCount; i++)
+        {
+            var child = parent.GetChild(i);
+
+            if (child != _dropdown.template && child.gameObject.activeSelf && child.name == OpenedListName)
+            {
+                return child;
+            }
+        }
+
+        return null;
     }
 
     protected override void OnDestroy()
