@@ -7,7 +7,8 @@ using UnityEngine;
 /// <summary>
 /// Displays the pixel art sprites of a text (e.g. key icons) at least at their size in the sprite sheet, in screen
 /// pixels: below it, some lines of the icons are lost (e.g. an outline). Bigger sprites keep the size of the text.
-/// In an auto sized text, the sprites are not enlarged beyond the height of the text (else the text shrinks to nothing).
+/// In an auto sized text, the sprites are not enlarged beyond the height of the text, and keep the size of the text when
+/// enlarging them would shrink the letters too much.
 /// Only the sprites of the assets registered with <see cref="RegisterPixelArt"/> are resized, with a size tag added
 /// around them when the text is parsed (the text itself is unchanged), the rest of the text keeps its size.
 /// Added automatically at the end of the frame to any text displaying a registered sprite (whatever sets its text:
@@ -18,6 +19,8 @@ using UnityEngine;
 public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
 {
     private const string SpriteTag = "<sprite";
+    // Auto sized text: the sprites are not enlarged when the letters would get smaller than this ratio of their size
+    private const float MinLetterSizeRatio = 0.75f;
 
     private static readonly HashSet<string> PixelArtAssets = new(StringComparer.OrdinalIgnoreCase);
     private static readonly StringBuilder Builder = new();
@@ -35,6 +38,7 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
     private float _measuredFontSize;
     private Vector2Int _measuredScreenSize;
     private Vector3 _measuredScale;
+    private Vector2 _measuredRectSize;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -250,9 +254,9 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
         var screenSize = new Vector2Int(Screen.width, Screen.height);
         var scale = transform.lossyScale;
 
-        // Measured again when the text, its size or the screen changes
+        // Measured again when the text, its size, its rect or the screen changes
         if (ReferenceEquals(_measuredText, _text.text) && Mathf.Approximately(_measuredFontSize, _text.fontSize) &&
-            screenSize == _measuredScreenSize && (scale == _measuredScale || ReferenceLocalScale.HasValue))
+            screenSize == _measuredScreenSize && _text.rectTransform.rect.size == _measuredRectSize && (scale == _measuredScale || ReferenceLocalScale.HasValue))
         {
             return;
         }
@@ -266,6 +270,7 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
         _measuredFontSize = _text.fontSize;
         _measuredScreenSize = new Vector2Int(Screen.width, Screen.height);
         _measuredScale = transform.lossyScale;
+        _measuredRectSize = _text.rectTransform.rect.size;
         UpdateSpriteSize();
     }
 
@@ -277,6 +282,23 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
         if (_text.text.IndexOf(SpriteTag, StringComparison.Ordinal) < 0)
         {
             return;
+        }
+
+        var screenPerLocal = GetScreenPerLocal();
+
+        if (screenPerLocal <= 0f)
+        {
+            return;
+        }
+
+        var previousSize = _spriteSize;
+        var previousOffset = _spriteOffset;
+
+        // An enlarged sprite shrinks an auto sized text: measured without it, to know the normal size of the letters
+        if (_text.enableAutoSizing)
+        {
+            _spriteSize = 0f;
+            _spriteOffset = 0f;
         }
 
         _text.ForceMeshUpdate();
@@ -294,11 +316,10 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
 
             var nativeHeight = character.textElement.glyph.glyphRect.height;
             var localHeight = character.vertex_TL.position.y - character.vertex_BL.position.y;
-            var screenPerLocal = GetScreenPerLocal();
 
-            if (nativeHeight <= 0 || localHeight <= 0f || character.pointSize <= 0f || screenPerLocal <= 0f)
+            if (nativeHeight <= 0 || localHeight <= 0f || character.pointSize <= 0f)
             {
-                return;
+                break;
             }
 
             // Screen pixels per font size unit, the same for any size of this sprite
@@ -317,16 +338,34 @@ public class UiPixelPerfectSprites : MonoBehaviour, ITextPreprocessor
 
             if (!Mathf.Approximately(spriteSize, _spriteSize) || !Mathf.Approximately(spriteOffset, _spriteOffset))
             {
-                _spriteSize = spriteSize;
-                _spriteOffset = spriteOffset;
-                _text.SetAllDirty();
-                _text.ForceMeshUpdate();
-                _measuredFontSize = _text.fontSize;
-                SpriteSizeChanged?.Invoke();
+                var letterSize = _text.fontSize;
+
+                ApplySpriteSize(spriteSize, spriteOffset);
+
+                // The letters become too small next to the sprite: the sprite keeps the size of the text
+                if (_text.enableAutoSizing && _text.fontSize < letterSize * MinLetterSizeRatio && HasVisibleLetter())
+                {
+                    ApplySpriteSize(0f, 0f);
+                }
             }
 
-            return;
+            break;
         }
+
+        _measuredFontSize = _text.fontSize;
+
+        if (!Mathf.Approximately(previousSize, _spriteSize) || !Mathf.Approximately(previousOffset, _spriteOffset))
+        {
+            SpriteSizeChanged?.Invoke();
+        }
+    }
+
+    private void ApplySpriteSize(float spriteSize, float spriteOffset)
+    {
+        _spriteSize = spriteSize;
+        _spriteOffset = spriteOffset;
+        _text.SetAllDirty();
+        _text.ForceMeshUpdate();
     }
 
     /// <summary>
