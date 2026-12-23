@@ -142,6 +142,7 @@ namespace ColorlessOdyssey
         public static ProjectileId GoldenBullet = new("golden_bullet");
         public static ProjectileId UnstableSpear = new("unstable_spear");
         public static ProjectileId ExplosiveSkull = new("explosive_skull");
+        public static ProjectileId ShadowPortal = new("shadow_portal");
 		[ProjectileFlags(ProjectileFlags.Enemy, PlayerVersion = nameof(SoulSword))]
 		public static ProjectileId EnemySoulSword = new("enemy_soul_sword");
 		[ProjectileFlags(ProjectileFlags.Enemy, PlayerVersion = nameof(GravityShell))]
