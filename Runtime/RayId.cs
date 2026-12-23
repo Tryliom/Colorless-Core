@@ -65,6 +65,7 @@ namespace ColorlessOdyssey
         public static RayId Energy = new("energy");
         public static RayId Cosmic = new("cosmic");
         public static RayId ChainLightning = new("chain_lightning");
+        public static RayId Enemy = new("enemy");
     }
 
     /// <summary>
