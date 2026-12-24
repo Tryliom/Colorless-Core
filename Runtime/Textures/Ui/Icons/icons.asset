@@ -710,6 +710,11 @@ MonoBehaviour:
     m_GlyphIndex: 125
     m_Scale: 1
     m_Name: icons_125
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 126
+    m_Scale: 1
+    m_Name: icons_126
   m_GlyphTable:
   - m_Index: 0
     m_Metrics:
@@ -2727,5 +2732,21 @@ MonoBehaviour:
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
     sprite: {fileID: 307836513, guid: 4d53efbabed1278459003213b89489b3, type: 3}
+  - m_Index: 126
+    m_Metrics:
+      m_Width: 21
+      m_Height: 21
+      m_HorizontalBearingX: 1.05
+      m_HorizontalBearingY: 18.27
+      m_HorizontalAdvance: 23.1
+    m_GlyphRect:
+      m_X: 0
+      m_Y: 2646
+      m_Width: 21
+      m_Height: 21
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 1647665649, guid: 4d53efbabed1278459003213b89489b3, type: 3}
   spriteInfoList: []
   fallbackSpriteAssets: []
