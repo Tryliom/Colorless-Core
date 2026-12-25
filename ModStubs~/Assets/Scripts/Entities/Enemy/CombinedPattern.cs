@@ -50,6 +50,8 @@ public class CombinedPattern
 {throw new System.NotImplementedException();}
     public bool HasMovingParallel()
 {throw new System.NotImplementedException();}
+    public bool HasParallelCrossingHoles()
+{throw new System.NotImplementedException();}
     public void StopParallels()
 {throw new System.NotImplementedException();}
     public bool AreConditionsMet(bool duringExecution)

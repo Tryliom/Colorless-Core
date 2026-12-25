@@ -34,6 +34,11 @@ public class Door : MonoBehaviour
     public void OpenDoor()
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// Stops the emission of the aura of the door.
+    /// </summary>
+    public void StopAura()
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// Replaces the reward of this door while keeping its modifiers (admin menu), the display is updated if the door is opened.
     /// </summary>
     public void ReplaceReward(Reward reward)

@@ -241,6 +241,15 @@ public class Aoe : MonoBehaviour, IPoolable
     /// </summary>
     public void SetTargetPlayer(PlayerContext player)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Source and bonuses used to credit the damage (see <see cref="DamageAttribution"/>).
+    /// </summary>
+    public AttackDamageInfo DamageInfo { get; } 
+    /// <summary>
+    /// Source credited for the damage: the one set explicitly, the weapon or the ally shooting it.
+    /// </summary>
+    public DamageSourceKey GetDamageSource()
+{throw new System.NotImplementedException();}
     public void SetOwner(PlayerContext owner)
 {throw new System.NotImplementedException();}    
     public AoeId AoeType => _aoeId;
@@ -305,6 +314,15 @@ public class Aoe : MonoBehaviour, IPoolable
     public float GetKnockbackForce()
 {throw new System.NotImplementedException();}    
     public void AddEffectAppliedOnHit(EffectOnHit effectOnHit)
+{throw new System.NotImplementedException();}    
+    /// <summary>Adds an aoe spawned on each enemy hit by this aoe.</summary>
+    public void AddAoeTriggerOnHit(AoeOnHit aoeOnHit)
+{throw new System.NotImplementedException();}    
+    /// <summary>Adds a projectile spawned on each enemy hit by this aoe.</summary>
+    public void AddProjectileTriggerOnHit(ProjectileOnHit projectileOnHit)
+{throw new System.NotImplementedException();}    
+    /// <summary>Adds a ray spawned on each enemy hit by this aoe.</summary>
+    public void AddRayTriggerOnHit(RayOnHit rayOnHit)
 {throw new System.NotImplementedException();}    
     /*
      * Get total duration before launch (including apparition) based on default duration and apparition duration

@@ -108,6 +108,12 @@ public class InventoryManager
     public void ApplyRelicNetworkStates(List<RelicNetworkState> states)
 {throw new System.NotImplementedException();}
     public List<Relic> GetRelics()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Every relic owned, even while they are suspended (their owner is a ghost): the invoked ones, or their prefab with the level and the data of this player.
+    /// Only to display them, the prefabs are shared by every player.
+    /// </summary>
+    public List<Relic> GetOwnedRelics()
 {throw new System.NotImplementedException();}    
     public bool HasRelic(Type relicType)
 {throw new System.NotImplementedException();}    

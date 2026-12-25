@@ -102,6 +102,11 @@ public class DangerCircle : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void SetScale(float scale)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// World width of a ray danger, to match the hitbox of the ray it announces. Must be set before its first update.
+    /// </summary>
+    public void SetRayWidth(float width)
+{throw new System.NotImplementedException();}
     // Rotates the danger so its local right axis (the ray direction) points toward the given direction.
     public void SetDirection(Vector2 direction)
 {throw new System.NotImplementedException();}

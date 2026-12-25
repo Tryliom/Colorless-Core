@@ -13,7 +13,8 @@ using UnityEngine.Localization.SmartFormat.PersistentVariables;
 internal class InputIconDictionary : UnitySerializedDictionary<string, string> {}
 
 /**
- * Link each keyboard / mouse control to its icons in the PCInputIcons sprite asset.
+ * Link each keyboard / mouse control to its icons in the PCInputIcons sprite asset, and each gamepad control to its icon
+ * in the XboxInputIcons or PlayStationInputIcons sprite asset (depending on the gamepad used).
  * Keys are the Input System control names ("leftCtrl", "space", "leftButton", "scroll/up"...),
  * values are the sprite tags to put in a text ("<sprite=42><sprite=43><sprite=44>").
  * Lookups ignore the case and accept full binding paths ("<Keyboard>/leftCtrl").
@@ -26,6 +27,7 @@ public class InputIconData : ScriptableObject
 
     /**
      * Return the sprite tags of a control ("leftCtrl", "Keyboard/leftCtrl"...), or an empty string if it has no icon.
+     * The tags of the gamepad controls already name their sprite asset (see WithSpriteAssetName).
      */
     public string GetSprites(string control)
 {throw new System.NotImplementedException();}
@@ -34,6 +36,7 @@ public class InputIconData : ScriptableObject
     /**
      * Names the sprite asset in the sprite tags ("<sprite=42>" -> "<sprite="PCInputIcons" index=42>"), so that the
      * icons display in a text whose default sprite asset is another one (e.g. the game Icons of the tooltips).
+     * The tags already naming their asset (gamepad icons) are kept.
      */
     public string WithSpriteAssetName(string sprites)
 {throw new System.NotImplementedException();}
@@ -43,7 +46,7 @@ public class InputIconData : ScriptableObject
     public string GetSpritesOrName(string control)
 {throw new System.NotImplementedException();}
     /**
-     * Return the sprite tags of the first keyboard / mouse binding of the action (with its rebinds).
+     * Return the sprite tags of the first binding of the action (with its rebinds) for the device used by the player.
      * A composite binding (like WASD) returns the icons of all its parts.
      */
     public string GetSprites(InputAction action)

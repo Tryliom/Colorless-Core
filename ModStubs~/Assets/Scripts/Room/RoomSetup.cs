@@ -34,8 +34,9 @@ public class RoomSetup : MonoBehaviour
 {throw new System.NotImplementedException();}    
     /// <summary>
     /// Spawns an ally of <paramref name="owner"/> (the local player by default), counted in its summon limit.
+    /// Its damage is credited to <paramref name="source"/> (relic summoning it...), to the ally itself when it is not given.
     /// </summary>
-    public EnemyComponents SpawnPlayerAlly(EnemyId enemyName, Vector3 position = default, PlayerContext owner = null)
+    public EnemyComponents SpawnPlayerAlly(EnemyId enemyName, Vector3 position = default, PlayerContext owner = null, DamageSourceKey source = default)
 {throw new System.NotImplementedException();}    
     public EnemyComponents SpawnPlayerAlly(PlayerAllyData playerAlly, Vector3 position = default, PlayerContext owner = null)
 {throw new System.NotImplementedException();}    
@@ -48,6 +49,18 @@ public class RoomSetup : MonoBehaviour
     /// Online guest: the host cleared the room, the waves left are dropped so the room ends here too.
     /// </summary>
     public void ClearFromHost()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Replaces <paramref name="enemy"/> by a new <paramref name="newEnemyName"/> at the same place, with the same side, level, additional stats
+    /// and effects. The previous one is removed without counting as a kill. Returns null if the new enemy does not exist.
+    /// </summary>
+    public EnemyComponents TransformEnemy(EnemyComponents enemy, EnemyId newEnemyName, bool keepHealthRatio)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Gives the state of <paramref name="enemy"/> to <paramref name="newEnemy"/>, already spawned, then removes it.
+    /// Called directly by the machines receiving the transformation from the network.
+    /// </summary>
+    public void FinishTransformation(EnemyComponents enemy, EnemyComponents newEnemy, bool keepHealthRatio)
 {throw new System.NotImplementedException();}
     public EnemyComponents SpawnEnemy(EnemyId enemyName, Vector3 position)
 {throw new System.NotImplementedException();}
@@ -77,6 +90,12 @@ public class RoomSetup : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void DecreaseColorImpact(float value)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Color catalyser: the room loses its color, sucked toward <paramref name="center"/> (the player using it), and the enemies are stunned.
+    /// The color comes back after the shortest recovery of the enemies, if some are still alive.
+    /// </summary>
+    public void WipeColor(Transform center)
+{throw new System.NotImplementedException();}
     public void SetColorImpact(float value)
 {throw new System.NotImplementedException();}
     /**
@@ -96,4 +115,9 @@ public class RoomSetup : MonoBehaviour
 	 * Start coroutine from this object (never disabled) for scripts that cannot do that
 	 */
 	public void LaunchCoroutine(IEnumerator routine)
+{throw new System.NotImplementedException();}	
+	/// <summary>
+	/// Removes at once the auras of all the doors, when one of them is taken.
+	/// </summary>
+	public void WipeDoorAuras()
 {throw new System.NotImplementedException();}}

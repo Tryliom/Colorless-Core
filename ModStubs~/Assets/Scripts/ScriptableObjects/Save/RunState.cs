@@ -100,9 +100,17 @@ public class PlayerState
 	/// </summary>
 	public List<RelicNetworkState> RelicNetworkStates ;
 	/// <summary>
+	/// Hits blocked by the <see cref="Block"/> effect of the player, consumed on its machine only: shown by the other ones.
+	/// </summary>
+	public int BlockStacks;
+	/// <summary>
 	/// Damage dealt per type by the player in the run.
 	/// </summary>
 	public DamageDealtDictionary DamageDealtPerType ;
+	/// <summary>
+	/// Damage dealt in the run per source (weapons, relics, abilities...).
+	/// </summary>
+	public DamageLedger DamageLedger ;
 
 	/// <summary>
 	/// Copies the state of the local player.

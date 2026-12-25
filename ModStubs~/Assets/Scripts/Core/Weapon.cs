@@ -335,6 +335,11 @@ public class ShootSettings
     
     [Tab("Projectile type")]
     public bool DisableShootParticles;
+    [Tab("Projectile type"),Tooltip("Shakes the camera of the player at each shot (Weapon Shot of the ScreenEffectData)")]
+    public bool ScreenShake;
+    [ShowIf(nameof(ScreenShake)),Tooltip("Multiplier of the strength of the shake, 0 = not changed")]
+    [Tab("Projectile type")]
+    public float ScreenShakeStrength = 1f;
     [Tab("Projectile type")]
     public bool UseMelee;
     
@@ -390,9 +395,19 @@ public class ShootSettings
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tooltip("Force the projectile to spawn outside the radius, if false it will spawn inside the radius")]
     [Foldout("ShootNearMouse")]
     public bool NearMouseForceExteriorRadius;
+    [ShowIf(nameof(NearMouseForceExteriorRadius)),Tooltip("Spread the projectiles of a shot evenly on the exterior radius, instead of at random angles")]
+    [Foldout("ShootNearMouse")]
+    public bool NearMouseEvenAngles;
     [ShowIf(nameof(IsNotMeleeWeaponOnly)),Tooltip("List of angle range from the direction of the player to the mouse position, used to spawn projectiles in a specific angle range")]
     [Foldout("ShootNearMouse")]
     public List<Vector2> NearMouseAngleRangeFromDirection = new ();
+    
+    [BoolTitle("Spawn around the player"),ShowIf(nameof(IsNotMeleeWeaponOnly)),Foldout("ShootNearPlayer")]
+    [Tooltip("Spawn each projectile on a random floor position around the player, has priority over the mouse position")]
+    public bool ShootNearPlayer;
+    [ShowIf(nameof(ShootNearPlayer)),Foldout("ShootNearPlayer")]
+    [NumberRangeSettings(NumberType.Float, 0f, 20f, 0.5f)]
+    public NumberRange NearPlayerRadius = new (3f, 6f);
     
     [ShowIf(nameof(UseMelee)),Foldout("Melee Settings")]
     [InlineProperty]

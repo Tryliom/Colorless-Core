@@ -23,6 +23,16 @@ public class EffectSettings
     public readonly SourceOrigin Source;
     
     public EffectSettings(Effect effect, float durationMultiplier = 0f, bool applyEffect = true, EffectStackingBehavior stackingBehavior = EffectStackingBehavior.Normal, SourceOrigin origin = null)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Source credited for the damage of the effect instead of the one of <see cref="Source"/> (relic adding the effect to the attacks).
+    /// </summary>
+    public DamageSourceKey DamageSource;
+
+    /// <summary>
+    /// Source credited for the effect, unknown when the effect is only added again (new room, loaded run).
+    /// </summary>
+    public DamageSourceKey GetDamageSource()
 {throw new System.NotImplementedException();}}
 
 public class EffectManager : MonoBehaviour, IPoolable
@@ -37,7 +47,7 @@ public class EffectManager : MonoBehaviour, IPoolable
      */
     public void AddEffect(EffectSettings effectSettings)
 {throw new System.NotImplementedException();}
-    public void AddEffectByName(EffectName effectName, GameObject attacker = null, float value = 0f, float time = 0f, SourceOrigin origin = null)
+    public void AddEffectByName(EffectName effectName, GameObject attacker = null, float value = 0f, float time = 0f, SourceOrigin origin = null, DamageSourceKey damageSource = default)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Effect applied on this enemy by <paramref name="owner"/>, a player of another machine (see <see cref="NetworkEnemies.SendEffect"/>):
@@ -47,6 +57,11 @@ public class EffectManager : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void RemoveEffect(EffectName effectName)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Moves the effects of this enemy to <paramref name="target"/>, the enemy replacing it, as they are (no effect event is raised).
+    /// </summary>
+    public void TransferEffectsTo(EffectManager target)
+{throw new System.NotImplementedException();}
     public List<Effect> GetEffects()
 {throw new System.NotImplementedException();}    
     public bool HasEffect(EffectName effectName)
@@ -55,6 +70,16 @@ public class EffectManager : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void ClearEffects()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Stacks of an effect, 0 without it.
+    /// </summary>
+    public int GetStacks(EffectName effectName)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Copy of a player of another machine: sets the stacks of an effect managed by its owner, added or removed when needed.
+    /// </summary>
+    public void SetStacksFromNetwork(EffectName effectName, int stacks)
+{throw new System.NotImplementedException();}
     public Effect GetEffect(EffectName effectName)
 {throw new System.NotImplementedException();}
     public static void EnsureFactoriesInitialized()

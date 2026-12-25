@@ -21,7 +21,7 @@ public enum EffectName
     NormalDamageBuff, NormalDamagePercentageBuff, NormalDamageDebuff, NormalDamagePercentageDebuff,
     SummonDamageReductionBuff, SummonDamageReductionDebuff,
     ThermalReaction, Acid, CriticalGuarantee, PsionicChargeEffect, IllOmenEffect,
-    Haunted,
+    Haunted, DelayedSlashEffect,
 }
 
 public static class EffectNameExtensions
@@ -127,8 +127,38 @@ public class Effect
     /// </summary>
     protected PlayerContext SpawnOwner =>throw null;
 
+    public List<EffectSourceShare> SourceShares =>throw null;
+
+    /// <summary>
+    /// Credits <paramref name="source"/> for <paramref name="stacks"/> stacks. An effect applied by another effect (<paramref name="origin"/>)
+    /// belongs to the sources of this one.
+    /// </summary>
+    public void AddDamageSource(DamageSourceKey source, SourceOrigin origin, int stacks, int stacksBefore)
+{throw new System.NotImplementedException();}
+    public float GetTotalSourceWeight()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Part (0 to 1) of the effect applied by <paramref name="source"/>.
+    /// </summary>
+    public float GetSourceRatio(DamageSourceKey source)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Source which applied the most stacks, the effect itself when it is not known.
+    /// </summary>
+    public DamageSourceKey GetMainSource()
+{throw new System.NotImplementedException();}
     public void AttachToGameObject(GameObject gameObject, EnemyComponents enemyComponents = null, SourceOrigin origin = null)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Copy of this effect (stacks, remaining duration, stats, source) attached to <paramref name="enemy"/>, which replaces the enemy having it.
+    /// This one must then be expired.
+    /// </summary>
+    public Effect CreateTransferredCopy(EnemyComponents enemy)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Called on the copy given to another enemy, instead of <see cref="OnAttachToGameObject"/> (which can add stacks or other effects).
+    /// </summary>
+    protected virtual void OnTransferred() {throw new System.NotImplementedException();}
     /**
      * This method can be overridden by derived classes to perform actions when the effect is attached to a GameObject.
      */

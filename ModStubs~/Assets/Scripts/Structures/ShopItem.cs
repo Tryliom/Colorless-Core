@@ -43,7 +43,12 @@ public abstract class ShopItem
     public abstract void InitItem();
     public abstract void SpawnItem(Vector3 position, Transform pillar);
     public abstract int GetPrice();
-    
+
+    /// <summary>
+    /// True if <paramref name="other"/> sells exactly the same thing as this item (both initialized).
+    /// </summary>
+    public abstract bool IsSameAs(ShopItem other);
+
     public ShopItem Clone()
 {throw new System.NotImplementedException();}}
 
@@ -60,6 +65,8 @@ public class WeaponShopItem : ShopItem
 {throw new System.NotImplementedException();}
     public override int GetPrice()
 {throw new System.NotImplementedException();}    
+    public override bool IsSameAs(ShopItem other)
+{throw new System.NotImplementedException();}
     public WeaponId GetWeaponName()
 {throw new System.NotImplementedException();}}
 [Serializable]
@@ -82,6 +89,8 @@ public class HeartShopItem : ShopItem
 {throw new System.NotImplementedException();}
     public override int GetPrice()
 {throw new System.NotImplementedException();}
+    public override bool IsSameAs(ShopItem other)
+{throw new System.NotImplementedException();}
     public Sprite GetHeartIcon()
 {throw new System.NotImplementedException();}    
     public Collectible GetCollectible()
@@ -96,6 +105,8 @@ public class CollectibleShopItem : ShopItem
 {throw new System.NotImplementedException();}
     public override int GetPrice()
 {throw new System.NotImplementedException();}    
+    public override bool IsSameAs(ShopItem other)
+{throw new System.NotImplementedException();}
     public Collectible GetCollectible()
 {throw new System.NotImplementedException();}}
 
@@ -109,6 +120,8 @@ public class RuneShopItem : ShopItem
 {throw new System.NotImplementedException();}
     public override int GetPrice()
 {throw new System.NotImplementedException();}    
+    public override bool IsSameAs(ShopItem other)
+{throw new System.NotImplementedException();}
     public Sprite GetRuneIcon()
 {throw new System.NotImplementedException();}    
     public StatName GetStatName()
@@ -128,5 +141,7 @@ public class RelicShopItem : ShopItem
 {throw new System.NotImplementedException();}
     public override int GetPrice()
 {throw new System.NotImplementedException();}    
+    public override bool IsSameAs(ShopItem other)
+{throw new System.NotImplementedException();}
     public Sprite GetRelicIcon()
 {throw new System.NotImplementedException();}}

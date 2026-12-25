@@ -10,6 +10,8 @@ public class UiValueElement : UiElement
 
     private UiTextTarget _valueTarget;
 
+    public TextMeshProUGUI Value => _value;
+
     protected override void OnDestroy()
     {
         base.OnDestroy();

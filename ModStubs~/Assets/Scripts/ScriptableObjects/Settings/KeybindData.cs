@@ -25,10 +25,16 @@ public class KeybindData : ScriptableObject
     public string BindingOverrides;
 
     /// <summary>
-    /// Called when the bindings changed (loaded, rebound or reset), e.g. to update the texts displaying keys.
+    /// Called when the bindings changed (loaded, rebound or reset) or when the player switched between keyboard and gamepad,
+    /// e.g. to update the texts displaying keys.
     /// </summary>
     public static event Action OnBindingsChanged;
 
+    /// <summary>
+    /// Refreshes the texts displaying keys, the bindings being unchanged (e.g. the player switched to the gamepad).
+    /// </summary>
+    public static void NotifyDisplayChanged()
+{throw new System.NotImplementedException();}
     /// <summary>
     /// Loads the saved keybinds once, then applies them to <paramref name="actions"/> (previous overrides removed).
     /// </summary>

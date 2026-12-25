@@ -14,6 +14,16 @@ public class PlayerInteractionController : PlayerBehaviour
     public bool HasPickup =>throw null;
 
     /// <summary>
+    /// True while the reroll key acts on the weapon in reach.
+    /// </summary>
+    public bool CanReroll =>throw null;
+
+    /// <summary>
+    /// True while the buy key acts on an item of the shop.
+    /// </summary>
+    public bool CanBuy =>throw null;
+
+    /// <summary>
     /// Forgets the object in reach (the player became a ghost).
     /// </summary>
     public void ClearPickup()

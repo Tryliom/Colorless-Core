@@ -29,6 +29,7 @@ public class EffectsSettings
 	public BurnEffectSettings BurnEffectSettings ;
 	public CosmicRadiationEffectSettings CosmicRadiationEffectSettings ;
 	public DecayEffectSettings DecayEffectSettings ;
+	public DelayedSlashEffectSettings DelayedSlashEffectSettings ;
 	public FireStormEffectSettings FireStormEffectSettings ;
 	public FrostBurnEffectSettings FrostBurnEffectSettings ;
 	public HauntedEffectSettings HauntedEffectSettings ;

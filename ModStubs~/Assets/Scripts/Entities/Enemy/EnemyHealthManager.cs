@@ -74,8 +74,30 @@ public class SourceOrigin
     public readonly bool FromWeapon;
     public readonly WeaponId? SourceWeaponName;
     public readonly EntityId SourceId;
-    
+
+    /// <summary>
+    /// Source credited for the damage (see <see cref="DamageLedger"/>).
+    /// </summary>
+    public readonly DamageSourceKey Source;
+    /// <summary>
+    /// Weapon at the origin of an attack credited to something else (relic copying the attack...), or summon credited to what summoned it.
+    /// </summary>
+    public readonly DamageSourceKey SourceDetail;
+    /// <summary>
+    /// Damage information of the projectile, aoe or ray, null for other origins.
+    /// </summary>
+    public readonly AttackDamageInfo Attack;
+    /// <summary>
+    /// Ally or enemy which shot the projectile, aoe or ray.
+    /// </summary>
+    public readonly EnemyComponents Shooter;
+
     public SourceOrigin()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Final stats of the projectile, aoe or ray, null for other origins.
+    /// </summary>
+    public StatsData GetAttackStats()
 {throw new System.NotImplementedException();}    
     public SourceOrigin(Aoe aoe)
 {throw new System.NotImplementedException();}    
@@ -132,7 +154,9 @@ public class Damage
     public bool IsCritical;
     public bool IgnoreArmor;
     // True if the damage can become critical, false if it cannot like an effect damage
-    public bool CanCrit;
+    public bool CanCrit ;
+    // True if the amount already includes the bonuses per damage type of the player
+    public bool IgnoreTypeBonuses;
     public bool TakeDamage ;
     public readonly bool IsDisplayed;
     public readonly bool FullDamage;
@@ -142,12 +166,47 @@ public class Damage
     public float FinalAmount;
     public float FinalAmountToHealth;
     public float FinalAmountToArmor;
-    
+
+    /// <summary>
+    /// Source credited for the damage instead of the one of <see cref="Origin"/>, for damage whose origin is left unknown.
+    /// </summary>
+    public DamageSourceKey Source { get; private set; }
+
+    /// <summary>
+    /// Bonuses added to this hit by other sources, null if none.
+    /// </summary>
+    public List<DamageBonusCredit> BonusCredits { get; private set; }
+
+    /// <summary>
+    /// Credits <paramref name="source"/> for the damage, without giving an origin to it (which allows dodges, hit flashes...).
+    /// </summary>
+    public Damage WithSource(DamageSourceKey source)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Adds a percentage of damage given by <paramref name="source"/>.
+    /// </summary>
+    public void AddBonusPercentage(float percentage, DamageSourceKey source)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Adds a flat damage given by <paramref name="source"/>.
+    /// </summary>
+    public void AddBonusFlat(float flat, DamageSourceKey source)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Adds a percentage of damage to the health only, given by <paramref name="source"/>.
+    /// </summary>
+    public void AddBonusPercentageToHealth(float percentage, DamageSourceKey source)
+{throw new System.NotImplementedException();}    
     public bool IsElemental()
 {throw new System.NotImplementedException();}
     public Damage MakeIgnoreArmor()
 {throw new System.NotImplementedException();}    
     public Damage MakeCannotCrit()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// The bonuses per damage type of the player are not added (e.g. damage stored from hits which already had them).
+    /// </summary>
+    public Damage MakeIgnoreTypeBonuses()
 {throw new System.NotImplementedException();}}
 
 internal class EnemyContactCooldown
@@ -196,6 +255,11 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void RepairArmor(float amount)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Tints the enemy in white (0 to 1) with its hit flash, which keeps the priority while it is played.
+    /// </summary>
+    public void SetWhiteFlash(float intensity)
+{throw new System.NotImplementedException();}
     public void SetHealthRatio(float healthRatio)
 {throw new System.NotImplementedException();}    
     public void SetArmorRatio(float armorRatio)

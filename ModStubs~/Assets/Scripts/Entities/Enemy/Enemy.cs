@@ -24,7 +24,25 @@ public class Enemy : MonoBehaviour, IPoolable
 
     public void Init()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Plays the transformation animation in loop (Transformation.anim), at <paramref name="speed"/> times its normal speed.
+    /// Called at each frame of the transformation, until <see cref="StopTransforming"/>.
+    /// </summary>
+    public void SetTransforming(float speed)
+{throw new System.NotImplementedException();}
+    public void StopTransforming()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// White tint of the transformation animation (0 to 1), given by its clip.
+    /// </summary>
+    public void SetTransformationWhite(float white)
+{throw new System.NotImplementedException();}
     public void StopKnockback()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Stuns the enemy unless it is already stunned for longer (e.g. grabbed by a player).
+    /// </summary>
+    public void StunAtLeast(float duration)
 {throw new System.NotImplementedException();}
     public void SetStunned(float duration)
 {throw new System.NotImplementedException();}

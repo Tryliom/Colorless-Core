@@ -19,7 +19,10 @@ public enum ActionType
     Stun,
     Custom, 
     ChargeFx,
-    ApplyEffect
+    ApplyEffect,
+    Transformation,
+    SpawnRay,
+    Dash
 }
 
 // Where the action is targeted
@@ -177,6 +180,15 @@ public class Pattern
     // Position and velocity of the targeted entity, used by predictive patterns
     protected Vector3 TargetEntityPosition =>throw null;
     protected Vector2 TargetEntityVelocity =>throw null;
+    // False when no entity matched the target type and its search types the last time the target was picked
+    protected bool HasValidTarget =>throw null;
+    // False when there is nothing to aim at: no target, or the enemy itself
+    protected bool HasAimTarget =>throw null;
+    
+    /// <summary>
+    /// Returned by the duration estimations when the duration cannot be known in advance (e.g. a rush lasts until a wall is hit).
+    /// </summary>
+    public const float UnknownDuration = -1f;
 
     public Vector3 ActualTarget =>throw null; 
     
@@ -184,6 +196,40 @@ public class Pattern
     public void Setup(RunData runData, EnemyComponents self, Action<bool> toNextPattern)
 {throw new System.NotImplementedException();}
     public void MarkAsParallel()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Duration setting of the patterns lasting a given time, null for the others.
+    /// </summary>
+    protected virtual NumberRange TimedRange =>throw null;
+
+    /// <summary>
+    /// True when the pattern lasts a given time, which can be replaced by <see cref="SetDurationOverride"/>.
+    /// </summary>
+    public bool IsTimed =>throw null;
+
+    /// <summary>
+    /// False when the duration of the pattern cannot be estimated before its end.
+    /// </summary>
+    public virtual bool HasKnownDuration =>throw null;
+
+    /// <summary>
+    /// Estimated duration of a pattern which is not timed (time needed to trigger all its actions).
+    /// </summary>
+    protected virtual float EstimateDuration() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Forces the duration of the next executions of a timed pattern, <see cref="UnknownDuration"/> to use its own duration again.
+    /// </summary>
+    public void SetDurationOverride(float duration)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Duration of the next execution of the pattern: a random duration is drawn now and kept for it.
+    /// </summary>
+    public float PlanDuration()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Duration to use for the execution being set up, for the timed patterns.
+    /// </summary>
+    protected float TakeDuration()
 {throw new System.NotImplementedException();}
     // Init the pattern when it's used, returns false if its conditions are not met
     public bool Init()
@@ -197,6 +243,24 @@ public class Pattern
     // True when a running parallel pattern (at any depth) is a Walk or a Rush
     public bool HasMovingParallel()
 {throw new System.NotImplementedException();}
+    // True when a running parallel pattern (at any depth) passes over the holes
+    public bool HasParallelCrossingHoles()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True while the pattern moves the enemy, which is slowed down until it stops otherwise.
+    /// </summary>
+    public virtual bool IsMoving =>throw null;
+
+    /// <summary>
+    /// True while the enemy hurts the players it touches.
+    /// </summary>
+    public virtual bool DealsContactDamage =>throw null;
+
+    /// <summary>
+    /// True while the enemy can be over a hole without falling in it.
+    /// </summary>
+    public virtual bool IsCrossingHoles =>throw null;
+
     // Interrupts the pattern and its parallel patterns
     public void Interrupt()
 {throw new System.NotImplementedException();}    
@@ -219,6 +283,11 @@ public class Pattern
     public virtual void UpdateStrategy()
 {throw new System.NotImplementedException();}
     public virtual void FixedUpdate() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Walks toward a position (or away from it) around the walls and the holes, must be called in a fixed update.
+    /// </summary>
+    protected void WalkToward(Vector3 targetPosition, bool flees, float speed)
+{throw new System.NotImplementedException();}
     protected virtual Vector3 PredictFutureTargetPosition()
 {throw new System.NotImplementedException();}    
     public virtual void CollideWithPlayer() {throw new System.NotImplementedException();}    
@@ -228,6 +297,17 @@ public class Pattern
     public virtual void StartShooting() {throw new System.NotImplementedException();}
     // Animation speed used by this pattern, including the attack speed. Used to time the actions of a parallel pattern.
     public virtual float GetCurrentAnimationSpeed()
+{throw new System.NotImplementedException();}
+    // Time of the action in the animations of the enemies (Shoot, Summon and Explode clips), at a speed of 1
+    protected const float ShootActionTime = 10f / 12f;
+    protected const float SummonActionTime = 11f / 12f;
+    protected const float ExplodeActionTime = 11f / 12f;
+
+    /// <summary>
+    /// Time needed to trigger <paramref name="actions"/> actions of a looping animation of 1 second, whose action is at <paramref name="actionTime"/>.
+    /// In parallel, the action is triggered at the end of each interval instead.
+    /// </summary>
+    protected float GetActionsDuration(int actions, float speed, float actionTime)
 {throw new System.NotImplementedException();}
     // Time between two actions, based on a base animation of 1 second
     public float GetActionInterval()
@@ -241,6 +321,15 @@ public class Pattern
     /// Plays its end here (e.g. the wall hit of a rush), called before <see cref="Interrupt"/>.
     /// </summary>
     public virtual void OnReplacedByNetwork() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: the host played this pattern until its end, but its last action (on an animation event) was not reached here yet.
+    /// </summary>
+    public virtual bool HasMissingNetworkAction =>throw null;
+
+    /// <summary>
+    /// Online guest: aim locked by the host for this pattern. Returns false if the pattern has no aim or is not running.
+    /// </summary>
+    public virtual bool ApplyNetworkAim(float angle, PlayerComponents target) {throw new System.NotImplementedException();}
     protected void GoToNextPattern()
 {throw new System.NotImplementedException();}
     public void FaceTarget()

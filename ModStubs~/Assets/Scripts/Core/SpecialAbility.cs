@@ -86,6 +86,17 @@ public class SpecialAbility : MonoBehaviour
     /// True when the ability can be used: a charge is ready, or it is in use (pressing again is handled by the ability).
     /// </summary>
     public bool IsReady =>throw null;
+
+    /// <summary>
+    /// False when using the ability now would do nothing (ex: no enemy to affect), whatever its charges. Checked every frame by the cursor.
+    /// </summary>
+    public virtual bool IsUsable =>throw null;
+
+    /// <summary>
+    /// How the ability is aimed with a gamepad.
+    /// </summary>
+    public virtual GamepadAimMode GamepadAimMode =>throw null;
+
     public float InUseTime =>throw null;
     public float MaxUseTime =>throw null;
     public SpriteRenderer SpriteRenderer =>throw null;

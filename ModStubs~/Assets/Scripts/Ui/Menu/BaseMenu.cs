@@ -16,6 +16,11 @@ public class BaseMenu : MonoBehaviour
 	protected bool IsDisplayed { get; private set; }
 
 	public bool IsOpen =>throw null;
+
+	/// <summary>
+	/// True while no other menu is open above this one.
+	/// </summary>
+	protected bool IsOnTop =>throw null;
 	
 	protected virtual void OnUpdate() {throw new System.NotImplementedException();}
 	/// <summary>

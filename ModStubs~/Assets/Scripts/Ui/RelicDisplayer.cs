@@ -33,8 +33,15 @@ public class SpritePerRarity : UnitySerializedDictionary<Rarity, RaritySprites> 
 
 public class RelicDisplayer : MonoBehaviour
 {
+    public Relic Relic =>throw null;
     public Action<Relic> OnClick;
-    
+
+    /// <summary>
+    /// The card leaves its menu: it flies to <paramref name="screenPosition"/> (UI position) while turning on itself, with a pause between two turns,
+    /// showing its back then its front at each turn, and is destroyed at the end.
+    /// </summary>
+    public void FlyTo(Vector3 screenPosition)
+{throw new System.NotImplementedException();}    
 	public void SkipAnimation()
 {throw new System.NotImplementedException();}	
     public void Setup(Relic relic, bool upgradeRelic = false)

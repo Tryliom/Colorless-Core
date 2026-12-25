@@ -4,12 +4,31 @@ using TryliomUtility;
 using UnityEngine;
 
 /**
- * Manages the aura for boss enemies, used to set their aura color and manage the interaction with color impact.
- * Manage the current color impact, color and everything related to the color.
+ * Manages the aura of the enemies.
+ * Bosses: sets their aura color and manages the interaction with color impact (current color impact, color of the room...).
+ * Other enemies with a specific color: only emits this color around them, following the color impact of the room.
+ * The color of every enemy fades with its health.
  */
 public class EnemyAuraManager : MonoBehaviour, IPoolable
 {
 
+	/// <summary>
+	/// Enables the aura of the enemies having a specific color (disabled in their prefab), the one of the bosses is always enabled.
+	/// Called each time the enemy spawns or becomes an ally.
+	/// </summary>
+	public void RefreshActivation()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Seconds before the aura comes back after a color wipe, 0 when it is not wiped.
+	/// </summary>
+	public float WipeTimeLeft =>throw null;
+
+	/// <summary>
+	/// Color wipe of the room: stuns the enemy and removes its aura, both for a random time.
+	/// </summary>
+	/// <returns>The time before its aura comes back</returns>
+	public float Wipe()
+{throw new System.NotImplementedException();}
 	public void OnAwake() {throw new System.NotImplementedException();}
 	public void OnStart()
 {throw new System.NotImplementedException();}

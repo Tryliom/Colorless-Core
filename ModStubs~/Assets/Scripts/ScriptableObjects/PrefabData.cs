@@ -19,6 +19,8 @@ public class PrefabData : ScriptableObject
 	
 	public Material DefaultSpriteMaterial;
 	public Material OcclusionMaterial;
+	[Tooltip("Displays the weapon sprites in grayscale in the UI, tinted by their infused colors")]
+	public Material WeaponUiMaterial;
 	
 	
 	public Ray GetRayPrefab(RayId type)

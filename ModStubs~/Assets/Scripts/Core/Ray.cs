@@ -125,6 +125,21 @@ public class Ray : MonoBehaviour, IPoolable
     [SerializeField,HideIf(nameof(_disableBend)),Tooltip("Snaps the bend offset to the pixels of the sprite (pixel art)")]
     private bool _bendPixelSnap = true;
 
+    [Title("Power (visual only)")]
+    [SerializeField,Tooltip("Width multiplier at the shot, going back to 1 during the burst (1 = no burst)")]
+    private float _burstWidth = 1f;
+    [SerializeField,Tooltip("Emissive multiplier at the shot, going back to 1 during the burst (1 = no flash)")]
+    private float _burstEmissive = 1f;
+    [SerializeField] private float _burstDuration = 0.3f;
+    [SerializeField,Range(0f, 0.5f),Tooltip("How much the width of the whole ray pulses")]
+    private float _pulseAmplitude;
+    [SerializeField,Tooltip("Pulses per second")]
+    private float _pulseSpeed = 3f;
+    [SerializeField,Tooltip("Embers leaving the ray, per second and per meter, using the cloud color")]
+    private float _emberRate;
+    [SerializeField,Tooltip("Orb shown behind an enemy while it charges and shoots this ray")]
+    private RayOrb _orbPrefab;
+
     [Title("Particles Properties")]
     [SerializeField] private bool _spawnClouds;
     [SerializeField] private Color _cloudColor;
@@ -144,6 +159,9 @@ public class Ray : MonoBehaviour, IPoolable
     // Inspector
     private bool HasDamageTypeAnEffect => _damageType != DamageType.Typeless && _damageType != DamageType.Normal && _damageType != DamageType.Soul;
 
+    /// <summary>Orb of the enemies shooting this ray, null when it has none.</summary>
+    public RayOrb OrbPrefab =>throw null;
+
     // Current damage type
     private DamageType _currentDamageType;
     private float _currentChanceToApplyEffect;
@@ -154,6 +172,15 @@ public class Ray : MonoBehaviour, IPoolable
     /// </summary>
     public PlayerContext Owner =>throw null;
 
+    /// <summary>
+    /// Source and bonuses used to credit the damage (see <see cref="DamageAttribution"/>).
+    /// </summary>
+    public AttackDamageInfo DamageInfo { get; } 
+    /// <summary>
+    /// Source credited for the damage: the one set explicitly, the weapon or the ally shooting it.
+    /// </summary>
+    public DamageSourceKey GetDamageSource()
+{throw new System.NotImplementedException();}
     public void SetOwner(PlayerContext owner)
 {throw new System.NotImplementedException();}    
     // Fires when this ray gets deactivated to return it to the pool. Cleared in Reset() to avoid stale subscriptions.
@@ -216,11 +243,48 @@ public class Ray : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void SetAttachedObjectRotation(float attachedObjectRotation)
 {throw new System.NotImplementedException();}    
+    /// <summary>Distance between the attached object (with its offset) and the start of the ray, along its direction.</summary>
+    public void SetAttachedDistance(float distance)
+{throw new System.NotImplementedException();}
+    /// <summary>Thickness of the ray (sprites and hitbox), relative to its prefab.</summary>
+    public void SetWidthMultiplier(float widthMultiplier)
+{throw new System.NotImplementedException();}
+    /// <summary>World thickness of the hitbox for a width multiplier, can be called on the prefab.</summary>
+    public float GetWorldWidth(float widthMultiplier)
+{throw new System.NotImplementedException();}
+    /// <summary>World scale of the ray for a width multiplier, can be called on the prefab.</summary>
+    public float GetWorldScale(float widthMultiplier)
+{throw new System.NotImplementedException();}
+    /// <summary>Stats of the prefab, can be called on the prefab.</summary>
+    public StatsData GetBaseStats()
+{throw new System.NotImplementedException();}
+    /// <summary>Makes a Grow ray end after its max lifetime, it normally lives until <see cref="EndRay"/> is called.</summary>
+    public void ExpireAfterLifetime()
+{throw new System.NotImplementedException();}
+    /// <summary>Ends the ray as soon as its shooter dies or falls, or when the end of its link is lost.</summary>
+    public void EndWithShooter()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Turns the ray toward <paramref name="target"/> (plus an angle, to keep the spread of several rays) at <paramref name="speed"/>
+    /// degrees per second. Without target, it turns around (negative speed = clockwise).
+    /// </summary>
+    /// <param name="speedCurve">Multiplier of the speed over the lifetime of the ray (0 to 1), negative to turn the other way.</param>
+    public void SetRotation(Transform target, float speed, float angleOffset = 0f, AnimationCurve speedCurve = null)
+{throw new System.NotImplementedException();}
+    /// <summary>Changes the target of the rotation set by <see cref="SetRotation"/>.</summary>
+    public void SetRotationTarget(Transform target)
+{throw new System.NotImplementedException();}
+    /// <summary>Adds an angle to the current direction of the ray.</summary>
+    public void Rotate(float angle)
+{throw new System.NotImplementedException();}
     public void SetGrowSpeed(float growSpeed)
 {throw new System.NotImplementedException();}    
     /// <summary>Enables or disables the start and end cap sprites/animations of this ray at runtime.</summary>
     public void SetDisableStartEnd(bool disableStartEnd)
 {throw new System.NotImplementedException();}    
+    /// <summary>True while the ray fades out.</summary>
+    public bool IsEnding =>throw null;
+
     public void EndRay()
 {throw new System.NotImplementedException();}    
     public void DefineAsPlayerProjectile()
@@ -299,6 +363,9 @@ public class Ray : MonoBehaviour, IPoolable
     public List<RayOnHit> GetDefaultRayTriggerOnHit()
 {throw new System.NotImplementedException();}    
     public void Link(GameObject start, GameObject end)
+{throw new System.NotImplementedException();}
+    /// <summary>Links an object to a fixed position.</summary>
+    public void Link(GameObject start, Vector3 end)
 {throw new System.NotImplementedException();}    
     public DamageType GetDefaultDamageType()
 {throw new System.NotImplementedException();}    

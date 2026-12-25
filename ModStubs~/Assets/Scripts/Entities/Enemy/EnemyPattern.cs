@@ -68,15 +68,28 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     public int PatternSequence =>throw null;
 
     /// <summary>
+    /// Online guest: keys (<see cref="NetworkPatternKey"/>) of the patterns played here until their end since the last time the same one
+    /// was played as the host (see <see cref="NetworkEnemies"/>).
+    /// </summary>
+    public HashSet<int> CompletedPatternKeys { get; } 
+    /// <summary>
     /// Pattern currently played, the same on every machine: no target patterns flag, index of the combined pattern and index
     /// of the pattern in it. -1 when no pattern is played.
     /// </summary>
     public int NetworkPatternKey =>throw null;
     
     [HideInInspector] public bool IsControlledByPlayer;
+    /// <summary>
+    /// What controls the enemy (ability of a player), credited for the damage of its collisions. Unknown when it is not controlled.
+    /// </summary>
+    public DamageSourceKey ControlSource { get; private set; }
     public bool WasSummonedByWeapon { private set; get; }
     public WeaponId SummonedByWeaponName { private set; get; }
     public Weapon SummonedByWeapon { private set; get; }
+    /// <summary>
+    /// Relic or weapon which summoned this ally, credited for its damage. Unknown for the other entities.
+    /// </summary>
+    public DamageSourceKey SummonSource { get; private set; }
 
     /**
      * Validates the last target picked by a pattern, called once the pattern is really executed.
@@ -84,23 +97,41 @@ public class EnemyPattern : MonoBehaviour, IPoolable
      */
     public void CommitLastTarget(TargetType targetType)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True while a pattern (ex: a dash) makes the enemy pass over the holes without falling.
+    /// </summary>
+    public bool IsCrossingHoles =>throw null;
+
     public void ReleaseControl()
 {throw new System.NotImplementedException();}
-    public void TakeControl()
+    public void TakeControl(DamageSourceKey source)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Online guest: plays the pattern played by the host (<see cref="NetworkPatternKey"/> received from it), interrupting the current one.
+    /// With <paramref name="endedByHost"/>, the current pattern was played by the host too until its end: its last action is done
+    /// before when it was about to be (the network delay is the same for the start of both patterns, the action would often be lost).
+    /// Returns false when the pattern cannot be played now (e.g. stunned enemy).
     /// </summary>
-    public void ApplyNetworkPattern(int key)
+    public bool ApplyNetworkPattern(int key, bool endedByHost = false)
 {throw new System.NotImplementedException();}
     public void StartShooting()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// True when the current patterns are the last ones, executed instantly before the enemy is removed.
+    /// </summary>
+    public bool WillDie =>throw null;
+
     public void SetWillDie()
 {throw new System.NotImplementedException();}    
     /// <summary>
     /// Online guest: moves the teleport being prepared to the target of the host. Returns false if no teleport is prepared.
     /// </summary>
     public bool ApplyNetworkTeleportTarget(Vector3 target)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Online guest: aim locked by the host for the pattern <paramref name="patternKey"/>. Returns false if it is not played here yet.
+    /// </summary>
+    public bool ApplyNetworkAim(int patternKey, float angle, PlayerComponents target)
 {throw new System.NotImplementedException();}
     public void SetExecuteNextPatterns()
 {throw new System.NotImplementedException();}
@@ -140,6 +171,11 @@ public class EnemyPattern : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public void AddSummonedEnemy(EnemyComponents enemy)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// <paramref name="enemy"/> was transformed into <paramref name="newEnemy"/>: it still counts as one of the summons of this enemy.
+    /// </summary>
+    public void ReplaceSummonedEnemy(EnemyComponents enemy, EnemyComponents newEnemy)
+{throw new System.NotImplementedException();}
     public void OnAwake() {throw new System.NotImplementedException();}
     public void OnStart()
 {throw new System.NotImplementedException();}
@@ -147,6 +183,8 @@ public class EnemyPattern : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public List<EnemyComponents> GetSummonedEnemies()
 {throw new System.NotImplementedException();}    
+    public void SetSummonSource(DamageSourceKey source)
+{throw new System.NotImplementedException();}
     public void SetSummonedByWeapon(Weapon weapon)
 {throw new System.NotImplementedException();}    
     public Weapon GetWeaponThatSummoned()

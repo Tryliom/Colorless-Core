@@ -61,6 +61,8 @@ public class IllOmenEffect : Effect
 
     protected override void OnAttachToGameObject(SourceOrigin origin)
 {throw new System.NotImplementedException();}
+    protected override void OnTransferred()
+{throw new System.NotImplementedException();}
     protected override void OnExpire()
 {throw new System.NotImplementedException();}
     protected override void OnUpdate(float deltaTime)

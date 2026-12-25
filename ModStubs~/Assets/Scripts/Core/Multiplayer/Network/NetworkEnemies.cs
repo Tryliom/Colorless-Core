@@ -39,6 +39,7 @@ public class NetworkEnemies : MonoBehaviour
 		public int HostPatternKey ;
 		public int HostPatternSequence;
 		public int AppliedPatternSequence ;
+		public int AppliedPatternKey ;
 		public float PatternMismatchTime;
 		// Guest: the host plays the attack animation of the enemy, time this guest plays it while the host does not
 		public bool HostAttackAnimation;
@@ -46,6 +47,11 @@ public class NetworkEnemies : MonoBehaviour
 		// Guest: target of the last teleport started by the host, for a teleport started here a bit later
 		public Vector3 TeleportTarget;
 		public float TeleportTargetTime ;
+		// Guest: last aim locked by the host, for a pattern started here a bit later
+		public int AimPatternKey ;
+		public float AimAngle;
+		public string AimPlayerId;
+		public float AimTime ;
 	}
 
 	/// <summary>
@@ -89,6 +95,17 @@ public class NetworkEnemies : MonoBehaviour
 	public static bool IsHost =>throw null;
 	public static bool IsClient =>throw null;
 
+	/// <summary>
+	/// Host: the pattern played by <paramref name="enemy"/> locked its aim, the guests attack in the same direction and toward the same
+	/// player (they could aim at another one, or at the late position of this one). Does nothing elsewhere.
+	/// </summary>
+	public static void SendAim(EnemyComponents enemy, float angle, PlayerComponents target)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Guest: aim of the host received before its pattern started here. Returns false if there is none.
+	/// </summary>
+	public static bool TryTakeAim(EnemyComponents enemy, out float angle, out PlayerComponents target)
+{throw new System.NotImplementedException();}
 	/// <summary>
 	/// Teleport pattern starting on <paramref name="enemy"/>: the host sends its target, a guest takes the one received from the host
 	/// (its own AI may pick another place, e.g. around another player). Returns the target to use.

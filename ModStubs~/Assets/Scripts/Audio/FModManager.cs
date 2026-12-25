@@ -147,6 +147,12 @@ public class FModManager : MonoBehaviour
 	 */
 	public Sound Play(SoundEnum sound, GameObject owner, Vector3 position = default)
 {throw new System.NotImplementedException();}
+	/// <summary>
+	/// Muffles the music, as heard from another room (0 = normal, 1 = fully muffled). Called every frame while it is muffled:
+	/// the filter follows the music when it changes.
+	/// </summary>
+	public void SetMusicMuffling(float amount)
+{throw new System.NotImplementedException();}
 	public void Pause(float delay = 0.5f)
 {throw new System.NotImplementedException();}
 	public void Resume(float delay = 0.5f)

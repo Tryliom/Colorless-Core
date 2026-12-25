@@ -21,6 +21,11 @@ public class EffectOnHit
     public float Value;
     public float Duration;
 
+    /// <summary>
+    /// Source credited for the effect (relic adding it to the attacks), the source of the attack when not set.
+    /// </summary>
+    [NonSerialized] public DamageSourceKey Source;
+
 }
 
 public enum OnHitSource
@@ -108,9 +113,9 @@ public class RayOnHit
  */
 public static class OnHitUtility
 {
-    public static void CheckAoeOnHit(RunData runData, StatsData additionalStats, List<AoeOnHit> aoeOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, GameEvent<Aoe> onCreateAoe = null, bool playerTeam = true, WeaponId fromWeapon = default, Transform source = null, EnemyComponents shooter = null, PlayerContext owner = null)
+    public static void CheckAoeOnHit(RunData runData, StatsData additionalStats, List<AoeOnHit> aoeOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, GameEvent<Aoe> onCreateAoe = null, bool playerTeam = true, WeaponId fromWeapon = default, Transform source = null, EnemyComponents shooter = null, PlayerContext owner = null, DamageSourceKey damageSource = default, AttackDamageInfo parentInfo = null)
 {throw new System.NotImplementedException();}
-    public static void CheckProjectileOnHit(RunData runData, StatsData additionalStats, List<ProjectileOnHit> projectileOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null)
+    public static void CheckProjectileOnHit(RunData runData, StatsData additionalStats, List<ProjectileOnHit> projectileOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null, DamageSourceKey damageSource = default, AttackDamageInfo parentInfo = null)
 {throw new System.NotImplementedException();}
-    public static void CheckRayOnHit(RunData runData, StatsData additionalStats, List<RayOnHit> rayOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null)
+    public static void CheckRayOnHit(RunData runData, StatsData additionalStats, List<RayOnHit> rayOnHits, Vector3 position, float baseDamage, OnHitSource onHitSource, bool playerTeam = true, WeaponId fromWeapon = default, PlayerContext owner = null, DamageSourceKey damageSource = default, AttackDamageInfo parentInfo = null)
 {throw new System.NotImplementedException();}}

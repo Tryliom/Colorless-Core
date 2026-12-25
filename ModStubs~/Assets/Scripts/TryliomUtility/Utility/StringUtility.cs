@@ -32,11 +32,14 @@ namespace TryliomUtility
         // The resolver returns a boxed float, a string, or null.
         private static readonly Dictionary<(Type, string, string), Func<object, int, object>> ResolverCache = new ();
 
+        // Number of members crossed at most to reach a variable
+        private const int MaxChainDepth = 5;
+
         /// <summary>
         /// Replace any variable in string surrounded by &lt;&gt; from the class input, using reflection.
         /// The member access path for each variable is resolved once per type and cached to avoid repeated lookups.
         /// Search order:
-        /// 1. Priority members (fields/properties/methods passed via priorityMembers) are searched recursively first.
+        /// 1. Priority members (fields/properties/methods passed via priorityMembers) are searched first, with everything they contain.
         /// 2. Direct field or property by the exact variable name on T.
         /// 3. All IList fields/properties on T (excluding Unity/System base types), using indexInList and recursing into items.
         /// 4. Methods by name on T (no parameters).
@@ -243,7 +246,7 @@ namespace TryliomUtility
 
 				        if (elemType == null || IsSimpleType(elemType)) continue;
 
-				        var chain = BuildChain(elemType, variableName, flags, 0);
+				        var chain = BuildChain(elemType, variableName, flags);
 
 				        if (chain == null) continue;
 
@@ -260,7 +263,7 @@ namespace TryliomUtility
 			        }
 			        else
 			        {
-				        var chain = BuildChain(pmType, variableName, flags, 0);
+				        var chain = BuildChain(pmType, variableName, flags);
 
 				        if (chain == null) continue;
 
@@ -291,15 +294,8 @@ namespace TryliomUtility
 			        root => { try { return p.GetValue(root, null); } catch { return null; } });
 	        }
 
-	        // 4. IList fields/properties on type, walking hierarchy to include private base-class fields
-	        {
-		        var listResolver = BuildListMembersResolver(type, variableName, flags, searchFields: true)
-		                        ?? BuildListMembersResolver(type, variableName, flags, searchFields: false);
-
-		        if (listResolver != null) return listResolver;
-	        }
-
-	        // 5. Method by name — walk hierarchy
+	        // 4. Method by name — walk hierarchy. Before the lists: their search explores every type reachable from their elements,
+	        // which is slow when nothing is found.
 	        {
 		        var m = FindMethodInHierarchy(type, variableName, flags);
 
@@ -314,6 +310,14 @@ namespace TryliomUtility
 				        return result as string;
 			        };
 		        }
+	        }
+
+	        // 5. IList fields/properties on type, walking hierarchy to include private base-class fields
+	        {
+		        var listResolver = BuildListMembersResolver(type, variableName, flags, searchFields: true)
+		                        ?? BuildListMembersResolver(type, variableName, flags, searchFields: false);
+
+		        if (listResolver != null) return listResolver;
 	        }
 
 	        return null;
@@ -340,7 +344,7 @@ namespace TryliomUtility
 	        {
 		        // Last segment: resolve the actual value within the current type.
 		        // If a bracket index was given on the last segment, forward it as the fixed index.
-		        var chain = BuildChain(type, segmentName, flags, 0);
+		        var chain = BuildChain(type, segmentName, flags);
 
 		        if (chain == null) return null;
 
@@ -454,7 +458,7 @@ namespace TryliomUtility
 	        {
 		        var elemType = GetListElementType(memberType);
 		        var itemChain = elemType != null && !IsSimpleType(elemType)
-			        ? BuildChain(elemType, variableName, flags, 0)
+			        ? BuildChain(elemType, variableName, flags)
 			        : null;
 
 		        var cGet = getVal;
@@ -550,7 +554,7 @@ namespace TryliomUtility
 	        // Direct access to a named list field is handled in step 2 of BuildResolver, not here.
 	        if (IsSimpleType(elemType)) return null;
 
-	        var chain = BuildChain(elemType, variableName, flags, 0);
+	        var chain = BuildChain(elemType, variableName, flags);
 
 	        if (chain == null) return null;
 
@@ -575,114 +579,133 @@ namespace TryliomUtility
         }
 
         /// <summary>
-        /// Recursively builds a value extractor chain through a type's member tree, looking for memberName.
+        /// Type reachable from the root of a search, by <see cref="Member"/> of its parent.
+        /// </summary>
+        private class ChainNode
+        {
+	        public Type Type;
+	        public MemberInfo Member;
+	        public ChainNode Parent;
+        }
+
+        /// <summary>
+        /// Builds a value extractor through a type's member tree, looking for memberName level by level: the closest member always wins,
+        /// whatever the order of the fields. At the same level, the <see cref="StatsData"/> are searched last: they contain every stat
+        /// of the game, most of them unused, and would hide the real value (e.g. the critical chance of the shoot settings).
         /// Captures FieldInfo/PropertyInfo at build time — no runtime type discovery when the chain is invoked.
         /// Returns null if the member is not reachable within the depth limit.
         /// The returned object is a boxed float or a string.
         /// </summary>
-        private static Func<object, int, object> BuildChain(Type type, string memberName, BindingFlags flags, int depth)
+        private static Func<object, int, object> BuildChain(Type type, string memberName, BindingFlags flags)
         {
-	        if (depth > 5 || type == null || IsSimpleType(type)) return null;
+	        if (type == null || IsSimpleType(type)) return null;
 
-	        // Direct field by name — walk hierarchy to catch private base-class fields
+	        // The same types are reachable by a lot of paths: only explored from the closest one
+	        var visited = new HashSet<Type> { type };
+	        var level = new List<ChainNode> { new () { Type = type } };
+
+	        for (var depth = 0; depth <= MaxChainDepth && level.Count > 0; depth++)
 	        {
-		        var f = FindFieldInHierarchy(type, memberName, flags);
+		        var found = FindMemberInLevel(level, memberName, flags, false) ?? FindMemberInLevel(level, memberName, flags, true);
 
-		        if (f != null)
+		        if (found != null) return BuildMemberPathResolver(found);
+
+		        var nextLevel = new List<ChainNode>();
+
+		        foreach (var node in level)
 		        {
-			        return (obj, _) =>
-			        {
-				        var val = f.GetValue(obj);
-
-				        if (TryConvertToFloat(val, out var v)) return v;
-
-				        return val as string;
-			        };
-		        }
-	        }
-
-	        // Direct property by name — walk hierarchy
-	        {
-		        var p = FindPropertyInHierarchy(type, memberName, flags);
-
-		        if (p != null)
-		        {
-			        return (obj, _) =>
-			        {
-				        try
-				        {
-					        var val = p.GetValue(obj, null);
-
-					        if (TryConvertToFloat(val, out var v)) return v;
-
-					        return val as string;
-				        }
-				        catch { return null; }
-			        };
-		        }
-	        }
-
-	        // Recurse into non-simple fields — walk hierarchy with DeclaredOnly
-	        var currentType = type;
-
-	        while (currentType != null && !IsSimpleType(currentType))
-	        {
-		        foreach (var f in currentType.GetFields(flags | BindingFlags.DeclaredOnly))
-		        {
-			        if (IsSimpleType(f.FieldType)) continue;
-
-			        var sub = BuildChain(f.FieldType, memberName, flags, depth + 1);
-
-			        if (sub == null) continue;
-
-			        var cF = f;
-			        var cSub = sub;
-
-			        return (obj, idx) =>
-			        {
-				        var val = cF.GetValue(obj);
-
-				        return val == null ? null : cSub(val, idx);
-			        };
+			        AddChildren(node, nextLevel, visited, flags);
 		        }
 
-		        currentType = currentType.BaseType;
-	        }
-
-	        // Recurse into non-simple properties — walk hierarchy with DeclaredOnly
-	        currentType = type;
-
-	        while (currentType != null && !IsSimpleType(currentType))
-	        {
-		        foreach (var p in currentType.GetProperties(flags | BindingFlags.DeclaredOnly))
-		        {
-			        if (IsSimpleType(p.PropertyType)) continue;
-			        if (p.GetIndexParameters().Length > 0) continue;
-
-			        var sub = BuildChain(p.PropertyType, memberName, flags, depth + 1);
-
-			        if (sub == null) continue;
-
-			        var cP = p;
-			        var cSub = sub;
-
-			        return (obj, idx) =>
-			        {
-				        try
-				        {
-					        var val = cP.GetValue(obj, null);
-
-					        return val == null ? null : cSub(val, idx);
-				        }
-				        catch { return null; }
-			        };
-		        }
-
-		        currentType = currentType.BaseType;
+		        level = nextLevel;
 	        }
 
 	        return null;
         }
+
+        /// <summary>
+        /// Searches memberName in the types of a level, either only in the <see cref="StatsData"/> or only in the other types.
+        /// Returns a node of the member found, null otherwise.
+        /// </summary>
+        private static ChainNode FindMemberInLevel(List<ChainNode> level, string memberName, BindingFlags flags, bool inStatsData)
+        {
+	        foreach (var node in level)
+	        {
+		        if (typeof(StatsData).IsAssignableFrom(node.Type) != inStatsData) continue;
+
+		        var member = (MemberInfo) FindFieldInHierarchy(node.Type, memberName, flags) ?? FindPropertyInHierarchy(node.Type, memberName, flags);
+
+		        if (member != null) return new ChainNode { Member = member, Parent = node };
+	        }
+
+	        return null;
+        }
+
+        /// <summary>
+        /// Adds the types of the non-simple fields, then properties of a node, walking the hierarchy with DeclaredOnly.
+        /// </summary>
+        private static void AddChildren(ChainNode node, List<ChainNode> children, HashSet<Type> visited, BindingFlags flags)
+        {
+	        for (var current = node.Type; current != null && !IsSimpleType(current); current = current.BaseType)
+	        {
+		        foreach (var f in current.GetFields(flags | BindingFlags.DeclaredOnly))
+		        {
+			        if (!IsSimpleType(f.FieldType) && visited.Add(f.FieldType))
+			        {
+				        children.Add(new ChainNode { Type = f.FieldType, Member = f, Parent = node });
+			        }
+		        }
+	        }
+
+	        for (var current = node.Type; current != null && !IsSimpleType(current); current = current.BaseType)
+	        {
+		        foreach (var p in current.GetProperties(flags | BindingFlags.DeclaredOnly))
+		        {
+			        if (p.GetIndexParameters().Length == 0 && !IsSimpleType(p.PropertyType) && visited.Add(p.PropertyType))
+			        {
+				        children.Add(new ChainNode { Type = p.PropertyType, Member = p, Parent = node });
+			        }
+		        }
+	        }
+        }
+
+        /// <summary>
+        /// Builds the extractor reading each member from the root to the given node.
+        /// </summary>
+        private static Func<object, int, object> BuildMemberPathResolver(ChainNode node)
+        {
+	        var path = new List<MemberInfo>();
+
+	        for (var current = node; current.Member != null; current = current.Parent)
+	        {
+		        path.Insert(0, current.Member);
+	        }
+
+	        return (obj, _) =>
+	        {
+		        var value = obj;
+
+		        foreach (var member in path)
+		        {
+			        if (value == null) return null;
+
+			        if (member is FieldInfo field)
+			        {
+				        value = field.GetValue(value);
+			        }
+			        else
+			        {
+				        try { value = ((PropertyInfo) member).GetValue(value, null); }
+				        catch { return null; }
+			        }
+		        }
+
+		        if (TryConvertToFloat(value, out var number)) return number;
+
+		        return value as string;
+	        };
+        }
+
 
         /// <summary>
         /// Finds a field by name walking up the type hierarchy.

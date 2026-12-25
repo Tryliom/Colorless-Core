@@ -86,7 +86,11 @@ public class LocalizationData : ScriptableObject
     /// <summary>
     /// Returns whether the glossary entry exists and has a non-empty localized text.
     /// </summary>
-    public bool GlossaryHasText(string key) {throw new System.NotImplementedException();}    public bool RelicExists(string key) {throw new System.NotImplementedException();}
+    public bool GlossaryHasText(string key) {throw new System.NotImplementedException();}    /// <summary>
+    /// Name of an enemy or summon (ENTITY_X_NAME in the glossary table), else its id as a readable name.
+    /// </summary>
+    public string GetEntityName(EnemyId id)
+{throw new System.NotImplementedException();}    public bool RelicExists(string key) {throw new System.NotImplementedException();}
     /// <summary>
     /// Fills <paramref name="keys"/> with the keys of the glossary table starting with <paramref name="prefix"/>.
     /// </summary>

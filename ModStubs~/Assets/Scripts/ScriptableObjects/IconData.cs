@@ -23,7 +23,7 @@ public enum Icon
     Level, Experience, Ammo, CriticalGuarantee, FireStorm, PsionicCharge, IllOmen, Energy, EnergyMax, EnergyPerShot, Mana, ManaMax, ManaRegeneration, ManaCost,
     Ricochet,
     // 123 is another sprite of the icons sprite asset;
-    Haunted = 124, AbilityCharge,
+    Haunted = 124, AbilityCharge, DelayedSlash,
     // No icon
     PerfectTiming = -1, SummonWeapon = -2, ChargeWeapon = -3, EnergyWeapon = -4, ManaWeapon = -5, EnergizedAttack = -6, ManaOverload = -7, Recycle = -8, ReleaseCharge = -9,
 }

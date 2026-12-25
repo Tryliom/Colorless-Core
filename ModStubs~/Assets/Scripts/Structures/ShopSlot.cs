@@ -18,6 +18,12 @@ public class ShopSlotState
 
 public class ShopSlot : MonoBehaviour
 {
+
+    
+    /// <summary>
+    /// Item sold by the slot, null when it is empty.
+    /// </summary>
+    public ShopItem Item =>throw null;
     
     public void EmptySlot()
 {throw new System.NotImplementedException();}

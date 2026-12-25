@@ -35,8 +35,9 @@ public class ExplanationManager : MonoBehaviour
 	/// <paramref name="alwaysShowHint"/> is true (e.g. the attached window has a detailed description to toggle),
 	/// in which case the "more details" hint is still shown.
 	/// With <paramref name="canToggle"/> false, the explanations are always shown and the "more info" key does nothing (e.g. glossary).
+	/// <paramref name="extraWindow"/> is a window (localized name and description) shown before the explanations of the icons (e.g. damage of a relic).
 	/// </summary>
-	public void Display(RectTransform rectTransform, List<Icon> icons, bool forceLeft = false, bool forceRight = false, bool doNotMove = false, bool showExplanationsByDefault = false, bool alwaysShowHint = false, bool canToggle = true)
+	public void Display(RectTransform rectTransform, List<Icon> icons, bool forceLeft = false, bool forceRight = false, bool doNotMove = false, bool showExplanationsByDefault = false, bool alwaysShowHint = false, bool canToggle = true, (string, string)? extraWindow = null)
 {throw new System.NotImplementedException();}
 	/**
 	 * Display explanation windows at a static position, not attached to any RectTransform.

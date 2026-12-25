@@ -10,7 +10,8 @@ public enum PlayerDamageType
     /// <summary>
     /// Cost of the revive of another player: unblockable and undodgeable.
     /// </summary>
-    Revive
+    Revive,
+    Ray
 }
 
 public class PlayerDamage
@@ -19,12 +20,19 @@ public class PlayerDamage
     public bool TakeDamage ;
     public ProjectileId ProjectileId;
     public readonly AoeId AoeType;
+    public readonly RayId RayId;
     public Enemy Enemy;
-    
+    /// <summary>
+    /// Element of the attack or of the effect hitting the player.
+    /// </summary>
+    public DamageType DamageType ;
+
     public PlayerDamage(ProjectileId projectileId)
 {throw new System.NotImplementedException();}    
     public PlayerDamage(AoeId aoeType)
 {throw new System.NotImplementedException();}    
+    public PlayerDamage(RayId rayId)
+{throw new System.NotImplementedException();}
     public PlayerDamage(Enemy enemy)
 {throw new System.NotImplementedException();}    
     public PlayerDamage(PlayerDamageType playerDamageType)

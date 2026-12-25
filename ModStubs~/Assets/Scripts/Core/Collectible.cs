@@ -38,7 +38,12 @@ public class Collectible : GroundItem
 
     public void SetCollector(PlayerContext collector)
 {throw new System.NotImplementedException();}
-    public override CollectibleType GetCollectibleType() {throw new System.NotImplementedException();}    
+    public override CollectibleType GetCollectibleType() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True while flying to its collector.
+    /// </summary>
+    public bool IsMovingToPlayer =>throw null;
+    
     protected virtual void OnStart() {throw new System.NotImplementedException();}
     /// <summary>
     /// True for a collectible only the ghosts (dead players) of this machine attract and pick up.
@@ -62,7 +67,7 @@ public class Collectible : GroundItem
     public bool TryForcePickup()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// False if <paramref name="player"/> must never collect this collectible (e.g. a red heart for a character without red hearts).
+    /// False if <paramref name="player"/> has no use of this collectible (e.g. a red heart at full health): it neither attracts nor collects it.
     /// </summary>
     public virtual bool CanBeCollectedBy(PlayerContext player)
 {throw new System.NotImplementedException();}

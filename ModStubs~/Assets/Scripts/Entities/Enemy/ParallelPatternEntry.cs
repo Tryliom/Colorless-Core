@@ -31,21 +31,38 @@ public class ParallelPatternEntry
     [ShowIf(nameof(Mode), ParallelMode.Continuous)]
     [Tooltip("Distance travelled by the enemy between two triggers of the action. 0 = use the attack speed instead")]
     public float Distance;
+    [ShowIf(nameof(Mode), ParallelMode.Continuous)]
+    [Tooltip("The pattern lasts as long as the pattern(s) it runs on (total duration on a combined pattern), then stops. Replaces its own duration. " +
+             "If the duration of the host cannot be known in advance (e.g. Rush, endless loop), its own duration is used")]
+    public bool UseHostDuration;
+    [ShowIf(nameof(FollowsHostDuration)),Range(0.01f, 1f)]
+    [Tooltip("Part of the duration of the host. 1 = until its end, 0.5 = half of it")]
+    public float HostDurationRatio ;
     [SerializeReference]
     [InlineProperty]
     public Pattern Pattern;
+
+    private bool IsContinuous => Mode == ParallelMode.Continuous;
+
+    /// <summary>
+    /// True when the duration of the entry is relative to the duration of its host.
+    /// </summary>
+    public bool FollowsHostDuration => IsContinuous && UseHostDuration;
     
 
     public void Setup(RunData runData, EnemyComponents self)
 {throw new System.NotImplementedException();}
     /**
      * Starts the entry with its host. When the host is used instantly, only the one shot entries are executed.
+     * The duration of the host is negative when it is unknown.
      */
-    public void Begin(bool hostIsInstant)
+    public void Begin(bool hostIsInstant, float hostDuration)
 {throw new System.NotImplementedException();}
     public void Update(float hostTime, float deltaTime)
 {throw new System.NotImplementedException();}
     public bool IsMoving()
+{throw new System.NotImplementedException();}
+    public bool IsCrossingHoles()
 {throw new System.NotImplementedException();}
     public void FixedUpdate()
 {throw new System.NotImplementedException();}

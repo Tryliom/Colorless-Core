@@ -10,6 +10,11 @@ public static class ViewedPlayer
 {
 
 	/// <summary>
+	/// Recap shown by the end screen, null outside of it: its damage is shown instead of the current one of the viewed player.
+	/// </summary>
+	public static EndScreenRecap Recap { get; private set; }
+
+	/// <summary>
 	/// Invoked when another player is chosen.
 	/// </summary>
 	public static event Action OnChanged;
@@ -28,6 +33,11 @@ public static class ViewedPlayer
 	/// Views the local player again (e.g. when the pause menu is opened).
 	/// </summary>
 	public static void Reset()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Views the player of this Steam id, or the local one when it is not in the run, with the damage of <paramref name="recap"/> (end screen).
+	/// </summary>
+	public static void View(ulong steamId, EndScreenRecap recap = null)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Views the next (<paramref name="direction"/> 1) or previous (-1) player of the run.

@@ -20,6 +20,10 @@ public class GeneralData : ScriptableObject
     public bool ShowAllStats;
     [Tooltip("Triggers the mana overcharge attack automatically as soon as it is available, as if its key was pressed")]
     public bool AutoManaAttack;
+    [Tooltip("Gamepad: the aim is attracted by the enemies close to its direction")]
+    public bool AimAssist ;
+    [Tooltip("Gamepad: vibrates when the player is hit or stands in a danger circle")]
+    public bool GamepadVibration ;
     [Range(0f, 1f),Tooltip("Opacity of the projectiles, aoes and rays of the player")]
     public float OwnAttacksOpacity ;
     [Tooltip("Opacity of the own projectiles and aoes of one type, replacing Own Attacks Opacity for them")]

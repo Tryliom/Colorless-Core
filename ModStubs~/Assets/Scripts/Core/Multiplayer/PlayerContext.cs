@@ -66,6 +66,11 @@ public class PlayerContext
 	public readonly DamageDealtDictionary RemoteDamagePerType ;
 
 	/// <summary>
+	/// Damage per source of a player of another machine, sent by it (see <see cref="RunData.GetDamageLedger"/>).
+	/// </summary>
+	public readonly DamageLedger RemoteDamageLedger ;
+
+	/// <summary>
 	/// True while this player chooses a relic (relic selector open): the room cannot be left.
 	/// </summary>
 	public bool IsChoosingRelic
@@ -93,6 +98,27 @@ public class PlayerContext
 	/// </summary>
 	public Vector3 AimWorldPosition;
 
+	/// <summary>
+	/// True when this player aims with a stick: its controlled shots follow <see cref="StickAimDirection"/> instead of the aimed position.
+	/// </summary>
+	public bool SteersWithStick;
+
+	/// <summary>
+	/// Direction of the aim stick of this player, only used with <see cref="SteersWithStick"/>.
+	/// </summary>
+	public Vector2 StickAimDirection ;
+
+	/// <summary>
+	/// World position aimed by the ability of this player: with a gamepad, on (or behind) the enemy in the direction of the stick.
+	/// </summary>
+	public Vector3 AbilityAimPosition =>throw null;
+
+	/// <summary>
+	/// Position followed by a controlled shot at <paramref name="shotPosition"/>: the aimed one, or straight in the direction
+	/// of the stick from the shot (which would otherwise pass the aimed point, close to the player, and stop following it).
+	/// </summary>
+	public Vector3 GetControlledShotTarget(Vector3 shotPosition)
+{throw new System.NotImplementedException();}
 	/// <summary>
 	/// Cursor of this player: the mouse cursor of the scene for the local player, a clone following <see cref="AimWorldPosition"/> for the others.
 	/// </summary>

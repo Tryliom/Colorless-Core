@@ -8,6 +8,10 @@ using UnityEngine.InputSystem;
 public class PlayerInputController : MonoBehaviour
 {
     [NonSerialized] public Vector2 MoveValue;
+    /// <summary>
+    /// Direction of the aim stick of a gamepad, zero with a mouse (see <see cref="GamepadAim"/>).
+    /// </summary>
+    [NonSerialized] public Vector2 AimValue;
     [NonSerialized] public bool AttackValue;
     [NonSerialized] public bool SpecialAttackValue;
     [NonSerialized] public bool DashValue;
@@ -21,6 +25,10 @@ public class PlayerInputController : MonoBehaviour
 	/// True for one frame once the reroll key has been held for <see cref="HoldDuration"/>.
 	/// </summary>
 	[NonSerialized] public bool RerollValue;
+	/// <summary>
+	/// Reroll of the relics proposed by the relic selector.
+	/// </summary>
+	[NonSerialized] public bool RelicRerollValue;
     
     // Slots
 	[NonSerialized] public bool Slot1Value;
@@ -30,6 +38,10 @@ public class PlayerInputController : MonoBehaviour
 	[NonSerialized] public bool Slot5Value;
     
 	[NonSerialized] public bool RelicsInventoryValue;
+	/// <summary>
+	/// The chat button of the gamepad was held long enough (the keyboard opens the chat with Enter, see <see cref="MultiplayerChat"/>).
+	/// </summary>
+	[NonSerialized] public bool ChatValue;
 	[NonSerialized] public bool WeaponSwitchValue;
 	[NonSerialized] public bool EscapeValue;
 	[NonSerialized] public bool GlossaryValue;
@@ -41,6 +53,13 @@ public class PlayerInputController : MonoBehaviour
 	// Multiplayer: shares the collectible on the ground next to the player with the other players
 	[NonSerialized] public bool ShareValue;
 	[NonSerialized] public bool ActiveManaAttackValue;
+
+	// Gamepad only: lock of the aim and inventory (see GamepadAim and GamepadInventory)
+	[NonSerialized] public bool TargetLockValue;
+	[NonSerialized] public bool PreviousItemValue;
+	[NonSerialized] public bool NextItemValue;
+	[NonSerialized] public bool UseItemValue;
+	[NonSerialized] public bool InventoryModeValue;
 
 	[NonSerialized] public bool PressedAnyKey;
 
@@ -88,14 +107,31 @@ public class PlayerInputController : MonoBehaviour
 	    public float Progress =>throw null;
 
 	    /// <summary>
-	    /// Returns true on the frame the hold reaches <see cref="HoldDuration"/>; the key must be released before another one.
+	    /// Returns true on the frame the hold reaches <paramref name="duration"/>; the key must be released before another one.
 	    /// </summary>
-	    public bool Tick(bool held, float deltaTime)
+	    public bool Tick(bool held, float deltaTime, float duration = HoldDuration)
 {throw new System.NotImplementedException();}
 	    public void Reset()
 {throw new System.NotImplementedException();}    }
 
     public void OnPlayerMove(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerAim(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerTargetLock(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerPreviousItem(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerNextItem(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerUseItem(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnInventoryMode(InputValue context)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Acts as a press of the key of the bag slot <paramref name="index"/>.
+    /// </summary>
+    public void PressSlot(int index)
 {throw new System.NotImplementedException();}
     public void OnPlayerAttack(InputValue context)
 {throw new System.NotImplementedException();}    
@@ -122,6 +158,8 @@ public class PlayerInputController : MonoBehaviour
     public void OnEscape(InputValue context)
 {throw new System.NotImplementedException();}    
     public void OnPlayerBuy(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnRelicReroll(InputValue context)
 {throw new System.NotImplementedException();}
     public void OnGlossary(InputValue context)
 {throw new System.NotImplementedException();}

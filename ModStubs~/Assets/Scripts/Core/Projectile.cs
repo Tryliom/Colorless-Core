@@ -354,6 +354,11 @@ public class ConcentratedProjectileSettings
 {
 	[NumberRangeSettings(NumberType.Int, 1, 50, 1)]
     public NumberRange AmountRange = new NumberRange(5, NumberType.Int);
+    [Range(1, 5),Tooltip("Number of rows of projectiles spawned at once, each row has its own amount of projectiles")]
+    public int RowCount = 1;
+    [HideIf(nameof(RowCount), 1)]
+    [StepRange(0.1f, 2f, 0.05f),Tooltip("Speed multiplier applied for each row after the first one, to separate the rows")]
+    public float RowSpeedRatio = 0.6f;
     [Tooltip("If true, the spawned projectiles will inherit all settings from the source projectile before applying the override settings below")]
     public bool CopyFromSource = true;
     [Tooltip("Damage percentage of the source projectile to apply to the spawned projectiles, applied after the source projectile's damage modifiers")]
@@ -376,6 +381,15 @@ public class ConcentratedProjectileSettings
     /// <summary>Returns the direction of the projectile at the given index according to the split mode.</summary>
     public Vector2 GetDirection(int index, float count, Vector2 sourceDirection, float circleOffset)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Returns the direction of the projectile at the given index of a row. Each row is shifted by half a step, so its
+    /// projectiles fill the gaps of the previous one.
+    /// </summary>
+    public Vector2 GetRowDirection(int row, int index, float count, Vector2 sourceDirection, float circleOffset)
+{throw new System.NotImplementedException();}
+    /// <summary>Returns the speed multiplier of the projectiles of the given row.</summary>
+    public float GetRowSpeedRatio(int row)
+{throw new System.NotImplementedException();}
     /// <summary>Returns a copy of these settings.</summary>
     public ConcentratedProjectileSettings Clone()
     {
@@ -386,6 +400,8 @@ public class ConcentratedProjectileSettings
             RandomAngle = RandomAngle,
             TargetNearestEnemy = TargetNearestEnemy,
             AmountRange = new NumberRange(AmountRange.Min, AmountRange.Max, AmountRange.Type),
+            RowCount = RowCount,
+            RowSpeedRatio = RowSpeedRatio,
             CopyFromSource = CopyFromSource,
             DamagePercentage = DamagePercentage,
             Settings = Settings.Clone()
@@ -400,6 +416,11 @@ public class ProjectileOverTimeSettings
 	public NumberRange AmountRange = new (5, NumberType.Int);
 	[StepRange(0f, 2f, 0.05f),Tooltip("Time in seconds between each spawned projectile")]
 	public float SpawnInterval = 0.5f;
+	[StepRange(0f, 2f, 0.05f),Tooltip("Max random time in seconds added to each spawn interval")]
+	public float RandomSpawnInterval;
+	
+	/// <summary>Longest possible time between two spawns, also used by the descriptions.</summary>
+	public float MaxSpawnInterval =>throw null;
 	
 	[EnumTitle]
 	[Tooltip("Circle: projectiles are evenly distributed on 360 degrees. Spread: projectiles are fanned out around the direction of the source projectile")]
@@ -435,6 +456,7 @@ public class ProjectileOverTimeSettings
 		{
 			AmountRange = new NumberRange(AmountRange.Min, AmountRange.Max, AmountRange.Type),
 			SpawnInterval = SpawnInterval,
+			RandomSpawnInterval = RandomSpawnInterval,
 			SplitMode = SplitMode,
 			AnglePerProjectile = AnglePerProjectile,
 			RandomAngle = RandomAngle,
@@ -744,6 +766,15 @@ private string GetToolAssignmentSummary()
     /// </summary>
     public PlayerContext Owner =>throw null;
 
+    /// <summary>
+    /// Source and bonuses used to credit the damage (see <see cref="DamageAttribution"/>).
+    /// </summary>
+    public AttackDamageInfo DamageInfo { get; } 
+    /// <summary>
+    /// Source credited for the damage: the one set explicitly, the weapon or the ally shooting it.
+    /// </summary>
+    public DamageSourceKey GetDamageSource()
+{throw new System.NotImplementedException();}
     public void SetOwner(PlayerContext owner)
 {throw new System.NotImplementedException();}
     private void AssignMaterial()
@@ -950,6 +981,12 @@ private string GetToolAssignmentSummary()
 {throw new System.NotImplementedException();}    
     public void AttachToGameObject(GameObject target, Vector2 offset = default)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Makes it a melee attack of <paramref name="attacker"/>: held by it at its current position, it does not move,
+    /// hits everything during its lifetime and is removed when the attacker dies.
+    /// </summary>
+    public void SetupEnemyMelee(EnemyComponents attacker)
+{throw new System.NotImplementedException();}
     public GameObject GetAttachedGameObject()
 {throw new System.NotImplementedException();}    
     public EnemyComponents GetAttachedEnemy()

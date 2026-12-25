@@ -690,6 +690,11 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "DELAYED_SLASH",
+                    "Text": "Delayed Slash",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Permanent Heart",
                     "IsSmart": false
@@ -1581,6 +1586,11 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "DELAYED_SLASH",
+                    "Text": "Entaille Différée",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Coeur Permanent",
                     "IsSmart": false
@@ -2469,6 +2479,11 @@
                 {
                     "Key": "ABILITY_CHARGES",
                     "Text": "Fähigkeitsladungen",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "DELAYED_SLASH",
+                    "Text": "Verzögerter Schnitt",
                     "IsSmart": false
                 },
                 {

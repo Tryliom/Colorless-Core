@@ -8,14 +8,35 @@ using UnityEngine;
 /// </summary>
 public static class SpriteBoundsUtility
 {
+    // Reused by each call
+    private static readonly List<Vector2> ShapePoints = new ();
+
     /// <summary>
-    /// Adds the rectangle of <paramref name="sprite"/>, placed with the given local transform, to <paramref name="bounds"/>.
+    /// Adds the visible part of <paramref name="sprite"/>, placed with the given local transform, to <paramref name="bounds"/>.
+    /// Uses its physics shape (outline of its opaque pixels), or its rectangle when it has none.
     /// </summary>
     /// <param name="bounds">Bounds to grow, in the parent space.</param>
     /// <param name="initialized">False until the first sprite is added, set to true by this method.</param>
     public static void Encapsulate(ref Bounds bounds, ref bool initialized, Sprite sprite, Vector3 localPosition, Quaternion localRotation, Vector3 localScale)
     {
         if (!sprite)
+        {
+            return;
+        }
+
+        var shapeCount = sprite.GetPhysicsShapeCount();
+
+        for (var i = 0; i < shapeCount; i++)
+        {
+            sprite.GetPhysicsShape(i, ShapePoints);
+
+            foreach (var shapePoint in ShapePoints)
+            {
+                EncapsulatePoint(ref bounds, ref initialized, localPosition + localRotation * Vector3.Scale(shapePoint, localScale));
+            }
+        }
+
+        if (shapeCount > 0)
         {
             return;
         }
@@ -27,25 +48,29 @@ public static class SpriteBoundsUtility
         for (var i = 0; i < 4; i++)
         {
             var corner = new Vector3(i % 2 == 0 ? min.x : max.x, i < 2 ? min.y : max.y, 0f);
-            var point = localPosition + localRotation * Vector3.Scale(corner, localScale);
 
-            point.z = 0f;
+            EncapsulatePoint(ref bounds, ref initialized, localPosition + localRotation * Vector3.Scale(corner, localScale));
+        }
+    }
 
-            if (!initialized)
-            {
-                bounds = new Bounds(point, Vector3.zero);
-                initialized = true;
-            }
-            else
-            {
-                bounds.Encapsulate(point);
-            }
+    private static void EncapsulatePoint(ref Bounds bounds, ref bool initialized, Vector3 point)
+    {
+        point.z = 0f;
+
+        if (!initialized)
+        {
+            bounds = new Bounds(point, Vector3.zero);
+            initialized = true;
+        }
+        else
+        {
+            bounds.Encapsulate(point);
         }
     }
 
     /// <summary>
-    /// Visual center of the sprites, in the space of their parent, using their current local transforms.
+    /// Visual bounds of the sprites, in the space of their parent, using their current local transforms.
     /// Returns false if no sprite is set.
     /// </summary>
-    public static bool TryGetLocalVisualCenter(List<SpriteRenderer> spriteRenderers, out Vector3 center)
+    public static bool TryGetLocalBounds(List<SpriteRenderer> spriteRenderers, out Bounds bounds)
 {throw new System.NotImplementedException();}}

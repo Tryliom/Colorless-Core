@@ -98,13 +98,24 @@ public class EnemyComponents : MonoBehaviour, IPoolable
 	public void SetCountsAsKill(bool countsAsKill)
 {throw new System.NotImplementedException();}
 	/// <summary>
+	/// Enemy that replaced this one (see <see cref="RoomSetup.TransformEnemy"/>), null if it was not transformed.
+	/// Set before the death event is raised and kept until the instance is reused.
+	/// </summary>
+	public EnemyComponents TransformedInto { get; private set; }
+
+	/// <summary>
+	/// Removes this enemy, replaced by <paramref name="newEnemy"/>: its death is not counted as a kill.
+	/// </summary>
+	public void RemoveAsTransformed(EnemyComponents newEnemy)
+{throw new System.NotImplementedException();}
+	/// <summary>
 	/// A pooled enemy is deactivated instead of destroyed. Returns true if <paramref name="target"/> (an enemy or one of
 	/// its children) is such an enemy back in the pool, i.e. what a destroyed (null) reference used to mean.
 	/// </summary>
 	public static bool IsReturnedToPool(GameObject target)
 {throw new System.NotImplementedException();}
 	public void Initialize(string uniqueID = "")
-{throw new System.NotImplementedException();}	
+{throw new System.NotImplementedException();}
 	public string GetUniqueID()
 {throw new System.NotImplementedException();}
 	/// <summary>

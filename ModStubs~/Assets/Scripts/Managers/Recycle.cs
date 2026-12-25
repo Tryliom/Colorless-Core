@@ -7,6 +7,11 @@ public class Recycler : MonoBehaviour
 	[SerializeField,Required]
 	protected RunData RunData;
 	
+	/// <summary>
+	/// True while the recycle key acts on a hovered item.
+	/// </summary>
+	public bool IsHovering =>throw null;
+
 	public void CheckRecycle()
 {throw new System.NotImplementedException();}	
 	public void Hover(Relic relic)

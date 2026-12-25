@@ -31,7 +31,8 @@ public class HeartCollectible : Collectible
     protected override bool CanBePickedUp()
 {throw new System.NotImplementedException();}    
     /// <summary>
-    /// A character without red hearts never collects red hearts (the red containers become shields for it).
+    /// The red hearts are only collected by a character missing some, never by one without red hearts
+    /// (the red containers become shields for it). A ghost has no use for any heart: they are left to the living players.
     /// </summary>
     public override bool CanBeCollectedBy(PlayerContext player)
 {throw new System.NotImplementedException();}

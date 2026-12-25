@@ -28,6 +28,8 @@ public class PlayerAllyData
     public StatsData Stats;
     public bool SummonedByWeapon;
     public WeaponId SummonedWeapon { get =>throw null;set =>throw null;}
+    // Relic or weapon credited for the damage of the ally
+    public DamageSourceKey SummonSource;
     public ThemeColor Level3ThemeColorEffect;
     public List<Effect> Effects;
     public string DisplayName;
@@ -81,6 +83,7 @@ public class RunData : ScriptableObject
     public EnemyData EnemyData;
     public LocalizationData LocalizationData;
     public WeaponsData WeaponsData;
+    public ScreenEffectData ScreenEffectData;
     public ClassTypeData ClassTypeData;
     public RewardData RewardData;
     public TagData TagData;
@@ -108,6 +111,10 @@ public class RunData : ScriptableObject
     public float BestDps { get; private set; }
     public readonly DamageDealtDictionary DamageDealtPerType ;
     /// <summary>
+    /// Damage of the run per source (weapons, relics, abilities...) of the players of this machine, see <see cref="GetDamageLedger"/>.
+    /// </summary>
+    public readonly DamageLedger DamageLedger ;
+    /// <summary>
     /// Mastery level of each weapon that gained experience in the run, before its first gain (shown on the end screen).
     /// </summary>
     public readonly WeaponMasteryStartDictionary WeaponMasteryStartLevels ;
@@ -133,6 +140,7 @@ public class RunData : ScriptableObject
     public DecorationManager DecorationManager;
     public ImageMoverManager ImageMoverManager;
     public CameraManager CameraManager;
+    public ScreenEffectManager ScreenEffects;
     public FModManager FModManager;
 
     // Run data section
@@ -345,6 +353,27 @@ public class RunData : ScriptableObject
     public DamageDealtDictionary GetDamagePerType(PlayerContext player)
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// Counts damage dealt by a player of this machine (total, per type and DPS).
+    /// </summary>
+    public void AddDamageDealt(DamageType type, float amount)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Forgets the damage dealt by the players of this machine: total, per type, per source and DPS.
+    /// </summary>
+    public void ResetDamageDealt()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Damage of the run per source of <paramref name="player"/>: counted here for the players of this machine, sent by their owner for the others.
+    /// </summary>
+    public DamageLedger GetDamageLedger(PlayerContext player)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Gives back the damage per source of <paramref name="player"/> (saved state), the highest total is kept for the local player
+    /// like <see cref="SetDamagePerType"/>.
+    /// </summary>
+    public void SetDamageLedger(PlayerContext player, DamageLedger ledger)
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// Total damage dealt in the run by <paramref name="player"/>, see <see cref="GetDamagePerType"/>.
     /// </summary>
     public ulong GetTotalDamage(PlayerContext player)
@@ -446,7 +475,7 @@ public class RunData : ScriptableObject
     public long GetMaxExperience(int level)
 {throw new System.NotImplementedException();}    
     public int GetExperienceGain(int enemyLevel)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public long GetMaxWeaponExperience(int level)
 {throw new System.NotImplementedException();}    
     public float GetHealth(float ratio, int level)
