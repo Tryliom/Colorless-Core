@@ -16,10 +16,12 @@ public class PlayerInputController : MonoBehaviour
     [NonSerialized] public bool SpecialAttackValue;
     [NonSerialized] public bool DashValue;
 	[NonSerialized] public bool PickupValue;
+	// Multiplayer: revives the ghost next to the player
+	[NonSerialized] public bool ReviveValue;
 	/// <summary>
-	/// Pickup key held, for the inputs not fed by <see cref="PlayerInput"/> (see <see cref="IsPickupHeld"/>).
+	/// Revive key held, for the inputs not fed by <see cref="PlayerInput"/> (see <see cref="IsReviveHeld"/>).
 	/// </summary>
-	[NonSerialized] public bool PickupHeldValue;
+	[NonSerialized] public bool ReviveHeldValue;
 	[NonSerialized] public bool BuyValue;
 	/// <summary>
 	/// True for one frame once the reroll key has been held for <see cref="HoldDuration"/>.
@@ -79,9 +81,9 @@ public class PlayerInputController : MonoBehaviour
 	public float RecycleHoldProgress =>throw null;
 
 	/// <summary>
-	/// True while the pickup key is held (revive of a ghost during a fight).
+	/// True while the revive key is held (revive of a ghost during a fight).
 	/// </summary>
-	public bool IsPickupHeld =>throw null;
+	public bool IsReviveHeld =>throw null;
 
 	/// <summary>
 	/// Input actions used by the player, with the saved keybinds applied (null without <see cref="PlayerInput"/>).
@@ -140,6 +142,8 @@ public class PlayerInputController : MonoBehaviour
     public void OnPlayerDash(InputValue context)
 {throw new System.NotImplementedException();}    
     public void OnPlayerPickup(InputValue context)
+{throw new System.NotImplementedException();}
+    public void OnPlayerRevive(InputValue context)
 {throw new System.NotImplementedException();}    
     public void OnPlayerSlot1(InputValue context)
 {throw new System.NotImplementedException();}    

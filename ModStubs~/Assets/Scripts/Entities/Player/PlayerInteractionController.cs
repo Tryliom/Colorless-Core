@@ -24,12 +24,23 @@ public class PlayerInteractionController : PlayerBehaviour
     public bool CanBuy =>throw null;
 
     /// <summary>
+    /// True while something in reach uses the interaction keys (pick up, buy, recycle, share).
+    /// Not the revive of a ghost: it has its own key, the player must be able to defend itself next to it.
+    /// </summary>
+    public bool HasInteraction =>throw null;
+
+    /// <summary>
+    /// True while the revive of a ghost in reach is proposed.
+    /// </summary>
+    public bool IsShowingRevivePrompt =>throw null;
+
+    /// <summary>
     /// Forgets the object in reach (the player became a ghost).
     /// </summary>
     public void ClearPickup()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Shows the prompt to revive a ghost, with the pickup key.
+    /// Shows the prompt to revive a ghost, with the revive key.
     /// </summary>
     public void DisplayRevivePrompt(string text, string secondaryText)
 {throw new System.NotImplementedException();}

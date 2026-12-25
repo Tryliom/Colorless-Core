@@ -8,13 +8,15 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.Localization.SmartFormat.PersistentVariables;
+using UnityEngine.TextCore;
 
 [Serializable]
 internal class InputIconDictionary : UnitySerializedDictionary<string, string> {}
 
 /**
  * Link each keyboard / mouse control to its icons in the PCInputIcons sprite asset, and each gamepad control to its icon
- * in the XboxInputIcons or PlayStationInputIcons sprite asset (depending on the gamepad used).
+ * in the sprite asset of the gamepad used (Xbox, PlayStation, Switch or Steam Deck). With Steam Input, the icon is the one
+ * of the button bound to this control in the layout of the player (see SteamInputBridge).
  * Keys are the Input System control names ("leftCtrl", "space", "leftButton", "scroll/up"...),
  * values are the sprite tags to put in a text ("<sprite=42><sprite=43><sprite=44>").
  * Lookups ignore the case and accept full binding paths ("<Keyboard>/leftCtrl").
@@ -34,6 +36,11 @@ public class InputIconData : ScriptableObject
     public bool TryGetSprites(string control, out string sprites)
 {throw new System.NotImplementedException();}
     /**
+     * Same, for the key of an action: its icon in the layout of Steam can differ between the game and the menus.
+     */
+    public bool TryGetSprites(string control, InputAction action, out string sprites)
+{throw new System.NotImplementedException();}
+    /**
      * Names the sprite asset in the sprite tags ("<sprite=42>" -> "<sprite="PCInputIcons" index=42>"), so that the
      * icons display in a text whose default sprite asset is another one (e.g. the game Icons of the tooltips).
      * The tags already naming their asset (gamepad icons) are kept.
@@ -43,7 +50,7 @@ public class InputIconData : ScriptableObject
     /**
      * Sprite tags of a control, or its readable name when it has no icon. Empty string for an empty path (cleared binding).
      */
-    public string GetSpritesOrName(string control)
+    public string GetSpritesOrName(string control, InputAction action = null)
 {throw new System.NotImplementedException();}
     /**
      * Return the sprite tags of the first binding of the action (with its rebinds) for the device used by the player.
