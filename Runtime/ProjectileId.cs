@@ -133,6 +133,7 @@ namespace ColorlessOdyssey
 		public static ProjectileId EnemyThunderBall = new("enemy_thunder_ball");
         public static ProjectileId SagittariusArrow = new("sagittarius_arrow");
         public static ProjectileId SoulSword = new("soul_sword");
+        public static ProjectileId ThunderSword = new("thunder_sword");
         public static ProjectileId Soul = new("soul");
         public static ProjectileId SmallScythe = new("small_scythe");
         public static ProjectileId FrostShard = new("frost_shard");

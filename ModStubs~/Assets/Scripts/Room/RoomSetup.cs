@@ -28,9 +28,9 @@ public class RoomSetup : MonoBehaviour
     public void SetupNextRoom()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Online guest: drops the waves already popped by the host (it does not spawn enemies, but goes on with the right waves if the host leaves).
+    /// Online guest: drops the waves and elites already popped by the host (it does not spawn enemies, but goes on with the right waves if the host leaves).
     /// </summary>
-    public void SetWavesLeft(int count)
+    public void SetWavesLeft(int count, int elitesLeft)
 {throw new System.NotImplementedException();}    
     /// <summary>
     /// Spawns an ally of <paramref name="owner"/> (the local player by default), counted in its summon limit.

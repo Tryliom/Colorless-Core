@@ -44,7 +44,9 @@ public enum TargetType
     FarthestAlly,
     RandomAlly, 
     LastEnemyTarget,
-    LastAllyTarget
+    LastAllyTarget,
+    [Tooltip("Player owning this ally, or itself when it has none")]
+    Owner
 }
 
 // How often the target position is checked
@@ -69,6 +71,8 @@ public enum TargetSearchType
 	// Only applicable to enemy components targets (never the player)
 	HigherHealth,
 	LowestHealth,
+	[Tooltip("Any entity except the nearest one")]
+	NotNearest,
 }
 
 [Serializable]

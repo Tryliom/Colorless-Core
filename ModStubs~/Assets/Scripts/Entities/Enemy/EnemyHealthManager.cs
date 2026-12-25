@@ -218,6 +218,22 @@ internal class EnemyContactCooldown
 public class EnemyHealthManager : MonoBehaviour, IPoolable
 {
 
+    /// <summary>
+    /// While true (<see cref="Invulnerable"/> effect), no damage is taken from any source.
+    /// </summary>
+    public bool IsInvincible =>throw null;
+
+    /// <summary>
+    /// Adds or removes the <see cref="Invulnerable"/> effect without time limit (e.g. phase of a boss). Online: decided by the host,
+    /// received by the guests with the states of the enemies.
+    /// </summary>
+    public void SetInvincible(bool isInvincible)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Feedback of a hit without effect because of the invincibility.
+    /// </summary>
+    public void ShowInvincible()
+{throw new System.NotImplementedException();}
     public void OnAwake()
 {throw new System.NotImplementedException();}
     public void OnRelease()

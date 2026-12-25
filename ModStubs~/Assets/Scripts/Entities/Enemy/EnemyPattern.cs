@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MyInspector;
+using TryliomUtility;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -41,7 +42,11 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     public BossType BossType;
     [FormerlySerializedAs("_fly")] [SerializeField]
     public bool Flying;
-    
+
+    [Title("Ally")]
+    [SerializeField,Tooltip("Max distance between this ally and its owner, it comes back to them when it is farther. 0 = moves freely")]
+    private float _maxOwnerDistance;
+
     [Title("Patterns")]
     [SerializeReference,OnValueChanged(nameof(OnPatternsChanged)),ListDrawerSettings(ShowFoldout = true)]
     public List<Pattern> NoTargetPatterns;
@@ -55,6 +60,7 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     
     // Inspector
     private bool DisplayBossType => EnemyType == EnemyType.Boss;
+    private bool HasMaxOwnerDistance => _maxOwnerDistance > 0f;
     
     private void OnPatternsChanged()
     {
@@ -102,6 +108,11 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     /// </summary>
     public bool IsCrossingHoles =>throw null;
 
+    /// <summary>
+    /// Walks toward a position (or away from it) around the walls and the holes, must be called in a fixed update.
+    /// </summary>
+    public void WalkToward(Vector3 targetPosition, bool flees, float speed)
+{throw new System.NotImplementedException();}
     public void ReleaseControl()
 {throw new System.NotImplementedException();}
     public void TakeControl(DamageSourceKey source)
@@ -162,6 +173,12 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     public void FaceTarget()
 {throw new System.NotImplementedException();}    
     public bool CanDoContactDamage()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Interrupts the current pattern and plays the combined patterns again from the first one (e.g. new phase of a boss).
+    /// Returns false when it cannot be done now (e.g. stunned enemy).
+    /// </summary>
+    public bool RestartCombinedPatterns()
 {throw new System.NotImplementedException();}
     public void OnStun()
 {throw new System.NotImplementedException();}

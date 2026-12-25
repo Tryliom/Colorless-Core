@@ -77,6 +77,24 @@ public struct EnemyRoomComposition
 	public List<List<EnemySpawnPosition>> Waves;
 	public EnemyWaveSettings WaveSettings;
 
+	/// <summary>
+	/// Elites added by the modifiers, spawned one by one during the fight (see <see cref="RoomSetup"/>) and not with the waves.
+	/// </summary>
+	public List<EnemySpawnPosition> Elites;
+
+	/// <summary>
+	/// True to never add a wave that would exceed the maximum number of enemies in the room, instead of stopping once it is exceeded.
+	/// </summary>
+	public bool StrictMaxEnemies;
+
+	public bool HasWaves =>throw null;
+	public bool HasElites =>throw null;
+
+	/// <summary>
+	/// Number of enemies in the waves not spawned yet.
+	/// </summary>
+	public int CountWaveEnemies()
+{throw new System.NotImplementedException();}
 	public List<EnemySpawnPosition> PopWave()
 {throw new System.NotImplementedException();}	
 	public bool IsEmpty() 
@@ -115,6 +133,10 @@ public class RoomSizeDictionary : UnitySerializedDictionary<RoomSizeType, RoomLi
 public class RoomData : ScriptableObject
 {
     
+    public float FirstEliteDelay =>throw null;
+    public float EliteInterval =>throw null;
+    public float EliteIntervalEmptyRoom =>throw null;
+
     public Room Hub =>throw null;
     public Room TutorialRoad =>throw null;
     public Room TutorialCave =>throw null;

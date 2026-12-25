@@ -998,8 +998,9 @@ private string GetToolAssignmentSummary()
     /**
      * Make the projectile turn around a target at a certain radius.
      * If the target is a projectile, it will strictly follow it instead of predicting its position with a small delay.
+     * With a start angle (in degrees), the projectile starts there and is not spread with the others of the same orbit, otherwise the angle is random.
      */
-    public void Orbit(GameObject target, float radius, bool turnClockwise = true)
+    public void Orbit(GameObject target, float radius, bool turnClockwise = true, float? startAngle = null)
 {throw new System.NotImplementedException();}    
     public void StopOrbiting()
 {throw new System.NotImplementedException();}    

@@ -925,14 +925,24 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 {throw new System.NotImplementedException();}
     public string GetDescription(bool minified = false)
 {throw new System.NotImplementedException();}
-    /// <summary>True when mana is full, no overcharge is reserved and the weapon is able to start a mana overcharge.</summary>
+    /// <summary>
+    /// True when mana is full, no overcharge is reserved and the weapon is able to start a mana overcharge now:
+    /// the end of the cooldown of a charged shot would be taken for the end of an overcharge shot.
+    /// </summary>
     public bool CanStartManaOvercharge()
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Called when the active mana attack key is pressed: starts the overcharge attack if possible, or stops it if already active.
+    /// While the previous charged shot is cooling down, it is queued instead (or removed from the queue).
     /// Returns true if the key was handled by this weapon.
     /// </summary>
     public bool OnActiveManaAttackPressed()
+{throw new System.NotImplementedException();}
+    /// <summary>True while a mana overcharge waits for the end of the cooldown of the previous charged shot.</summary>
+    public bool IsManaOverchargeQueued =>throw null;
+
+    /// <summary>Starts the queued mana overcharge once the previous charged shot has cooled down. Returns true if it started.</summary>
+    public bool TryStartQueuedManaOvercharge()
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Shoots from a player input. <paramref name="releaseChargeCount"/> is the number of charges of a shot fired on release
