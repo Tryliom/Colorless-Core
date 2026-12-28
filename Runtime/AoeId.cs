@@ -85,6 +85,7 @@ namespace ColorlessOdyssey
         public static AoeId Maelstrom = new("maelstrom");
         public static AoeId SunAura = new("sun_aura");
         public static AoeId PoisonCloud = new("poison_cloud");
+        public static AoeId ZephyrCry = new("zephyr_cry");
     }
 
     /// <summary>
