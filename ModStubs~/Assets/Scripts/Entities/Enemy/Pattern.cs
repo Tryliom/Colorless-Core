@@ -231,6 +231,11 @@ public class Pattern
     public float PlanDuration()
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// Draws the duration of an execution of a timed pattern, before any override.
+    /// </summary>
+    protected virtual float DrawDuration()
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// Duration to use for the execution being set up, for the timed patterns.
     /// </summary>
     protected float TakeDuration()

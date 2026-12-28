@@ -22,6 +22,7 @@ public enum EffectName
     SummonDamageReductionBuff, SummonDamageReductionDebuff,
     ThermalReaction, Acid, CriticalGuarantee, PsionicChargeEffect, IllOmenEffect,
     Haunted, DelayedSlashEffect,
+    TagDamage,
 }
 
 public static class EffectNameExtensions
@@ -103,6 +104,11 @@ public class Effect
     public virtual void Update(float deltaTime)
 {throw new System.NotImplementedException();}    
     public void AddStack(Effect fromEffect = null, EffectStackingBehavior behavior = EffectStackingBehavior.Normal)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Adds the stats of <paramref name="fromEffect"/>, the same effect applied again, to the ones of this effect.
+    /// </summary>
+    protected virtual void CombineStats(Effect fromEffect, EffectStackingBehavior behavior)
 {throw new System.NotImplementedException();}    
     /**
      * Triggered when the enemy this effect is attached to dies or is removed.

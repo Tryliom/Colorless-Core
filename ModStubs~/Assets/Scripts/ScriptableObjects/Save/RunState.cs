@@ -80,6 +80,10 @@ public class PlayerState
 	[SerializeReference] public List<InventoryItem> InventoryItems ;
 	public EffectsDataDictionary PlayerEffects ;
 	public List<PlayerAllyData> PlayerAllies ;
+	/// <summary>
+	/// Dead summons waiting to come back.
+	/// </summary>
+	public List<StoredSummon> StoredSummons ;
 	public EntityPositionDictionary LastAlliesPositions ;
 	
 	// Health

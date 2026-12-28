@@ -266,6 +266,11 @@ public class EnemyHealthManager : MonoBehaviour, IPoolable
     public Damage GetKillingDamage()
 {throw new System.NotImplementedException();}
     public void TakeDamage(Damage damage)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True if the summons focus this enemy (see <see cref="TagDamage"/>).
+    /// </summary>
+    public bool IsTagged()
 {throw new System.NotImplementedException();}    
     public void Heal(float amount)
 {throw new System.NotImplementedException();}    

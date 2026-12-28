@@ -10,15 +10,6 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-[Serializable]
-public class SpawnableEntityDictionary : UnitySerializedDictionary<EnemyId, SpawnableEntity> {}
-
-[Serializable]
-public class SpawnableEntity
-{
-    public int Weight = 1;
-}
-
 public struct WeaponDamageType
 {
     public readonly DamageType DamageType;
@@ -38,7 +29,7 @@ public enum WeaponProjectileType
     Projectile,
     Ray,
     Aoe,
-    Summon,
+    // 3 was the summon type, the summon weapons now give their ally when they are picked up
     None = -1
 }
 
@@ -196,12 +187,6 @@ public class MultipleProjectileSettings
 {throw new System.NotImplementedException();}    
     public MultipleProjectileSettings Clone()
 {throw new System.NotImplementedException();}}
-
-[Serializable]
-public class SummonSettings
-{
-    public SpawnableEntityDictionary Entities = new ();
-}
 
 public enum WeaponSpriteAnimationType
 {
@@ -421,10 +406,6 @@ public class ShootSettings
     [ShowIf(nameof(IsAoeWeapon)),Foldout("Aoe Settings"),OnValueChanged(nameof(UpdateDamageTypeDescription))]
     [InlineProperty]
     public WeaponAoeSettings AoeSettings = new ();
-    [ShowIf(nameof(IsSummonWeapon)),Foldout("Summon Settings")]
-    [InlineProperty]
-    public SummonSettings SummonSettings = new ();
-
     [Title("Stats")]
     public float DamageRatio = 1f;
     public float AttackSpeedRatio = 1f;
@@ -455,7 +436,6 @@ public class ShootSettings
     private bool IsProjectileWeapon() => WeaponProjectileType == WeaponProjectileType.Projectile;
     private bool IsRayWeapon() => WeaponProjectileType == WeaponProjectileType.Ray;
     private bool IsAoeWeapon() => WeaponProjectileType == WeaponProjectileType.Aoe;
-    private bool IsSummonWeapon() => WeaponProjectileType == WeaponProjectileType.Summon;
     private bool IsNotMeleeWeaponOnly() => WeaponProjectileType != WeaponProjectileType.None || !UseMelee;
 
     private string GetOnHitEffectsLabel()
@@ -465,7 +445,7 @@ public class ShootSettings
         return count > 0 ? $"On-hit effects ({count})" : "On-hit effects";
     }
     private bool HasDamageTypeAnEffect => DamageType != DamageType.Typeless && DamageType != DamageType.Normal && DamageType != DamageType.Soul && OverrideDamageType;
-    private bool CanOverrideDamageType => WeaponProjectileType is not WeaponProjectileType.None and not WeaponProjectileType.Summon;
+    private bool CanOverrideDamageType => WeaponProjectileType is not WeaponProjectileType.None;
 
     private void UpdateDamageTypeDescription()
     { 
@@ -640,6 +620,15 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     private List<Tag> _tags;
     [SerializeField] private List<StatName> _scalingStats;
     
+    [Title("Summon")]
+    [SerializeField,Tooltip("Ally summoned when the weapon is picked up (see PlayerSummons), none by default")]
+    private EnemyId _summonedAlly;
+
+    /// <summary>
+    /// Ally summoned when this weapon is picked up (see <see cref="PlayerSummons"/>), linked in its glossary page.
+    /// </summary>
+    public EnemyId SummonedAlly =>throw null;
+
     [BoolTitle("Energy Weapon"),Foldout("Energy Weapon")]
     [SerializeField] private bool _isEnergyWeapon;
     [SerializeField,ShowIf(nameof(_isEnergyWeapon)),StepRange(0f, 100f, 1),Foldout("Energy Weapon")]

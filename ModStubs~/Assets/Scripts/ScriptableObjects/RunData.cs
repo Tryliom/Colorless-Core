@@ -35,6 +35,8 @@ public class PlayerAllyData
     public ThemeColor Level3ThemeColorEffect;
     public List<Effect> Effects;
     public string DisplayName;
+    // Stored when it dies, to come back some rooms later (see PlayerSummons)
+    public bool ReturnsAfterDeath;
 
     public PlayerAllyData(EnemyComponents ally)
 {throw new System.NotImplementedException();}}
@@ -577,10 +579,10 @@ public class RunData : ScriptableObject
     public float GetAngleToNearestEnemy(Vector3 fromPosition = default, float fallbackAngle = 0f)
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// True if <paramref name="owner"/> (the local player by default) can summon <paramref name="ally"/>: weak allies are not limited,
-    /// the others are limited by the max summon of the owner (each player has its own limit).
+    /// True if the allies of <paramref name="owner"/> (the local player by default) are summoned by this machine:
+    /// those of a player of another machine come from its owner (<see cref="NetworkAllies"/>).
     /// </summary>
-    public bool CanSummon(EnemyId ally, PlayerContext owner = null)
+    public bool CanSummon(PlayerContext owner = null)
 {throw new System.NotImplementedException();}
     public bool IsRelicDiscovered(Relic relic)
 {throw new System.NotImplementedException();}

@@ -99,6 +99,11 @@ public class InventoryManager
     public void AddRelic(Relic relic, Vector3 pickupPosition = default)
 {throw new System.NotImplementedException();}    
     public void RemoveRelic(Relic relicToRemove)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True if the relic <paramref name="source"/> is owned, or if the weapon <paramref name="source"/> is held in any hand (the bag does not count).
+    /// </summary>
+    public bool OwnsSource(DamageSourceKey source)
 {throw new System.NotImplementedException();}    
     public void RemoveAll()
 {throw new System.NotImplementedException();}    

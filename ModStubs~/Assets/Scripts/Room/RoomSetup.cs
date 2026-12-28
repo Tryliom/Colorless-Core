@@ -33,7 +33,7 @@ public class RoomSetup : MonoBehaviour
     public void SetWavesLeft(int count, int elitesLeft)
 {throw new System.NotImplementedException();}    
     /// <summary>
-    /// Spawns an ally of <paramref name="owner"/> (the local player by default), counted in its summon limit.
+    /// Spawns an ally of <paramref name="owner"/> (the local player by default).
     /// Its damage is credited to <paramref name="source"/> (relic summoning it...), to the ally itself when it is not given.
     /// </summary>
     public EnemyComponents SpawnPlayerAlly(EnemyId enemyName, Vector3 position = default, PlayerContext owner = null, DamageSourceKey source = default)

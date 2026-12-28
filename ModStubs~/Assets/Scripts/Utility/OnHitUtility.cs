@@ -19,7 +19,12 @@ public class EffectOnHit
     
     [Header("Optional")]
     public float Value;
+    [ShowIf(nameof(IsTagDamage)),Tooltip("Percentage of the tag damage (0.1 = 10%), added to its flat value")]
+    public float PercentageValue;
     public float Duration;
+
+    // Inspector
+    private bool IsTagDamage => EffectName == EffectName.TagDamage;
 
     /// <summary>
     /// Source credited for the effect (relic adding it to the attacks), the source of the attack when not set.

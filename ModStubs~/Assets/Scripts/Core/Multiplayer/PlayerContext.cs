@@ -168,6 +168,10 @@ public class PlayerContext
 	/// </summary>
 	public readonly Dictionary<Tag, int> PlayerTags ;
 	public readonly List<PlayerAllyData> PlayerAllies ;
+	/// <summary>
+	/// Summons given by the relics and weapons of this player, and the dead ones waiting to come back.
+	/// </summary>
+	public readonly PlayerSummons Summons;
 
 	/// <summary>
 	/// Mana carried over a scene change (the player and its mana manager are destroyed), negative when nothing is stored.

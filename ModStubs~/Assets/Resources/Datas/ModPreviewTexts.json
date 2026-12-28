@@ -695,6 +695,16 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "TAG_DAMAGE",
+                    "Text": "Tag Damage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TAG_DAMAGE_PERCENTAGE",
+                    "Text": "Tag Damage",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Permanent Heart",
                     "IsSmart": false
@@ -1591,6 +1601,16 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "TAG_DAMAGE",
+                    "Text": "Dégâts de Marquage",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TAG_DAMAGE_PERCENTAGE",
+                    "Text": "Dégâts de Marquage",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Coeur Permanent",
                     "IsSmart": false
@@ -2484,6 +2504,16 @@
                 {
                     "Key": "DELAYED_SLASH",
                     "Text": "Verzögerter Schnitt",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TAG_DAMAGE",
+                    "Text": "Markierungsschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "TAG_DAMAGE_PERCENTAGE",
+                    "Text": "Markierungsschaden",
                     "IsSmart": false
                 },
                 {

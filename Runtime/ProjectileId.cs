@@ -86,6 +86,7 @@ namespace ColorlessOdyssey
     {
         public static ProjectileId None = new("none");
         public static ProjectileId Axe = new("axe");
+        public static ProjectileId Wrench = new("wrench");
         public static ProjectileId BouncingBall = new("bouncing_ball");
         public static ProjectileId Bullet = new("bullet");
 		[ProjectileFlags(ProjectileFlags.Enemy)]

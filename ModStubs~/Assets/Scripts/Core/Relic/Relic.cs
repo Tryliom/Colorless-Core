@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ColorlessOdyssey;
 using MyInspector;
 using TryliomUtility;
 using UnityEditor;
@@ -190,8 +191,14 @@ public class Relic : MonoBehaviour
 {throw new System.NotImplementedException();}    
     // Used by subclasses to initialize their events
     protected virtual void OnStart() {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Ally summoned by this relic when it is picked up (see <see cref="PlayerSummons"/>), linked in its glossary page. None by default.
+    /// </summary>
+    public virtual EnemyId SummonedAlly =>throw null;
+
     // Used when the player picks up the relic, not called when leveling up
-    public virtual void OnPickUp() {throw new System.NotImplementedException();}    
+    public virtual void OnPickUp()
+{throw new System.NotImplementedException();}    
     // Used when the relic changes his level
     protected virtual void OnLevelUpdate() {throw new System.NotImplementedException();}    
     // Used when the relic is removed from the player or when passing to another room/scene

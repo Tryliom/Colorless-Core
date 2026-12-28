@@ -46,6 +46,8 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     [Title("Ally")]
     [SerializeField,Tooltip("Max distance between this ally and its owner, it comes back to them when it is farther. 0 = moves freely")]
     private float _maxOwnerDistance;
+    [SerializeField,ShowIf(nameof(HasMaxOwnerDistance)),Tooltip("Stays in place and attacks the enemies it sees, only moves to come back next to its owner when they are too far")]
+    private bool _staysInPlace;
 
     [Title("Patterns")]
     [SerializeReference,OnValueChanged(nameof(OnPatternsChanged)),ListDrawerSettings(ShowFoldout = true)]
@@ -96,6 +98,12 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     /// Relic or weapon which summoned this ally, credited for its damage. Unknown for the other entities.
     /// </summary>
     public DamageSourceKey SummonSource { get; private set; }
+
+    /// <summary>
+    /// Ally stored when it dies, to come back after some rooms (see <see cref="PlayerSummons"/>). False for the allies only
+    /// lent to the player: revived enemies, summons of another ally.
+    /// </summary>
+    [System.NonSerialized] public bool ReturnsAfterDeath ;
 
     /**
      * Validates the last target picked by a pattern, called once the pattern is really executed.

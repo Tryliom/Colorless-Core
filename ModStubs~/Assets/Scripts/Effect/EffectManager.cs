@@ -47,7 +47,8 @@ public class EffectManager : MonoBehaviour, IPoolable
      */
     public void AddEffect(EffectSettings effectSettings)
 {throw new System.NotImplementedException();}
-    public void AddEffectByName(EffectName effectName, GameObject attacker = null, float value = 0f, float time = 0f, SourceOrigin origin = null, DamageSourceKey damageSource = default)
+    public void AddEffectByName(EffectName effectName, GameObject attacker = null, float value = 0f, float time = 0f, SourceOrigin origin = null, DamageSourceKey damageSource = default, float percentageValue = 0f,
+        EffectStackingBehavior stackingBehavior = EffectStackingBehavior.Normal)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Effect applied on this enemy by <paramref name="owner"/>, a player of another machine (see <see cref="NetworkEnemies.SendEffect"/>):

@@ -87,6 +87,7 @@ public enum StatName
     ManaCostPercentage,
     Ricochet,
     AbilityCharges,
+    TagDamage, TagDamagePercentage,
 }
 
 public static class StatNameExtension
@@ -456,6 +457,14 @@ public class StatsData
     [SerializeField,Foldout("Summon")] private float _summonExperience;
     public float SummonExperience { get =>throw null;set =>throw null;}
     private bool ShowSummonExperience => CanShowField || _summonExperience != 0;
+    [ShowIf(nameof(ShowTagDamage))]
+    [SerializeField,Foldout("Summon"),Tooltip("Flat damage added to the attacks of the summons against this entity")] private float _tagDamage;
+    public float TagDamage { get =>throw null;set =>throw null;}
+    private bool ShowTagDamage => CanShowField || _tagDamage != 0;
+    [ShowIf(nameof(ShowTagDamagePercentage))]
+    [SerializeField,Foldout("Summon"),Tooltip("Damage percentage added to the attacks of the summons against this entity")] private float _tagDamagePercentage;
+    public float TagDamagePercentage { get =>throw null;set =>throw null;}
+    private bool ShowTagDamagePercentage => CanShowField || _tagDamagePercentage != 0;
     [ShowIf(nameof(ShowArmorPenetrationPercentage))]
     [SerializeField,Foldout("Armor")] private float _armorPenetrationPercentage;
     public float ArmorPenetrationPercentage { get =>throw null;set =>throw null;}
