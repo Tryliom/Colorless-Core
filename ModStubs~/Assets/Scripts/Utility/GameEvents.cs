@@ -29,6 +29,8 @@ public class GameEvents
     public readonly GameEvent OnPlayerEndDash ;
     public readonly GameEvent<PlayerDamage> OnPlayerStartHit ;
     public readonly GameEvent<PlayerDamage> OnPlayerEndHit ;
+    // A stack of block was used to ignore a hit
+    public readonly GameEvent OnPlayerBlock ;
     public readonly GameEvent<Collider2D> OnPlayerContact ;
     // Used for projectiles that trigger something on player contact and they destroy themselves on contact
     public readonly GameEvent<Projectile> OnPlayerContactWithInteractableProjectile ;
@@ -72,6 +74,9 @@ public class GameEvents
     public readonly GameEvent<EnemyComponents> OnEnemyEndShoot ;
     public readonly GameEvent<EnemyComponents, Projectile> OnEnemyShootProjectile ;
     public readonly GameEvent<EnemyComponents, Aoe> OnEnemyShootAoe ;
+    // Before the rays of a pattern are created, then for each of them
+    public readonly GameEvent<EnemyComponents> OnEnemyStartShootRay ;
+    public readonly GameEvent<EnemyComponents, Ray> OnEnemyShootRay ;
     
     // Ally events
     public readonly GameEvent<EnemyComponents, Experience> OnAllyStartGainExperience ;

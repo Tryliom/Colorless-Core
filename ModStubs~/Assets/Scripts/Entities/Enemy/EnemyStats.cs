@@ -11,12 +11,20 @@ public class EnemyStats : MonoBehaviour, IPoolable
      * Total stats of the weapon calculated for the frame, reset every frame
      */
     public StatsData FinalStats { get; }     public StatsData AdditionalStats { get; }     /**
+     * Stats given by the weapon which summoned this ally (infused colors, level), see UpdateWeaponStats
+     */
+    public StatsData WeaponStats { get; }     /**
      * Temp stat used to add stats from other classes not directly linked like StolenSpeed effect
      */
     public StatsData TempStats { get; }     
     public float ContactFinalDamage =>throw null;
     public float ProjectileFinalDamage =>throw null;
 
+    /// <summary>
+    /// Applies the current stats and level 3 color of <paramref name="weapon"/> to this ally.
+    /// </summary>
+    public void SetWeaponStats(Weapon weapon)
+{throw new System.NotImplementedException();}
     public void OnAwake() {throw new System.NotImplementedException();}
     public void OnStart()
 {throw new System.NotImplementedException();}

@@ -58,6 +58,8 @@ public class PermanentData : ScriptableObject
 {
     public ClassTypeEnum LastClassUsed ;
     public int ColorShards;
+    // Class earning more color shards at the end of its next run, None until the first run is finished
+    public ClassTypeEnum ShardBonusClass ;
     public List<ClassLevel> ClassLevels ;
     public List<AltarData> Altars ;
     
@@ -112,6 +114,12 @@ public class PermanentData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public int GetClassLevel(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Called at the end of a run (death or victory, not when it is abandoned) played with <paramref name="playedClass"/>. Returns true
+    /// when it had the color shard bonus. The bonus then always moves to another random unlocked class, not the played one if possible.
+    /// </summary>
+    public bool UseShardBonus(ClassTypeEnum playedClass)
+{throw new System.NotImplementedException();}
     public int GetRelicsLevel(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}    
     public float GetSaturationForClass(ClassTypeEnum classType)

@@ -27,6 +27,11 @@ public class Dash : PlayerBehaviour
     }
 
     /// <summary>
+    /// True while the player is moved by a dash.
+    /// </summary>
+    public bool IsDashing =>throw null;
+
+    /// <summary>
     /// Parent of the dashes (or of the name for the other players) displayed above the player.
     /// </summary>
     public Transform CooldownTransform =>throw null;

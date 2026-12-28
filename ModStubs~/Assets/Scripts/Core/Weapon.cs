@@ -735,6 +735,16 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     
     public float BaseRotationZ { get; private set; }
 
+    /// <summary>
+    /// Changes each time the stats of the weapon are computed again (infused color, level), followed by its summons.
+    /// </summary>
+    public int StatsVersion { get; private set; }
+
+    /// <summary>
+    /// Color infused at least 3 times, <see cref="ThemeColor.Count"/> if none.
+    /// </summary>
+    public ThemeColor Level3ThemeColor =>throw null;
+
     /**
      * This is all the stats owned only by the weapon, not including outer stats (included themselves in the RunData final stats)
      * Readonly, should not be modified directly, use the OuterStats and TempStats to modify the stats of the weapon

@@ -26,6 +26,8 @@ public class PlayerAllyData
     public int Level;
     public long Experience;
     public StatsData Stats;
+    // Stats of the weapon which summoned it, kept if the weapon is no longer held
+    public StatsData WeaponStats;
     public bool SummonedByWeapon;
     public WeaponId SummonedWeapon { get =>throw null;set =>throw null;}
     // Relic or weapon credited for the damage of the ally

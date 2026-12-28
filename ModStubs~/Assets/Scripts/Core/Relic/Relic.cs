@@ -137,7 +137,34 @@ public class Relic : MonoBehaviour
     
     public List<Tag> Tags => _tags;
     public List<StatName> ScalingStats =>throw null;
-    public List<StatName> StatsGiven =>throw null;
+
+    /// <summary>
+    /// Stats given by the relic at any level, by its levels or by its code.
+    /// </summary>
+    public List<StatName> StatsGiven
+    {
+        get
+=>throw null;    }
+
+    /// <summary>
+    /// Stats lowered by the relic at any level, by its levels or by its code.
+    /// </summary>
+    public List<StatName> StatsReduced
+    {
+        get
+=>throw null;    }
+
+    /// <summary>
+    /// True if the relic lowers <paramref name="stat"/>.
+    /// </summary>
+    public bool ReducesStat(StatName stat)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True if the relic gives <paramref name="stat"/> without lowering it.
+    /// </summary>
+    public bool BoostsStat(StatName stat)
+{throw new System.NotImplementedException();}
+
     public Rarity Rarity =>throw null;
 
     public bool HasRequiredTags(List<Tag> tags, bool atLeastOne = false)

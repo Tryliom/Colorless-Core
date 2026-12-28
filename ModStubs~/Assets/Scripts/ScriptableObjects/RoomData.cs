@@ -136,6 +136,7 @@ public class RoomData : ScriptableObject
     public float FirstEliteDelay =>throw null;
     public float EliteInterval =>throw null;
     public float EliteIntervalEmptyRoom =>throw null;
+    public float BossHealthPerElite =>throw null;
 
     public Room Hub =>throw null;
     public Room TutorialRoad =>throw null;

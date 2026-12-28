@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class ClassViewer : BaseMenu
+public class ClassViewer : BaseMenu, IGamepadNavigation
 {
 
     public void Display(ClassTypeEnum classType, ClassSelector originalInteraction)
@@ -42,6 +42,13 @@ public class ClassViewer : BaseMenu
     public void UpgradeSecondRelic()
 {throw new System.NotImplementedException();}
     protected override void OnHide(bool byEscape = false)
+{throw new System.NotImplementedException();}
+    
+    /// <summary>
+    /// Lines: ability between the passives, weapons, upgrades of the passives, choose/unlock, return. The weapons are under the ability:
+    /// they are skipped between a passive and its upgrade.
+    /// </summary>
+    public bool TryGetNext(Transform current, Vector2 direction, out Component next)
 {throw new System.NotImplementedException();}    
     public void SwitchRightWeapon()
 {throw new System.NotImplementedException();}    

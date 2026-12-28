@@ -50,7 +50,7 @@ public static class ViewedPlayer
 	public static string GetName()
 {throw new System.NotImplementedException();}
 	/// <summary>
-	/// Header of a window: previous arrow, name of the viewed player, next arrow. Its name is updated by <see cref="Refresh"/>.
+	/// Header of a window: previous arrow, name of the viewed player, next arrow (LB and RB with a gamepad). Its name is updated by <see cref="Refresh"/>.
 	/// <paramref name="onCycle"/> replaces <see cref="Cycle"/> (e.g. players of a saved run), called with -1 or 1.
 	/// </summary>
 	public static Header CreateHeader(UiWindow window, float spacing, Action<int> onCycle = null)

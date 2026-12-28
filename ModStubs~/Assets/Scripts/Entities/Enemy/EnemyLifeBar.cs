@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MyInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class EnemyLifeBar : MonoBehaviour, IPoolable
 {

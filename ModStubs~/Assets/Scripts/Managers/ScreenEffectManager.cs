@@ -15,6 +15,7 @@ public class ScreenEffectManager : MonoBehaviour
     {
         public ScreenEffectSettings Settings;
         public float Strength;
+        public float ShakeStrength;
         public float Timer;
     }
 
@@ -37,6 +38,11 @@ public class ScreenEffectManager : MonoBehaviour
     /// chromatic aberration and its zoom.
     /// </summary>
     public static void Play(ScreenEffectType type, float strength = 1f)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Same, with a <paramref name="shakeStrength"/> only for the shake.
+    /// </summary>
+    public static void Play(ScreenEffectType type, float strength, float shakeStrength)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Plays the effect of the death of an elite, stronger for the first one of the room.

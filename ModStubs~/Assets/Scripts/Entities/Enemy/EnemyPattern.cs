@@ -200,10 +200,20 @@ public class EnemyPattern : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}    
     public List<EnemyComponents> GetSummonedEnemies()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Last pattern which started to shoot (the current one or a parallel one), set right before the shoot events.
+    /// </summary>
+    public Pattern ShootingPattern { get; set; }
+
     public void SetSummonSource(DamageSourceKey source)
 {throw new System.NotImplementedException();}
     public void SetSummonedByWeapon(Weapon weapon)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// The weapon is found by its name once its owner holds it (saved ally, ally of a player of another machine).
+    /// </summary>
+    public void SetSummonedByWeapon(WeaponId weaponName)
+{throw new System.NotImplementedException();}
     public Weapon GetWeaponThatSummoned()
 {throw new System.NotImplementedException();}
     public Pattern GetCurrentPattern()

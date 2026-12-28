@@ -35,6 +35,11 @@ public class WeaponsController : PlayerBehaviour
 {throw new System.NotImplementedException();}    
     public float GetRightWeaponCooldownPercentage()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Equipped weapon named <paramref name="weaponName"/>, null if it is not equipped.
+    /// </summary>
+    public Weapon FindWeapon(ColorlessOdyssey.WeaponId weaponName)
+{throw new System.NotImplementedException();}
     public List<Weapon> GetWeapons()
 {throw new System.NotImplementedException();}    
     public Weapon GetLeftWeapon()

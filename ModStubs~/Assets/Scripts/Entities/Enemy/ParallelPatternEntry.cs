@@ -15,7 +15,7 @@ public enum ParallelMode
  * A pattern executed in parallel of a host pattern. It never drives the enemy animations.
  */
 [Serializable]
-public class ParallelPatternEntry
+public class ParallelPatternEntry : ISerializationCallbackReceiver
 {
     private enum State
     {
@@ -25,7 +25,7 @@ public class ParallelPatternEntry
     }
 
     [EnumToggleButtons]
-    public ParallelMode Mode ;
+    public ParallelMode Mode = ParallelMode.Continuous;
     [Tooltip("Seconds after the start of the host pattern. 0 = at the start")]
     public float Delay;
     [ShowIf(nameof(Mode), ParallelMode.Continuous)]
@@ -37,7 +37,7 @@ public class ParallelPatternEntry
     public bool UseHostDuration;
     [ShowIf(nameof(FollowsHostDuration)),Range(0.01f, 1f)]
     [Tooltip("Part of the duration of the host. 1 = until its end, 0.5 = half of it")]
-    public float HostDurationRatio ;
+    public float HostDurationRatio = 1f;
     [SerializeReference]
     [InlineProperty]
     public Pattern Pattern;
@@ -51,6 +51,12 @@ public class ParallelPatternEntry
     
 
     public void Setup(RunData runData, EnemyComponents self)
+{throw new System.NotImplementedException();}
+    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// The entries saved before this ratio existed are loaded with 0: they would end at once.
+    /// </summary>
+    public void OnAfterDeserialize()
 {throw new System.NotImplementedException();}
     /**
      * Starts the entry with its host. When the host is used instantly, only the one shot entries are executed.

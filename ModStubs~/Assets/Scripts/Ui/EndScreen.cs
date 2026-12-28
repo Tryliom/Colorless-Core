@@ -5,11 +5,22 @@ using MyInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class EndScreen : MonoBehaviour
+public class EndScreen : MonoBehaviour, IGamepadNavigation
 {
+    
+    /// <summary>
+    /// Bonus of the color shards for the class of <see cref="PermanentData.ShardBonusClass"/>.
+    /// </summary>
+    public const float ClassShardBonus = 0.25f;
 
     public void Display(bool byDeath)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Down from the last line of the relics or of the weapons: the nearest button, instead of the texts between them.
+    /// </summary>
+    public bool TryGetNext(Transform current, Vector2 direction, out Component next)
 {throw new System.NotImplementedException();}    
     public void OnPlayAgain()
 {throw new System.NotImplementedException();}
@@ -26,7 +37,7 @@ public class EndScreen : MonoBehaviour
     public void StartEndless()
 {throw new System.NotImplementedException();}    
     /// <summary>
-    /// Shows <paramref name="text"/> in the bottom right corner (waiting for the other players), hidden when null.
+    /// Shows <paramref name="text"/> at the bottom center (waiting for the other players), hidden when null.
     /// </summary>
     public void SetWaitingText(string text)
 {throw new System.NotImplementedException();}}

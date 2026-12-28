@@ -22,7 +22,7 @@ public class RelicData : ScriptableObject
      * Returns a random relic, excluding the given ones, need to call PreCacheValidRelics before using this method.
      */
     public Relic GetRandomRelic(List<Relic> relicToExclude, PlayerContext player = null)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public Relic GetRelic(string relicUniqueID)
 {throw new System.NotImplementedException();}
     public Relic GetAltarRelic(ThemeColor theme, AltarTier tier, AltarRelicChoice choice)

@@ -350,15 +350,17 @@ public enum SplitMode
 
 /// <summary>Settings used to spawn a burst of projectiles when the carrier projectile is destroyed.</summary>
 [Serializable]
-public class ConcentratedProjectileSettings
+public class ConcentratedProjectileSettings : ISerializationCallbackReceiver
 {
+    private const float DefaultRowSpeedRatio = 0.6f;
+
 	[NumberRangeSettings(NumberType.Int, 1, 50, 1)]
     public NumberRange AmountRange = new NumberRange(5, NumberType.Int);
     [Range(1, 5),Tooltip("Number of rows of projectiles spawned at once, each row has its own amount of projectiles")]
     public int RowCount = 1;
-    [HideIf(nameof(RowCount), 1)]
+    [ShowIf(nameof(HasSeveralRows))]
     [StepRange(0.1f, 2f, 0.05f),Tooltip("Speed multiplier applied for each row after the first one, to separate the rows")]
-    public float RowSpeedRatio = 0.6f;
+    public float RowSpeedRatio = DefaultRowSpeedRatio;
     [Tooltip("If true, the spawned projectiles will inherit all settings from the source projectile before applying the override settings below")]
     public bool CopyFromSource = true;
     [Tooltip("Damage percentage of the source projectile to apply to the spawned projectiles, applied after the source projectile's damage modifiers")]
@@ -378,6 +380,14 @@ public class ConcentratedProjectileSettings
     
     public ProjectileSettings Settings = new();
 
+    private bool HasSeveralRows => RowCount > 1;
+
+    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// The settings saved before the rows existed are loaded with 0 row: no projectile would be spawned.
+    /// </summary>
+    public void OnAfterDeserialize()
+{throw new System.NotImplementedException();}
     /// <summary>Returns the direction of the projectile at the given index according to the split mode.</summary>
     public Vector2 GetDirection(int index, float count, Vector2 sourceDirection, float circleOffset)
 {throw new System.NotImplementedException();}

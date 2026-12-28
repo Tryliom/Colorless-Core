@@ -23,5 +23,5 @@ public enum Tag
     Ray, ProjectileWeapon, RayWeapon, AoeWeapon, GrowRayWeapon, ExplosionAoe, SummonWeapon, SummonWithProjectile, SummonWithAoe,
     HolyAura, InvulnerableEffect, MeleeProjectile, NormalDamage, FireDamage, FrostDamage, ElectricDamage, PoisonDamage, SoulDamage,
     SummonHeal, SummonArmor, FollowAoe, TargetEffect, AmmoWeapon, BuffWithDuration, DebuffWithDuration, Weapon, Shooting, EnergyWeapon, UseMana,
-    ManaWeapon, Planet, Ricochet,
+    ManaWeapon, Planet, Ricochet, SummonWithRay,
 }

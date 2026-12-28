@@ -24,7 +24,6 @@ internal class EffectDictionary : UnitySerializedDictionary<EffectName, EffectIc
 public class EffectsSettings
 {
 	public AcidEffectSettings AcidEffectSettings ;
-	public BlockEffectSettings BlockEffectSettings ;
 	public BleedingEffectSettings BleedingEffectSettings ;
 	public BurnEffectSettings BurnEffectSettings ;
 	public CosmicRadiationEffectSettings CosmicRadiationEffectSettings ;
