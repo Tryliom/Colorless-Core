@@ -8,12 +8,15 @@ using UnityEngine;
 /// </summary>
 public static class SpriteBoundsUtility
 {
+    private const float MinVisibleAlpha = 0.05f;
+
     // Reused by each call
     private static readonly List<Vector2> ShapePoints = new ();
+    // Visible rectangle of each sprite already measured, from its pivot
+    private static readonly Dictionary<Sprite, Rect> VisibleRects = new ();
 
     /// <summary>
     /// Adds the visible part of <paramref name="sprite"/>, placed with the given local transform, to <paramref name="bounds"/>.
-    /// Uses its physics shape (outline of its opaque pixels), or its rectangle when it has none.
     /// </summary>
     /// <param name="bounds">Bounds to grow, in the parent space.</param>
     /// <param name="initialized">False until the first sprite is added, set to true by this method.</param>
@@ -24,6 +27,89 @@ public static class SpriteBoundsUtility
             return;
         }
 
+        var rect = GetVisibleRect(sprite);
+
+        for (var i = 0; i < 4; i++)
+        {
+            var corner = new Vector3(i % 2 == 0 ? rect.xMin : rect.xMax, i < 2 ? rect.yMin : rect.yMax, 0f);
+
+            EncapsulatePoint(ref bounds, ref initialized, localPosition + localRotation * Vector3.Scale(corner, localScale));
+        }
+    }
+
+    /// <summary>
+    /// Rectangle of the visible part of <paramref name="sprite"/> from its pivot, in units: its opaque pixels when its texture is readable,
+    /// then its physics shape, then its whole rectangle.
+    /// </summary>
+    private static Rect GetVisibleRect(Sprite sprite)
+    {
+        if (VisibleRects.TryGetValue(sprite, out var rect))
+        {
+            return rect;
+        }
+
+        // The physics shape can be empty in a build when the texture does not generate it: only used if it has a size
+        if (!TryGetOpaqueRect(sprite, out rect) && !TryGetShapeRect(sprite, out rect))
+        {
+            rect = ToUnits(sprite, 0f, 0f, sprite.rect.width, sprite.rect.height);
+        }
+
+        VisibleRects[sprite] = rect;
+
+        return rect;
+    }
+
+    private static bool TryGetOpaqueRect(Sprite sprite, out Rect rect)
+    {
+        rect = default;
+
+        var texture = sprite.texture;
+
+        // The pixels of a sprite of an atlas are not where its rectangle says
+        if (!texture || !texture.isReadable || sprite.packed)
+        {
+            return false;
+        }
+
+        var spriteRect = sprite.rect;
+        var width = (int) spriteRect.width;
+        var height = (int) spriteRect.height;
+        var pixels = texture.GetPixels((int) spriteRect.x, (int) spriteRect.y, width, height);
+        var minX = width;
+        var minY = height;
+        var maxX = -1;
+        var maxY = -1;
+
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                if (pixels[y * width + x].a <= MinVisibleAlpha)
+                {
+                    continue;
+                }
+
+                minX = Mathf.Min(minX, x);
+                maxX = Mathf.Max(maxX, x);
+                minY = Mathf.Min(minY, y);
+                maxY = Mathf.Max(maxY, y);
+            }
+        }
+
+        if (maxX < 0)
+        {
+            return false;
+        }
+
+        rect = ToUnits(sprite, minX, minY, maxX + 1, maxY + 1);
+
+        return true;
+    }
+
+    private static bool TryGetShapeRect(Sprite sprite, out Rect rect)
+    {
+        var bounds = new Bounds();
+        var initialized = false;
         var shapeCount = sprite.GetPhysicsShapeCount();
 
         for (var i = 0; i < shapeCount; i++)
@@ -32,25 +118,24 @@ public static class SpriteBoundsUtility
 
             foreach (var shapePoint in ShapePoints)
             {
-                EncapsulatePoint(ref bounds, ref initialized, localPosition + localRotation * Vector3.Scale(shapePoint, localScale));
+                EncapsulatePoint(ref bounds, ref initialized, shapePoint);
             }
         }
 
-        if (shapeCount > 0)
-        {
-            return;
-        }
+        rect = new Rect(bounds.min, bounds.size);
 
-        var spriteBounds = sprite.bounds;
-        var min = spriteBounds.min;
-        var max = spriteBounds.max;
+        return rect.width > 0f && rect.height > 0f;
+    }
 
-        for (var i = 0; i < 4; i++)
-        {
-            var corner = new Vector3(i % 2 == 0 ? min.x : max.x, i < 2 ? min.y : max.y, 0f);
+    /// <summary>
+    /// Rectangle given in pixels of <paramref name="sprite"/>, converted to units from its pivot.
+    /// </summary>
+    private static Rect ToUnits(Sprite sprite, float minX, float minY, float maxX, float maxY)
+    {
+        var pivot = sprite.pivot;
+        var unitsPerPixel = 1f / sprite.pixelsPerUnit;
 
-            EncapsulatePoint(ref bounds, ref initialized, localPosition + localRotation * Vector3.Scale(corner, localScale));
-        }
+        return Rect.MinMaxRect((minX - pivot.x) * unitsPerPixel, (minY - pivot.y) * unitsPerPixel, (maxX - pivot.x) * unitsPerPixel, (maxY - pivot.y) * unitsPerPixel);
     }
 
     private static void EncapsulatePoint(ref Bounds bounds, ref bool initialized, Vector3 point)

@@ -94,7 +94,12 @@ public class PermanentData : ScriptableObject
 
     // Will not copy the state if the tutorial is not done or in the hub
     public void CopyStateOfTheGame(RunData runData, bool finished)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// At least one run to show in the history.
+    /// </summary>
+    public bool HasFinishedRun()
+{throw new System.NotImplementedException();}
     public bool HasUnfinishedRun()
 {throw new System.NotImplementedException();}    
     /// <summary>

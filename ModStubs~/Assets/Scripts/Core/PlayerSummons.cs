@@ -20,6 +20,10 @@ public class StoredSummon
 	/// Room where it died (<see cref="RunData.RoomKey"/>): clearing it does not count.
 	/// </summary>
 	public long DeathRoomKey;
+	/// <summary>
+	/// Time of the death (<see cref="Time.time"/>), only used in the hub and by <see cref="PlayerSummons.AutoRevive"/>.
+	/// </summary>
+	[NonSerialized] public float DeathTime;
 }
 
 /// <summary>
@@ -32,6 +36,11 @@ public class PlayerSummons
 {
 
 	public IReadOnlyList<StoredSummon> StoredSummons =>throw null;
+
+	/// <summary>
+	/// Admin menu: the dead summons come back at once, whatever the number of rooms left.
+	/// </summary>
+	public bool AutoRevive { get; set; }
 
 	public PlayerSummons(PlayerContext owner)
 {throw new System.NotImplementedException();}
@@ -61,6 +70,21 @@ public class PlayerSummons
 	/// and spawns the ones of the weapons which are held for the first time.
 	/// </summary>
 	public void Update()
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// True if <paramref name="stored"/> can come back now: its relic or weapon is still owned.
+	/// </summary>
+	public bool CanRevive(StoredSummon stored)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Brings back a dead summon now, next to its owner.
+	/// </summary>
+	public void Revive(StoredSummon stored)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Removes every ally of the player, alive or stored (class change).
+	/// </summary>
+	public void RemoveAll()
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Spawns the summon of <paramref name="relic"/>, unless its owner already has it.

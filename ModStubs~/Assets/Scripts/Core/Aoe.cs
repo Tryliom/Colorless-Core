@@ -242,6 +242,11 @@ public class Aoe : MonoBehaviour, IPoolable
     public void SetTargetPlayer(PlayerContext player)
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// Player set by <see cref="SetTargetPlayer"/>, null once the aoe is back in the pool.
+    /// </summary>
+    public PlayerContext TargetPlayer =>throw null;
+
+    /// <summary>
     /// Source and bonuses used to credit the damage (see <see cref="DamageAttribution"/>).
     /// </summary>
     public AttackDamageInfo DamageInfo { get; } 

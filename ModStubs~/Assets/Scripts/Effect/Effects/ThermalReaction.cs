@@ -10,6 +10,9 @@ public class ThermalReactionEffectSettings
 {
 	[InfoBox("Ratio of the total health lost while being affected by Thermal Reaction to the damage dealt per stack per total time when the effect expires.")]
 	public float RatioMissingHealthToDamagePerStack ;
+	[InfoBox("Maximum damage of the explosion, as a ratio of the health lost during the reaction: its stacks and its duration have no limit.")]
+	public float MaxHealthLostRatio ;
+	public float MaxHealthLostRatioForBoss ;
 }
 
 [Serializable]

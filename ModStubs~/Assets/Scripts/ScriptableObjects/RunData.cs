@@ -255,6 +255,11 @@ public class RunData : ScriptableObject
     public long RoomKey =>throw null;
 
     /// <summary>
+    /// True in the hub, not in the rooms of the tutorial.
+    /// </summary>
+    public bool IsInHub =>throw null;
+
+    /// <summary>
     /// Room prefab instantiated by the room setup of the current scene (not the next one).
     /// </summary>
     [System.NonSerialized] public Room LoadedRoom;
@@ -469,8 +474,9 @@ public class RunData : ScriptableObject
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Drops the weapon of <paramref name="weaponData"/> on the ground, it appears for the players of other machines too.
+    /// With <paramref name="jump"/>, it does a small jump to a nearby place, the same on every machine (<paramref name="jumpSeed"/>, random by default).
     /// </summary>
-    public Weapon DropWeapon(WeaponData weaponData, Vector3 position)
+    public Weapon DropWeapon(WeaponData weaponData, Vector3 position, bool jump = true, int? jumpSeed = null)
 {throw new System.NotImplementedException();}
     public void GoToNextRoom()
 {throw new System.NotImplementedException();}    

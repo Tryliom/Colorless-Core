@@ -155,7 +155,6 @@ namespace ColorlessOdyssey
 		public static ProjectileId EnemyShuriken = new("enemy_shuriken");
 		[ProjectileFlags(ProjectileFlags.Enemy, PlayerVersion = nameof(PlayerMagicArrow))]
 		public static ProjectileId EnemyPulsatingArrow = new("enemy_pulsating_arrow");
-        public static ProjectileId ChainLightning = new("chain_lightning");
 		[ProjectileFlags(ProjectileFlags.Melee)]
 		public static ProjectileId IzanagiSpinAttack = new("izanagi_spin_attack");
         public static ProjectileId ControllableSnowBall = new("controllable_snow_ball");

@@ -21,6 +21,11 @@ public class EndScreen : MonoBehaviour, IGamepadNavigation
     /// Down from the last line of the relics or of the weapons: the nearest button, instead of the texts between them.
     /// </summary>
     public bool TryGetNext(Transform current, Vector2 direction, out Component next)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// The color shards are between the recap and the buttons: the d-pad would always stop on them.
+    /// </summary>
+    public bool IsSkipped(Transform element)
 {throw new System.NotImplementedException();}    
     public void OnPlayAgain()
 {throw new System.NotImplementedException();}

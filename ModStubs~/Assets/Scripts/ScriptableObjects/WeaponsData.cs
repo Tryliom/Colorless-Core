@@ -9,6 +9,9 @@ using UnityEngine;
 public class WeaponsData : ScriptableObject
 {
 
+	// Level 3 green
+	public const int GreenSpikesPerShot = 3;
+
 public StatsData PerfectTimingBoostStats ;
 
     /// <summary>
@@ -36,9 +39,21 @@ public StatsData PerfectTimingBoostStats ;
     public void OnHitLevel3Yellow(GameObject col, bool isFullDamage, PlayerContext owner, DamageSourceKey source)
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// Level 3 green: puts spikes of the stock of the weapon around an attack (up to <see cref="GreenSpikesPerShot"/>, none if the stock is empty).
+    /// </summary>
+    /// <param name="createdObject">The attack.</param>
+    /// <param name="statsToApply">Stats given to the spikes.</param>
+    /// <param name="owner">Player owning the attack.</param>
+    /// <param name="weaponName">Weapon of the attack, None if it was not shot by a weapon.</param>
+    /// <param name="source">Source credited for the damage.</param>
+    /// <param name="parent">Damage information of the attack.</param>
+    public void OnShotLevel3Green(GameObject createdObject, StatsData statsToApply, PlayerContext owner, WeaponId weaponName, DamageSourceKey source, AttackDamageInfo parent)
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// Level 3 green: spikes orbiting around <paramref name="createdObject"/>, owned by the same player (damage, attacks opacity).
     /// </summary>
-    public void OnCreationLevel3Green(GameObject createdObject, StatsData statsToApply, PlayerContext owner, DamageSourceKey source, AttackDamageInfo parent = null)
+    public void OnCreationLevel3Green(GameObject createdObject, StatsData statsToApply, PlayerContext owner, DamageSourceKey source, AttackDamageInfo parent = null,
+        int spikesToAttach = GreenSpikesPerShot)
 {throw new System.NotImplementedException();}    
     public int RecyclePricePerRarity(Rarity rarity)
 {throw new System.NotImplementedException();}}

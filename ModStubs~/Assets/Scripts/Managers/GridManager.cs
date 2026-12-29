@@ -46,7 +46,7 @@ public class GridManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     public Vector3 GetRandomPositionAround(Vector3 position, int radius, bool maxRadius = true, bool fly = false)
 {throw new System.NotImplementedException();}    
-    public Vector3 GetRandomFloorPositionAround(Vector3 position, Vector2 radius, Vector2 minRadius = default)
+    public Vector3 GetRandomFloorPositionAround(Vector3 position, Vector2 radius, Vector2 minRadius = default, bool isSeeded = false)
 {throw new System.NotImplementedException();}    
     public bool IsPositionAccessible(Vector3 position, bool checkHoles = false)
 {throw new System.NotImplementedException();}

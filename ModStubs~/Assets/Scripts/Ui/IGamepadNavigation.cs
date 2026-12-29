@@ -11,4 +11,8 @@ public interface IGamepadNavigation
     /// Returns false to let the cursor find the nearest element.
     /// </summary>
     bool TryGetNext(Transform current, Vector2 direction, out Component next);
-}
+
+    /// <summary>
+    /// True for an element with a description which the d-pad must go past, only reached with the stick.
+    /// </summary>
+    bool IsSkipped(Transform element) {throw new System.NotImplementedException();}}

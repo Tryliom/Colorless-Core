@@ -118,6 +118,12 @@ public class WeaponProjectileSettings
     [InlineProperty]
     public ProjectileOverTimeSettings ProjectileOverTimeSettings = new();
     
+    [BoolTitle("Chain Ray"),Foldout("Chain Ray")]
+    public bool ChainRay;
+    [ShowIf(nameof(ChainRay)),Foldout("Chain Ray")]
+    [InlineProperty]
+    public ChainRaySettings ChainRaySettings = new();
+
     [BoolTitle("Return to Sender"),Foldout("Return to Sender")]
     public bool ReturnToSender;
     [ShowIf(nameof(ReturnToSender)),Foldout("Return to Sender")]
@@ -998,6 +1004,11 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     /// Initializes the weapon stats based on the theme colors and level of the weapon.
     /// </summary>
     public void InitStats()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Takes up to <paramref name="count"/> green spikes from the stock, which gets one back every <see cref="GreenSpikeRefillTime"/>.
+    /// </summary>
+    public int TakeGreenSpikes(int count)
 {throw new System.NotImplementedException();}    
     public float GetMaxCooldown()
 {throw new System.NotImplementedException();}

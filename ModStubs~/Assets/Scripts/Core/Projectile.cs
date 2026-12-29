@@ -263,6 +263,12 @@ public class ProjectileSettings
     [SerializeReference,InlineProperty]
     public ProjectileOverTimeSettings ProjectileOverTimeSettings;
 
+    [BoolTitle,Foldout("ChainRay")]
+    public bool ChainRay;
+    [ShowIf(nameof(ChainRay)),Foldout("ChainRay")]
+    [InlineProperty]
+    public ChainRaySettings ChainRaySettings = new();
+
     /// <summary>
     /// Applies all non-zero settings to the given projectile.
     /// The <paramref name="sender"/> is required to activate <see cref="ReturnToSender"/>; if left null, the ReturnToSender option is ignored.
@@ -310,7 +316,9 @@ public class ProjectileSettings
             Concentrated = Concentrated,
             ConcentratedSettings = ConcentratedSettings?.Clone(),
             ProjectileOverTime = ProjectileOverTime,
-            ProjectileOverTimeSettings = ProjectileOverTimeSettings?.Clone()
+            ProjectileOverTimeSettings = ProjectileOverTimeSettings?.Clone(),
+            ChainRay = ChainRay,
+            ChainRaySettings = ChainRaySettings?.Clone()
         };
     }
 }
@@ -513,8 +521,52 @@ public class ProjectileAttachedRaySettings
     }
 }
 
+/// <summary>
+/// Settings of the ray linking the entities hit by a projectile one after the other: from its shooter to the first target,
+/// then from each target to the next one (e.g. chain lightning, with an invisible projectile).
+/// </summary>
+[Serializable]
+public class ChainRaySettings : ISerializationCallbackReceiver
+{
+    private const float DefaultDamageRatio = 1f;
+    private const float DefaultDuration = 0.3f;
+
+    [Tooltip("Chain lightning if none")]
+    public RayId RayId;
+    [Tooltip("Damage ratio applied from the projectile's damage to the ray's damage. A projectile without damage leaves the default damage of the ray")]
+    public float DamageRatio = DefaultDamageRatio;
+    [StepRange(0.05f, 2f, 0.05f),Tooltip("Lifetime of each ray in seconds")]
+    public float Duration = DefaultDuration;
+    [Tooltip("If false, the rays are stopped by the walls between two targets")]
+    public bool PassThroughWall = true;
+
+    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// The settings saved before this option existed are loaded empty: back to the default values.
+    /// </summary>
+    public void OnAfterDeserialize()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Id of the ray, resolved when it is used: the ids do not have their namespace yet when the settings are created.
+    /// </summary>
+    public RayId GetRayId()
+{throw new System.NotImplementedException();}
+    /// <summary>Returns a copy of these settings.</summary>
+    public ChainRaySettings Clone()
+    {
+        return new ChainRaySettings
+        {
+            RayId = RayId,
+            DamageRatio = DamageRatio,
+            Duration = Duration,
+            PassThroughWall = PassThroughWall
+        };
+    }
+}
+
 public class Projectile : MonoBehaviour, IPoolable
 {
+
     /// <summary>Tracks an enemy currently being pulled and the remaining pull duration.</summary>
     private class EnemyPullData
     {
@@ -653,6 +705,12 @@ private string GetToolAssignmentSummary()
 	private bool _hasAttachedRays;
 	[SerializeField,ShowIf(nameof(_hasAttachedRays)),Foldout("Has Attached Rays"),InfoBox("Rays glued to the projectile, following its position, rotation and scale every frame (similar to what EnergyBall does). Select this projectile in the Scene view to display handles allowing to place and orient each ray.")]
 	private List<ProjectileAttachedRaySettings> _attachedRays = new ();
+
+	[SerializeField,BoolTitle,Foldout("Chain Ray")]
+	private bool _chainRay;
+	[SerializeField,ShowIf(nameof(_chainRay)),Foldout("Chain Ray")]
+	[InlineProperty]
+	private ChainRaySettings _defaultChainRaySettings = new ();
 	
     [Title("Particles Properties")]
     [SerializeField,FormerlySerializedAs("_spawnClouds")]
@@ -906,6 +964,11 @@ private string GetToolAssignmentSummary()
     public void SetConcentratedProjectile(ConcentratedProjectileSettings settings = null)
 {throw new System.NotImplementedException();}    
     public void SetProjectileOverTime(ProjectileOverTimeSettings settings = null)
+{throw new System.NotImplementedException();}
+	/// <summary>
+	/// Links the entities hit by this projectile with rays. When a settings instance is provided it will be used; otherwise the default inspector settings are applied.
+	/// </summary>
+	public void SetChainRay(ChainRaySettings settings = null)
 {throw new System.NotImplementedException();}
 	public ProjectileOverTimeSettings GetProjectileOverTimeSettings()
 {throw new System.NotImplementedException();}

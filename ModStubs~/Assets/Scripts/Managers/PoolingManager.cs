@@ -125,6 +125,12 @@ public class PoolingManager : MonoBehaviour
 {throw new System.NotImplementedException();}
     public Projectile CreateProjectile(ProjectileId type, Vector3 position, bool playerTeam)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Creates a chain lightning: an invisible homing projectile whose targets are linked by electric rays, one more target for each pierce.
+    /// Without base damage on the projectile, the rays have the default damage of their prefab.
+    /// </summary>
+    public Projectile CreateChainLightning(Vector3 position, bool playerTeam)
+{throw new System.NotImplementedException();}
     public Ray CreateRay(RayId type, Vector3 position, bool playerTeam)
 {throw new System.NotImplementedException();}
     public DangerCircle CreateDangerCircle(Vector3 position, DangerType type, float duration = 0f)

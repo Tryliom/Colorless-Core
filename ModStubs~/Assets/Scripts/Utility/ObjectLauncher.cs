@@ -14,6 +14,11 @@ public class ObjectLauncher : MonoBehaviour
 
 	private enum LaunchState { Idle, Flying, Bouncing }
 
+	/// <summary>
+	/// The next launch lands at the same place on every machine using the same <paramref name="seed"/>.
+	/// </summary>
+	public void SetSeed(int seed)
+{throw new System.NotImplementedException();}
 	[Button]
 	public void Launch()
 {throw new System.NotImplementedException();}

@@ -34,5 +34,10 @@ public class WeaponDropAnimator : MonoBehaviour
      */
     public void JustDropped()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Makes the weapon jump from its position to a place near it, the same on every machine using the same <paramref name="seed"/>.
+    /// </summary>
+    public void Jump(int seed)
+{throw new System.NotImplementedException();}
     public bool IsActive()
 {throw new System.NotImplementedException();}}
