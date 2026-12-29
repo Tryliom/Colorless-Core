@@ -148,6 +148,10 @@ public class RoomState
 	public Vector3 LastPlayerPosition;
 	[SerializeReference] public List<GroundItemData> GroundItems ;
 	public bool UseBackRoom;
+	/// <summary>
+	/// Identifier of the modifier that opened the back room, to restore its map and its mat.
+	/// </summary>
+	public string BackRoomModifier;
 	public List<StructureData> StructuresData ;
 	public ThemeColor RoomThemeColor;
 	public float ColorImpact;
@@ -181,6 +185,11 @@ public class RunState
 	/// Ghosts revived in the run (multiplayer), the revives cost more after some.
 	/// </summary>
 	public int ReviveCount;
+	/// <summary>
+	/// Achievements of the player of this machine: perfect rooms in a row and relics already obtained.
+	/// </summary>
+	public int PerfectRoomStreak;
+	public List<string> CollectedRelics ;
 	public DamageDealtDictionary DamageDealtPerType ;
 	/// <summary>
 	/// Mastery level of the weapons at their first experience gain in the run (see <see cref="RunData.WeaponMasteryStartLevels"/>).

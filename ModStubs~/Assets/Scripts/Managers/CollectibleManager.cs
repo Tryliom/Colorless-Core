@@ -10,7 +10,7 @@ public enum CollectibleType
 	GoldCoin, ColorCatalyser, YellowFragment, ColorShard, DiscountCoupon, DoubleMoneyCard, DuplicatorCard,
 	FreeShopCoupon, Heart, LuckyLeaf, HealingPotion, RelicSelector, RerollToken, Rune,
 	BlueEssence, GreenEssence, MagentaEssence, CyanEssence, RedEssence, YellowEssence = 19,
-	ThunderingHeart = 25, ThornyHeart, RelicUpgrader, WeaponChest, TreasureChest
+	ThunderingHeart = 25, ThornyHeart, RelicUpgrader, WeaponChest, TreasureChest, AltarFragment
 }
 
 public enum CollectibleUseType

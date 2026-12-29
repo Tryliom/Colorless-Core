@@ -16,6 +16,10 @@ public class PrefabData : ScriptableObject
 	public DangerCircle DangerCirclePrefab;
 	public AfterImage AfterImagePrefab;
 	public WeaponDropAnimator WeaponDropAnimatorPrefab;
+	[Tooltip("Shown when an altar fragment is picked up, created the first time")]
+	public AltarFragmentMenu AltarFragmentMenuPrefab;
+	[Tooltip("Shown when an achievement is unlocked, created the first time")]
+	public AchievementPopup AchievementPopupPrefab;
 	
 	public Material DefaultSpriteMaterial;
 	public Material OcclusionMaterial;

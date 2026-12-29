@@ -18,6 +18,8 @@ public enum HoverState
 internal class CampPerClassType
 {
     [SerializeField] public ClassTypeEnum ClassType;
+    [Tooltip("Color of the glow around the camp when the class can be unlocked or upgraded")]
+    public Color HighlightColor ;
 
     public Sprite GetCarpet(PermanentData permanentData)
 {throw new System.NotImplementedException();}}
@@ -31,6 +33,5 @@ public class ClassSelector : MonoBehaviour
 {throw new System.NotImplementedException();}
     public void RefreshSprites()
 {throw new System.NotImplementedException();}
-    
     public ClassTypeEnum GetClassType()
 {throw new System.NotImplementedException();}}

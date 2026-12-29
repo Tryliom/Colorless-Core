@@ -167,6 +167,10 @@ public class RunData : ScriptableObject
     
     // Rooms done without taking damage
     public int PerfectRooms;
+    // Rooms with enemies cleared in a row without losing health
+    public int PerfectRoomStreak;
+    // Unique ids of the relics obtained in this run, even if they are no longer owned (without the passives and the altars)
+    public List<string> CollectedRelics ;
     
     // Ghosts revived by the other players in this run, the revives cost more after some (synced by the revive messages)
     public int ReviveCount;

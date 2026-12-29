@@ -11,8 +11,10 @@ using UnityEngine;
 public class AltarData
 {
     public ThemeColor ThemeColor;
+    // Levels already shown in the hub: the altar is hidden without any of them
     public List<bool> Level ;
-    public int Experience ;
+    // Fragments picked up for the next level, back to 0 when it is unlocked in the hub (see Datas.AltarFragmentsPerLevel)
+    public int Fragments;
     public List<int> ChoicePerLevel ;
 }
 
@@ -62,7 +64,7 @@ public class PermanentData : ScriptableObject
     public ClassTypeEnum ShardBonusClass ;
     public List<ClassLevel> ClassLevels ;
     public List<AltarData> Altars ;
-    
+
     public bool IsTutorialDone;
     public TutorialState TutorialState ;
     // True once the player has fully released a charged shot, so the "hold" hint is never shown again
@@ -80,6 +82,9 @@ public class PermanentData : ScriptableObject
 
     // Counters kept between the runs (entities seen and defeated, ...)
     public Statistics Statistics ;
+
+    // Names of the achievements unlocked with this save, whatever is unlocked on Steam
+    public List<string> Achievements ;
 
     /**
      * Him class, a class where you choose which part of other classes you want to use.
@@ -112,9 +117,33 @@ public class PermanentData : ScriptableObject
     public void Check(RunData runData)
 {throw new System.NotImplementedException();}    
     public int GetAltarLevel(ThemeColor themeColor)
-{throw new System.NotImplementedException();}    
-    public bool CanAltarBeUpgraded(ThemeColor themeColor)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Fragments needed by the next level of the altar, 0 when it has all its levels.
+    /// </summary>
+    public int GetAltarFragmentGoal(ThemeColor themeColor)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False when the altar of this color does not exist yet, has all its levels, or already has the fragments of the next one:
+    /// it gets no more fragment until this level is unlocked in the hub, so for the rest of the run.
+    /// </summary>
+    public bool NeedsAltarFragment(ThemeColor themeColor)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when the altar has the fragments of its next level.
+    /// </summary>
+    public bool CanAltarEvolve(ThemeColor themeColor)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Unlocks the next level of the altar and uses its fragments.
+    /// </summary>
+    public void EvolveAltar(ThemeColor themeColor)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Returns false if the achievement was already unlocked with this save.
+    /// </summary>
+    public bool UnlockAchievement(string achievementName)
+{throw new System.NotImplementedException();}
     public AltarData GetAltarData(ThemeColor themeColor)
 {throw new System.NotImplementedException();}    
     public int GetClassLevel(ClassTypeEnum classType)

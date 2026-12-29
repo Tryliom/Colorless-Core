@@ -48,4 +48,10 @@ public class DecorationGenerator : MonoBehaviour
 {
 
     public void PlaceDecorations()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Places the random decorations of a back room already pasted in the grid, <paramref name="offset"/> being the cell of its origin.
+    /// Its content and the way to it are kept free, as well as the tiles <paramref name="excludedTile"/> (flames).
+    /// </summary>
+    public void PlaceBackRoomDecorations(BackRoomLayout layout, Vector3Int offset, TileBase excludedTile)
 {throw new System.NotImplementedException();}}

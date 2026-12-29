@@ -11,7 +11,7 @@ public enum SteamAchievement
     UNLOCK_YELLOW_ALTAR_0, UNLOCK_YELLOW_ALTAR_1, UNLOCK_YELLOW_ALTAR_2,
     DEFEAT_GOLDEN_PILE, DEFEAT_ANGRY_CLOUD, WIN_PYRO, WIN_PSYCHO, WIN_ASTRO,
     WIN_SAMURAI, WIN_SNOWMAN, WIN_SOULREAPER, WIN_HIM, UNLOCK_ASTRO, UNLOCK_SAMURAI,
-    UNLOCK_SNOWMAN, UNLOCK_SOULREAPER, UNLOCK_HIM, ENDLESS_1, ENDLESS_2, ENDLESS_3,
+    UNLOCK_SNOWMAN, UNLOCK_SOULREAPER, UNLOCK_HIM, ENDLESS_1,
     END_UNDER_15MIN, END_UNDER_10MIN, END_UNDER_5MIN, BREAK_50_POTS, BREAK_50_BOXES,
     GAIN_200_GOLD, GAIN_500_GOLD, GAIN_1000_GOLD, GET_10_HEARTS, GET_20_HEARTS,
     GET_30_HEARTS, FIND_LEGENDARY_WEAPON, FIND_UNIQUE_WEAPON, FULL_YELLOW,
@@ -19,20 +19,36 @@ public enum SteamAchievement
     DIE_IN_HOLE, DIE_BY_CUDDLE, DIE_BY_THUNDER, DIE_BY_SACRIFICIAL, ELITE_APOCALYPSE,
     BEAT_BOSS_10SEC, BOSS_APOCALYPSE, REWARD_X5, KABOOM_ON_5_ENEMIES, KABOOM_10_BURNS,
     AC_ON_BOSS, AC_LET_IT_FALL, AC_HIGH_SPEED_COLLISION, SHADOW_SNEAK_5_ENEMIES, ENERGY_ATTACKER_FALLING,
-    I_AM_A_PLANE, HAVE_500_STAR_FRAGMENT, SUPER_KWAK, HAVE_20_SOUL_SWORDS
+    I_AM_A_PLANE, HAVE_500_STAR_FRAGMENT, SUPER_KWAK, HAVE_20_SOUL_SWORDS,
+    GET_20_RELICS, BOSS_HALF_HEART, PERFECT_20_ROOMS, BLOCK_SACRIFICIAL, WIPE_ROOM_COLOR, CLOUD_BY_ELECTRIC,
+    FINISH_TUTORIAL, ROOM_WITHOUT_WEAPON, TARGET_LAST_MOMENT, HAVE_2_SUMMONS, HAVE_5_SUMMONS, WEAPON_LEVEL_30,
+    COMBO_100, GET_SUN
 }
 
 [Serializable]
 public class SteamAchievements
 {
+    /// <summary>
+    /// Hits in a row of the relic Combo needed for <see cref="SteamAchievement.COMBO_100"/>.
+    /// </summary>
+    public const int ComboToReach = 100;
+
 
     public SteamAchievements(RunData runData)
 {throw new System.NotImplementedException();}
     public void Update()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Called before the run is saved, so that the streak of perfect rooms is part of the save.
+    /// </summary>
+    public void OnClearRoom()
+{throw new System.NotImplementedException();}
     public void OnDecorationBreak()
 {throw new System.NotImplementedException();}
     public static void UnlockClass(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Unlocks the achievement in the current save, which shows it in the game, and on Steam: each one is ignored if already done.
+    /// </summary>
     public static void UnlockAchievement(SteamAchievement achievement)
 {throw new System.NotImplementedException();}}

@@ -25,12 +25,22 @@ public class RoomSetup : MonoBehaviour
     /// </summary>
     public void CreatePlayerAura(PlayerContext player)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// To call when solid decorations are added to the room.
+    /// </summary>
+    public void UpdateDecorationsWallColliders()
+{throw new System.NotImplementedException();}
     public void SetupNextRoom()
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Online guest: drops the waves and elites already popped by the host (it does not spawn enemies, but goes on with the right waves if the host leaves).
     /// </summary>
     public void SetWavesLeft(int count, int elitesLeft)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Spawns a torch on a wall.
+    /// </summary>
+    public void SpawnTorch(Vector3 position)
 {throw new System.NotImplementedException();}    
     /// <summary>
     /// Spawns an ally of <paramref name="owner"/> (the local player by default).

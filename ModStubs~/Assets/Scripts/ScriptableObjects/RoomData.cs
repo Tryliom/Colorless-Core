@@ -132,6 +132,9 @@ public class RoomSizeDictionary : UnitySerializedDictionary<RoomSizeType, RoomLi
 [CreateAssetMenu(fileName = "RoomData", menuName = "ScriptableObjects/RoomData", order = 2)]
 public class RoomData : ScriptableObject
 {
+
+    public BackRoomLayout DefaultBackRoom =>throw null;
+    public BackRoomMat BackRoomMat =>throw null;
     
     public float FirstEliteDelay =>throw null;
     public float EliteInterval =>throw null;

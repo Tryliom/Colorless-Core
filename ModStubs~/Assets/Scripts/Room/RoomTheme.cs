@@ -52,6 +52,11 @@ public class RoomTheme : MonoBehaviour
      */
     public void OnFinishRoom()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Hides the decorations that are not compatible with the exterior rooms (torches, carpets...), does nothing in the other rooms.
+    /// </summary>
+    public void HideInteriorDecorations()
+{throw new System.NotImplementedException();}
     /**
      * Will replace floor tiles with the current theme tiles, and do the same for walls and holes. It will also place above wall tiles if needed, and above ground tiles if needed.
      * If the theme is grass, it will also disable decorations that are not compatible with exterior rooms, and set the light intensity to a lower value.

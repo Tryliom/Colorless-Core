@@ -6,13 +6,24 @@ using Random = UnityEngine.Random;
 public class BackRoom : MonoBehaviour
 {
 
+    /// <summary>
+    /// Modifier that opened the back room, null if there is none.
+    /// </summary>
+    public Modifier Modifier { get; private set; }
+
+    /// <summary>
+    /// Where the content of the back room spawns, set by its map.
+    /// </summary>
+    public Vector3 ContentPosition { get; private set; }
+
     public void Reset()
-{throw new System.NotImplementedException();}    
-    public Vector3 GetCenterPosition()
 {throw new System.NotImplementedException();}
     public Structure SpawnStructure(Structure structure)
-{throw new System.NotImplementedException();}    
-    public void SpawnBackRoom()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Opens the wall between the doors and pastes the back room of the modifier behind it (the default one if it has none).
+    /// </summary>
+    public void SpawnBackRoom(Modifier modifier)
+{throw new System.NotImplementedException();}
     public bool HasSpawned()
 {throw new System.NotImplementedException();}}

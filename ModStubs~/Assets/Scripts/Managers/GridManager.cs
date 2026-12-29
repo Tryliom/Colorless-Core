@@ -103,6 +103,17 @@ public class GridManager : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void PrepareRoom(Room room)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Digs the walls of the current room to paste the map of a back room, <paramref name="offset"/> being the cell of its origin.
+    /// The caches and the theme have to be updated after it.
+    /// </summary>
+    public void PasteBackRoom(BackRoomLayout layout, Vector3Int offset)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Updates the colliders of the walls and holes once all the tiles are set.
+    /// </summary>
+    public void UpdateColliders()
+{throw new System.NotImplementedException();}
     /**
      * Sets tiles on a tilemap in a single batch call from a dictionary of position -> tile.
      */

@@ -2,8 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Altar of the hub, hidden until its first level: its levels are unlocked by <see cref="AltarCinematic"/> with the altar fragments.
+/// </summary>
 public class Altar : MonoBehaviour
 {
 
     public ThemeColor GetThemeColor()
+{throw new System.NotImplementedException();}
+    public void UpdateAll()
 {throw new System.NotImplementedException();}}
