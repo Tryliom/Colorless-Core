@@ -68,7 +68,7 @@ public class PlayerInputController : MonoBehaviour
 	/// <summary>
 	/// Duration (in seconds) the reroll and recycle keys must be held to trigger their action.
 	/// </summary>
-	public const float HoldDuration = 1f;
+	public const float HoldDuration = 0.5f;
 
 	/// <summary>
 	/// Progress (0 to 1) of the reroll key being held, 0 when released.
@@ -79,6 +79,10 @@ public class PlayerInputController : MonoBehaviour
 	/// Progress (0 to 1) of the recycle key being held, 0 when released.
 	/// </summary>
 	public float RecycleHoldProgress =>throw null;
+	/// <summary>
+	/// True while the keys are ignored: chat open, text field being edited or window not focused.
+	/// </summary>
+	public bool IsInputBlocked =>throw null;
 
 	/// <summary>
 	/// True while the revive key is held (revive of a ghost during a fight).

@@ -26,6 +26,10 @@ public class PlayerDamage
     /// Element of the attack or of the effect hitting the player.
     /// </summary>
     public DamageType DamageType ;
+    /// <summary>
+    /// The player is immune to this attack: no damage, and none of the feedback or invulnerability of a hit.
+    /// </summary>
+    public bool IsImmune;
 
     public PlayerDamage(ProjectileId projectileId)
 {throw new System.NotImplementedException();}    

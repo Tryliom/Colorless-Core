@@ -24,5 +24,10 @@ public class DamageNumberText : MonoBehaviour
      */
     public float GetDisplayWidth(float baseWidth, float extraWidthPerDigit)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Stops following the target (dead): the text stays in place until it fades out.
+    /// </summary>
+    public void Detach()
+{throw new System.NotImplementedException();}
     public void Deactivate()
 {throw new System.NotImplementedException();}}

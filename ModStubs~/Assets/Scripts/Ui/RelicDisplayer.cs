@@ -37,6 +37,15 @@ public class RelicDisplayer : MonoBehaviour
     public Action<Relic> OnClick;
 
     /// <summary>
+    /// True when the previous and next level keys (see <see cref="RelicLevelInput"/>) change the level shown by this displayer:
+    /// the shared tooltip while it is shown, else the hovered card or the one of the glossary. Only in the menus, as the keys are used in game.
+    /// </summary>
+    public bool CanPreviewLevels
+    {
+        get
+=>throw null;    }
+
+    /// <summary>
     /// The card leaves its menu: it flies to <paramref name="screenPosition"/> (UI position) while turning on itself, with a pause between two turns,
     /// showing its back then its front at each turn, and is destroyed at the end.
     /// </summary>

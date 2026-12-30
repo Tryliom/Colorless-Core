@@ -212,7 +212,15 @@ public class Relic : MonoBehaviour
     /// </summary>
     public bool HasMinifiedDescription()
 {throw new System.NotImplementedException();}    
-    public string GetUpgradeDescription(bool minified = false)
+    /// <summary>
+    /// Description at <paramref name="level"/>, whatever the level of the relic.
+    /// </summary>
+    public string GetLevelDescription(int level, bool minified = false)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Description of the upgrade from <paramref name="fromLevel"/> to the next level, with the differences in orange.
+    /// </summary>
+    public string GetUpgradeDescription(int fromLevel, bool minified = false)
 {throw new System.NotImplementedException();}    
     /**
      * Need to override this (without using base.GetDescriptionForLevel) if the relic has an extra description that is updated with its data.

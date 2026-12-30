@@ -14,7 +14,12 @@ public class DamageNumberManager : MonoBehaviour
     {
         public readonly Dictionary<EffectName, DamageNumberText> EffectTexts ;
         public readonly Dictionary<DamageType, DamageNumberText> DamageTypeTexts ;
-        public IReadOnlyList<DamageNumberText> ActiveTexts =>throw null;
+        
+        // The enemy is reused by the pool once dead: its handle tells it is gone
+        public readonly EnemyHandle Handle;
+
+        public EnemyDamageData(EnemyComponents enemy)
+{throw new System.NotImplementedException();}        public IReadOnlyList<DamageNumberText> ActiveTexts =>throw null;
 
         public void RegisterText(DamageNumberText text) {throw new System.NotImplementedException();}        public void UnregisterText(DamageNumberText text) {throw new System.NotImplementedException();}    }
 

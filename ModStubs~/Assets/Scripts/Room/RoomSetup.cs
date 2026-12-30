@@ -82,6 +82,7 @@ public class RoomSetup : MonoBehaviour
 {throw new System.NotImplementedException();}
     /// <summary>
     /// The <paramref name="index"/>-th accessible position around <paramref name="origin"/>, to place a player next to another without a wall (origin if none is free).
+    /// The index 0 is the first player: exactly at the origin.
     /// </summary>
     public Vector3 GetFreePositionAround(Vector3 origin, int index)
 {throw new System.NotImplementedException();}

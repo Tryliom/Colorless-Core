@@ -128,7 +128,8 @@ public class RunData : ScriptableObject
     public readonly List<WeaponId> NewWeapons ;
 
     [Header("Managers")]
-    public EntityManager EntityManager;
+    // Null until the first room: when serialized, Unity creates one without its constructor, with null lists
+    [System.NonSerialized] public EntityManager EntityManager;
     public TimeStorage TimeStorage;
 
     /// <summary>
