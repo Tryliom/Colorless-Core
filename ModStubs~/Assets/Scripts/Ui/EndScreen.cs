@@ -19,6 +19,7 @@ public class EndScreen : MonoBehaviour, IGamepadNavigation
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Down from the last line of the relics or of the weapons: the nearest button, instead of the texts between them.
+    /// Left and right from a button: only the other one, never the recap above.
     /// </summary>
     public bool TryGetNext(Transform current, Vector2 direction, out Component next)
 {throw new System.NotImplementedException();}

@@ -213,6 +213,11 @@ public class Ray : MonoBehaviour, IPoolable
 {throw new System.NotImplementedException();}
     public void OnUpdate(float deltaTime)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Keeps the body straight until this ray goes back to the pool (e.g. when something has to follow it exactly).
+    /// </summary>
+    public void DisableBend()
+{throw new System.NotImplementedException();}
     /**
      * Sets this ray's base direction (in degrees, world space, around Z), used as the reference homing bends away
      * from. Used by callers that drive this ray's transform directly instead of through SetAttachedObject (e.g.

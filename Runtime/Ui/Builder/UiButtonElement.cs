@@ -29,6 +29,9 @@ public class UiButtonElement : UiElement
     private readonly List<Image> _iconLayers = new ();
     private bool _compactLabel;
     private float _compactFontSize;
+    private bool _shrinkCompactLabel;
+    // Smallest size of a compact label reduced to fit in the button, relative to its normal size
+    private const float MinShrinkRatio = 0.5f;
     private const float CompactFontRatio = 0.6f;
 
     public Button Button => _button;
@@ -175,16 +178,23 @@ public class UiButtonElement : UiElement
     /// Small button with a single symbol (e.g. "x", "+"): the text uses the whole button with a fixed size
     /// (<paramref name="fontSize"/>, 0 = 60% of the button height) and the drawn glyph is centered in the button,
     /// from its metrics (the lines of the pixel font leave space above lowercase symbols).
+    /// <paramref name="shrinkToFit"/>: for a whole line of text, reduced when it is wider than the button.
     /// </summary>
-    public UiButtonElement SetCompactLabel(float fontSize = 0f)
+    public UiButtonElement SetCompactLabel(float fontSize = 0f, bool shrinkToFit = false)
     {
         _compactLabel = true;
+        _shrinkCompactLabel = shrinkToFit;
         _compactFontSize = fontSize;
 
         if (_label)
         {
             _label.alignment = TMPro.TextAlignmentOptions.Center;
-            _label.enableAutoSizing = false;
+            _label.enableAutoSizing = shrinkToFit;
+
+            if (shrinkToFit)
+            {
+                _label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            }
         }
 
         UpdateContentLayout();
@@ -264,8 +274,20 @@ public class UiButtonElement : UiElement
                 var offset = GetGlyphCenterOffset(fontSize);
 
                 _label.fontSize = fontSize;
-                textRect.offsetMin = offset;
-                textRect.offsetMax = offset;
+
+                if (_shrinkCompactLabel)
+                {
+                    _label.fontSizeMax = fontSize;
+                    _label.fontSizeMin = fontSize * MinShrinkRatio;
+                    // Only the vertical centering: the text is a whole line
+                    textRect.offsetMin = new Vector2(TextHorizontalPadding * 0.5f, offset.y);
+                    textRect.offsetMax = new Vector2(-TextHorizontalPadding * 0.5f, offset.y);
+                }
+                else
+                {
+                    textRect.offsetMin = offset;
+                    textRect.offsetMax = offset;
+                }
             }
             else
             {

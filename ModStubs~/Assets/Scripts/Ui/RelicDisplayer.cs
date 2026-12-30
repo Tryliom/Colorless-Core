@@ -46,6 +46,11 @@ public class RelicDisplayer : MonoBehaviour
 =>throw null;    }
 
     /// <summary>
+    /// Forgets the levels previewed for each relic (last menu closed).
+    /// </summary>
+    public static void ForgetPreviewLevels()
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// The card leaves its menu: it flies to <paramref name="screenPosition"/> (UI position) while turning on itself, with a pause between two turns,
     /// showing its back then its front at each turn, and is destroyed at the end.
     /// </summary>

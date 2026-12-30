@@ -97,6 +97,7 @@ public class RunData : ScriptableObject
     public MultiplayerSettingsData MultiplayerSettingsData;
     public CollectibleData CollectibleData;
     public PrefabData PrefabData;
+    public SteamAchievementDatabase AchievementDatabase;
     /// <summary>
     /// Templates of the color hearts, each player uses its own copies (<see cref="PlayerContext.ColorHearts"/>).
     /// </summary>
@@ -594,6 +595,21 @@ public class RunData : ScriptableObject
     /// those of a player of another machine come from its owner (<see cref="NetworkAllies"/>).
     /// </summary>
     public bool CanSummon(PlayerContext owner = null)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False while the relic must be unlocked by an achievement. What was already found stays available, as everything does while testing a mod.
+    /// </summary>
+    public bool IsRelicAvailable(Relic relic)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Same as <see cref="IsRelicAvailable"/> for a weapon.
+    /// </summary>
+    public bool IsWeaponAvailable(Weapon weapon)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False while the feature must be unlocked by an achievement. Always available while testing a mod and in expo mode.
+    /// </summary>
+    public bool IsFeatureAvailable(AchievementFeature feature)
 {throw new System.NotImplementedException();}
     public bool IsRelicDiscovered(Relic relic)
 {throw new System.NotImplementedException();}

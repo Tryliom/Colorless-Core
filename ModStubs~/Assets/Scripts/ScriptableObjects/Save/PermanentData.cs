@@ -85,6 +85,10 @@ public class PermanentData : ScriptableObject
 
     // Names of the achievements unlocked with this save, whatever is unlocked on Steam
     public List<string> Achievements ;
+    // Names of the achievements whose color shards were claimed in the journal of the hub
+    public List<string> ClaimedAchievements ;
+    // Features unlocked by an achievement which already appeared in the hub
+    public List<AchievementFeature> ShownFeatures ;
 
     /**
      * Him class, a class where you choose which part of other classes you want to use.
@@ -99,11 +103,6 @@ public class PermanentData : ScriptableObject
 
     // Will not copy the state if the tutorial is not done or in the hub
     public void CopyStateOfTheGame(RunData runData, bool finished)
-{throw new System.NotImplementedException();}
-    /// <summary>
-    /// At least one run to show in the history.
-    /// </summary>
-    public bool HasFinishedRun()
 {throw new System.NotImplementedException();}
     public bool HasUnfinishedRun()
 {throw new System.NotImplementedException();}    
@@ -143,6 +142,11 @@ public class PermanentData : ScriptableObject
     /// Returns false if the achievement was already unlocked with this save.
     /// </summary>
     public bool UnlockAchievement(string achievementName)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Returns the color shards to give for the achievement, 0 if it is locked or already claimed.
+    /// </summary>
+    public int ClaimAchievement(SteamAchievementDatabase.Entry achievement)
 {throw new System.NotImplementedException();}
     public AltarData GetAltarData(ThemeColor themeColor)
 {throw new System.NotImplementedException();}    

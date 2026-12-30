@@ -144,7 +144,7 @@ public class PlayerInputController : MonoBehaviour
     public void OnPlayerSpecialAttack(InputValue context)
 {throw new System.NotImplementedException();}    
     public void OnPlayerDash(InputValue context)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public void OnPlayerPickup(InputValue context)
 {throw new System.NotImplementedException();}
     public void OnPlayerRevive(InputValue context)

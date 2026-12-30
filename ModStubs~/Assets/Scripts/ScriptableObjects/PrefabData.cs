@@ -20,6 +20,8 @@ public class PrefabData : ScriptableObject
 	public AltarFragmentMenu AltarFragmentMenuPrefab;
 	[Tooltip("Shown when an achievement is unlocked, created the first time")]
 	public AchievementPopup AchievementPopupPrefab;
+	[Tooltip("Menu of the book of the hub (runs and achievements), created the first time")]
+	public JournalMenu JournalMenuPrefab;
 	
 	public Material DefaultSpriteMaterial;
 	public Material OcclusionMaterial;

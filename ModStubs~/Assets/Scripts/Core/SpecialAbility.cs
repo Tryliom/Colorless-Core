@@ -138,6 +138,10 @@ public class SpecialAbility : MonoBehaviour
     public virtual void Use() {throw new System.NotImplementedException();}    
     protected virtual void OnEndUseTime() {throw new System.NotImplementedException();}
     /// <summary>
+    /// Called on every machine when the player using this ability dies: stops what is in progress.
+    /// </summary>
+    public virtual void OnOwnerDeath() {throw new System.NotImplementedException();}
+    /// <summary>
     /// Whether the end of the use time consumes a charge. False for abilities calling StartCooldown themselves
     /// at the end of their use (each call consumes a charge).
     /// </summary>

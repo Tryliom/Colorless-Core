@@ -22,7 +22,7 @@ public enum SteamAchievement
     I_AM_A_PLANE, HAVE_500_STAR_FRAGMENT, SUPER_KWAK, HAVE_20_SOUL_SWORDS,
     GET_20_RELICS, BOSS_HALF_HEART, PERFECT_20_ROOMS, BLOCK_SACRIFICIAL, WIPE_ROOM_COLOR, CLOUD_BY_ELECTRIC,
     FINISH_TUTORIAL, ROOM_WITHOUT_WEAPON, TARGET_LAST_MOMENT, HAVE_2_SUMMONS, HAVE_5_SUMMONS, WEAPON_LEVEL_30,
-    COMBO_100, GET_SUN
+    COMBO_100, GET_SUN, FIND_10_WEAPONS, FIND_30_RELICS
 }
 
 [Serializable]
@@ -44,6 +44,11 @@ public class SteamAchievements
     public void OnClearRoom()
 {throw new System.NotImplementedException();}
     public void OnDecorationBreak()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Called when a weapon or a relic is found for the first time: counted over all the runs of the save.
+    /// </summary>
+    public static void CheckDiscoveries()
 {throw new System.NotImplementedException();}
     public static void UnlockClass(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}

@@ -49,6 +49,11 @@ public class Collectible : GroundItem
     /// True for a collectible only the ghosts (dead players) of this machine attract and pick up.
     /// </summary>
     public virtual bool IsForGhosts =>throw null;
+
+    /// <summary>
+    /// True if a ghost still receives this collectible: the ghost shards, and what is kept after the run.
+    /// </summary>
+    protected virtual bool IsGivenToGhosts =>throw null;
     
     protected void PickedUp()
 {throw new System.NotImplementedException();}
@@ -62,9 +67,9 @@ public class Collectible : GroundItem
 {throw new System.NotImplementedException();}
     /// <summary>
     /// End of the room: picked up at once by the local player if it can collect it.
-    /// Returns false (nothing given) if it cannot.
+    /// Returns false (nothing given) if it cannot. <paramref name="evenDead"/>: end of the run, given to a dead player too.
     /// </summary>
-    public bool TryForcePickup()
+    public bool TryForcePickup(bool evenDead = false)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// False if <paramref name="player"/> has no use of this collectible (e.g. a red heart at full health): it neither attracts nor collects it.

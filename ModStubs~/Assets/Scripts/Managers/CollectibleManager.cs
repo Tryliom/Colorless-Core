@@ -24,7 +24,11 @@ public class CollectibleManager : MonoBehaviour
 	public IReadOnlyList<GroundItem> GroundItems =>throw null;
 	public IReadOnlyList<Weapon> WeaponsOnGround =>throw null;
 	
-	public void CollectAllActiveCollectibles(CollectibleType type = CollectibleType.None)
+	/// <summary>
+	/// Picks up at once everything left on the ground (or only the collectibles of <paramref name="type"/>).
+	/// <paramref name="evenDead"/>: end of the run, the collectibles are given to a dead player too.
+	/// </summary>
+	public void CollectAllActiveCollectibles(CollectibleType type = CollectibleType.None, bool evenDead = false)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// End of the room: the collectibles picked up on contact fly to the players, the others are picked up at once
