@@ -526,12 +526,68 @@ public class ModData : ScriptableObject
 
     private bool RunExport(string target)
     {
-        if (Export(target))
+        var displayName = DisplayName;
+        var isExported = Export(target);
+
+        RestoreRelics();
+
+        if (isExported)
         {
             return true;
         }
 
-        Debug.LogError($"[ModExport] The export of {DisplayName} failed.", this);
+        Debug.LogError($"[ModExport] The export of {displayName} failed.", this);
+
+        return false;
+    }
+
+    /// <summary>
+    /// The class of a custom relic is on its prefab, and the export replaces it for a while: this ModData, which stays loaded, keeps
+    /// a reference to the destroyed component. Its identifier still leads to the restored one.
+    /// </summary>
+    private void RestoreRelics()
+    {
+        if (!this)
+        {
+            return;
+        }
+
+        var relics = new UnityEditor.SerializedObject(this).FindProperty(nameof(Relics));
+
+        for (var i = 0; i < Relics.Count; i++)
+        {
+            if (!Relics[i])
+            {
+                Relics[i] = relics.GetArrayElementAtIndex(i).objectReferenceValue as Relic;
+            }
+        }
+    }
+
+    /// <summary>A missing prefab would be left out of the mod without any message.</summary>
+    private bool HasMissingPrefab()
+    {
+        var missing = HasMissing(Weapons) ? nameof(Weapons) : HasMissing(Projectiles) ? nameof(Projectiles) : HasMissing(Rays) ? nameof(Rays)
+            : HasMissing(Aoes) ? nameof(Aoes) : HasMissing(Relics) ? nameof(Relics) : HasMissing(Enemies) ? nameof(Enemies) : null;
+
+        if (missing == null)
+        {
+            return false;
+        }
+
+        Debug.LogError($"[ModExport] A prefab is missing in the {missing} of the ModData: choose it again or remove the empty line.", this);
+
+        return true;
+    }
+
+    private static bool HasMissing<T>(List<T> prefabs) where T : UnityEngine.Object
+    {
+        foreach (var prefab in prefabs)
+        {
+            if (!prefab)
+            {
+                return true;
+            }
+        }
 
         return false;
     }
@@ -548,6 +604,14 @@ public class ModData : ScriptableObject
 
         // The dependencies are read from the saved assets
         UnityEditor.AssetDatabase.SaveAssets();
+
+        // A prefab imported again since its last use may have replaced its mod script
+        RestoreRelics();
+
+        if (HasMissingPrefab())
+        {
+            return false;
+        }
 
         // Read first: the bundle build unloads the prefabs and the localization
         var textOwners = GetTextOwners();

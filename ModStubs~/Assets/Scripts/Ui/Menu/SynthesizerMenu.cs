@@ -16,10 +16,10 @@ public class SynthesizerMenu : BaseMenu
     protected override void OnHide(bool byEscape = false)
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Removes the weapons from the menu, so they are placed again the next time it is opened.
-    /// Needed when the list of weapons changes, such as after a mod reload.
+    /// Removes the weapons and the relics from the menu, so they are placed again the next time it is opened.
+    /// Needed when their list changes, such as after a mod reload.
     /// </summary>
-    public void ClearWeapons()
+    public void ClearContent()
 {throw new System.NotImplementedException();}
     public void UnlockAll()
 {throw new System.NotImplementedException();}
