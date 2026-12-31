@@ -9,12 +9,45 @@ namespace ColorlessOdyssey
 	/// <summary>
 	/// Shared dropdown drawing of the string based ids (weapon, aoe, ray, enemy). Mods are grouped by namespace, base game ids are at the root.
 	/// </summary>
+	[InitializeOnLoad]
 	internal static class IdDrawerUtility
 	{
+		private static readonly GUIContent MeasureContent = new ();
+
+		static IdDrawerUtility()
+		{
+			MyInspector.Editor.MyInspectorExtensions.CustomKeyWidth = GetWidth;
+		}
+
+		/// <summary>Width of the dropdown showing the whole name of an id, 0 for another type.</summary>
+		private static float GetWidth(SerializedProperty property)
+		{
+			switch (property.type)
+			{
+				case nameof(ProjectileId):
+				case nameof(WeaponId):
+				case nameof(RayId):
+				case nameof(AoeId):
+				case nameof(RelicId):
+				case nameof(EnemyId):
+				case nameof(StatId):
+					MeasureContent.text = GetText(property.FindPropertyRelative("_value").stringValue);
+
+					return EditorStyles.miniPullDown.CalcSize(MeasureContent).x;
+				default:
+					return 0f;
+			}
+		}
+
+		private static string GetText(string id)
+		{
+			return string.IsNullOrEmpty(id) ? "<none>" : ProjectileIdRegistry.ToDisplayName(id);
+		}
+
 		public static void Draw(Rect position, SerializedProperty property, GUIContent label, string title, Func<List<string>> getIds)
 		{
 			var valueProperty = property.FindPropertyRelative("_value");
-			var currentText = string.IsNullOrEmpty(valueProperty.stringValue) ? "<none>" : ProjectileIdRegistry.ToDisplayName(valueProperty.stringValue);
+			var currentText = GetText(valueProperty.stringValue);
 
 			EditorGUI.BeginProperty(position, label, property);
 
@@ -29,6 +62,8 @@ namespace ColorlessOdyssey
 					serializedObject.Update();
 					serializedObject.FindProperty(path).stringValue = selected;
 					serializedObject.ApplyModifiedProperties();
+					// The key column of a dictionary follows the width of the new name
+					MyInspector.Editor.MyListDrawer.ClearHeightCache();
 				});
 
 				dropdown.Show(position);

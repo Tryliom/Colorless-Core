@@ -551,7 +551,9 @@ public class StatsData
     // Mods
 
     [Tooltip("Stats added by the mods. In percentage: 0.1 = 10%")]
-    [SerializeField,Foldout("Mods")] private ModStatDictionary _modStats;
+    [ShowIf(nameof(ShowModStats))]
+    [SerializeField] private ModStatDictionary _modStats;
+    private bool ShowModStats => CanShowField || _modStats is { Count: > 0 };
 
     /// <summary>Replaces the stats of the mods written between angle brackets by their value, ex: &lt;MY_MOD:RESONANCE&gt;%.</summary>
     public string InsertModStats(string text)
