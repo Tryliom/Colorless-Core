@@ -33,6 +33,8 @@ namespace ColorlessOdyssey
         // Filled by the export
         [SerializeField, HideInInspector] private List<BakedScript> _bakedScripts = new();
         [SerializeField, HideInInspector] private List<Object> _references = new();
+        // Serialized to be known by the copies: their scripts are already there
+        [SerializeField, HideInInspector] private bool _isPrefabBuilt;
 
         /// <summary>
         /// Set by the game. Must only return types of the loaded mod, otherwise a prefab could add any component.
@@ -78,7 +80,8 @@ namespace ColorlessOdyssey
             {
                 host._isBuilt = true;
 
-                if (host.gameObject.activeSelf)
+                // The scripts of a copy are already there, this one is awoken before them
+                if (host.gameObject.activeSelf && !host._isPrefabBuilt)
                 {
                     deactivated.Add(host.gameObject);
                     host.gameObject.SetActive(false);
@@ -104,6 +107,16 @@ namespace ColorlessOdyssey
                     deactivated[i].SetActive(true);
                 }
             }
+        }
+
+        /// <summary>
+        /// Adds the scripts to an inactive object which is then used as a prefab: Unity copies them with the instances, except the
+        /// values of the classes declared by the mod, restored when the instance is awoken.
+        /// </summary>
+        public void BuildPrefab()
+        {
+            Build();
+            _isPrefabBuilt = true;
         }
 
         /// <summary>The baked scripts come first, so their index in <see cref="_addedScripts"/> is the one in the data.</summary>
@@ -167,8 +180,12 @@ namespace ColorlessOdyssey
                     continue;
                 }
 
-                ModValueSerializer.Read(script, _bakedScripts[i].Data, ReadReference, TypeResolver);
-                script.enabled = _bakedScripts[i].Enabled;
+                ModValueSerializer.Read(script, _bakedScripts[i].Data, ReadReference, TypeResolver, _isPrefabBuilt);
+
+                if (!_isPrefabBuilt)
+                {
+                    script.enabled = _bakedScripts[i].Enabled;
+                }
             }
         }
 

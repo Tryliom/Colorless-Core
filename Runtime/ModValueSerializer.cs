@@ -60,14 +60,16 @@ namespace ColorlessOdyssey
         /// <param name="data">Result of <see cref="Write"/>.</param>
         /// <param name="references">Reads the references to Unity objects.</param>
         /// <param name="resolveModType">Returns the mod class of this full name, null if there is none.</param>
-        public static void Read(object target, byte[] data, ReferenceReader references, Func<string, Type> resolveModType)
+        /// <param name="onlyModFields">Skips the fields of the parent classes which are not declared by the mod.</param>
+        public static void Read(object target, byte[] data, ReferenceReader references, Func<string, Type> resolveModType,
+            bool onlyModFields = false)
         {
             var context = new ReadContext { References = references, ResolveModType = resolveModType };
 
             using var stream = new MemoryStream(data);
             using var reader = new BinaryReader(stream);
 
-            ReadFields(reader, target, context);
+            ReadFields(reader, target, context, onlyModFields ? target.GetType().Assembly : null);
         }
 
         /// <summary>The Unity structs (Vector3, Rect...) are saved with all their fields, the other types with the serialized ones.</summary>
@@ -177,7 +179,7 @@ namespace ColorlessOdyssey
             }
         }
 
-        private static void ReadFields(BinaryReader reader, object target, ReadContext context)
+        private static void ReadFields(BinaryReader reader, object target, ReadContext context, Assembly onlyFieldsOf = null)
         {
             var fields = GetFields(target.GetType());
             var count = reader.ReadInt32();
@@ -185,18 +187,19 @@ namespace ColorlessOdyssey
             for (var i = 0; i < count; i++)
             {
                 var key = reader.ReadString();
-                var data = reader.ReadBytes(reader.ReadInt32());
+                var size = reader.ReadInt32();
+                var end = reader.BaseStream.Position + size;
 
                 foreach (var (fieldKey, field, isManaged) in fields)
                 {
-                    if (fieldKey != key)
+                    if (fieldKey != key || (onlyFieldsOf != null && field.DeclaringType!.Assembly != onlyFieldsOf))
                     {
                         continue;
                     }
 
                     try
                     {
-                        using var stream = new MemoryStream(data);
+                        using var stream = new MemoryStream(reader.ReadBytes(size));
                         using var fieldReader = new BinaryReader(stream);
 
                         field.SetValue(target, ReadValue(fieldReader, field.FieldType, isManaged, field.GetValue(target), context));
@@ -208,6 +211,9 @@ namespace ColorlessOdyssey
 
                     break;
                 }
+
+                // Unknown or skipped field
+                reader.BaseStream.Position = end;
             }
 
             if (target is ISerializationCallbackReceiver receiver)

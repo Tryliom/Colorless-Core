@@ -23,14 +23,11 @@ namespace ColorlessOdyssey
     {
         public readonly ModTextKind Kind;
         public readonly string Id;
-        /// <summary>Number of levels of a relic, each one can have a description.</summary>
-        public readonly int LevelCount;
 
-        public ModTextOwner(ModTextKind kind, string id, int levelCount = 0)
+        public ModTextOwner(ModTextKind kind, string id)
         {
             Kind = kind;
             Id = id;
-            LevelCount = levelCount;
         }
 
         /// <summary>"my_mod:the_orb" becomes "THE_ORB"</summary>
@@ -119,13 +116,9 @@ namespace ColorlessOdyssey
                 {
                     keys.Add(new TextKey(ModLocalization.RelicsTable, key + ModLocalization.NameSuffix, true));
 
-                    for (var i = 0; i < owner.LevelCount; i++)
-                    {
-                        // The other levels can keep the text of the first one
-                        keys.Add(new TextKey(ModLocalization.RelicsTable, key + ModLocalization.LevelSuffix + i, i == 0));
-                        keys.Add(new TextKey(ModLocalization.RelicsTable, key + ModLocalization.LevelSuffix + i + ModLocalization.MinifiedSuffix, false));
-                    }
-
+                    // The other levels use the text of the first one, their keys are only added by hand when it changes
+                    keys.Add(new TextKey(ModLocalization.RelicsTable, key + ModLocalization.LevelSuffix + 0, true));
+                    keys.Add(new TextKey(ModLocalization.RelicsTable, key + ModLocalization.LevelSuffix + 0 + ModLocalization.MinifiedSuffix, false));
                     keys.Add(new TextKey(ModLocalization.GlossaryTable, ModLocalization.RelicGlossaryPrefix + key, false));
                     break;
                 }

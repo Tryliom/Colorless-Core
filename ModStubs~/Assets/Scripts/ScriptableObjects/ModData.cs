@@ -80,6 +80,12 @@ public class ModData : ScriptableObject
     [SerializeField,HideInInspector] private byte[] _controllerData;
     [SerializeField,HideInInspector] private List<UnityEngine.Object> _controllerReferences = new();
 
+    // A relic whose class is declared by the mod has no Relic component in a bundle: referenced by its GameObject
+    [SerializeField,HideInInspector] private List<GameObject> _relicPrefabs = new();
+
+    /// <summary>Prefabs of the relics of an exported mod, without Relic component when their class is declared by the mod.</summary>
+    public IReadOnlyList<GameObject> RelicPrefabs => _relicPrefabs;
+
     /// <summary>Full name of the class of the controller in an exported mod, empty without controller.</summary>
     public string ControllerTypeName => _controllerTypeName;
 
@@ -154,7 +160,7 @@ public class ModData : ScriptableObject
         {
             if (relic)
             {
-                owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Relic, GetId(relic), GetLevelCount(relic)));
+                owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Relic, GetId(relic)));
             }
         }
 
@@ -179,11 +185,6 @@ public class ModData : ScriptableObject
     private static string GetId(Relic relic)
     {
         return new UnityEditor.SerializedObject(relic).FindProperty("_id").FindPropertyRelative(IdValueField).stringValue;
-    }
-
-    private static int GetLevelCount(Relic relic)
-    {
-        return new UnityEditor.SerializedObject(relic).FindProperty("_levels").arraySize;
     }
 
     /// <summary>Writes the texts in <paramref name="target"/>, removes the previous ones when the mod has none.</summary>
@@ -592,6 +593,16 @@ public class ModData : ScriptableObject
             WriteControllerValues(Controller, new List<UnityEngine.Object>(), managedTypeNames);
         }
 
+        var relicPaths = new List<string>();
+
+        foreach (var relic in Relics)
+        {
+            if (relic)
+            {
+                relicPaths.Add(UnityEditor.AssetDatabase.GetAssetPath(relic));
+            }
+        }
+
         // The mod scripts of the prefabs are replaced until the end of the export
         using var baker = ColorlessOdyssey.ModPrefabBaker.Bake(prefabsToBake,
             behaviour => IsModBehaviour(behaviour, scriptsRoot), rootTypeNames, managedTypeNames, errors);
@@ -616,7 +627,7 @@ public class ModData : ScriptableObject
 
         // A unique name per export, as Unity refuses to load two bundles with the same internal name
         var bundleName = $"mod_{System.DateTime.UtcNow.Ticks}";
-        var hasBundle = BuildBundle(assetPath, buildFolder, bundleName);
+        var hasBundle = BuildBundle(assetPath, buildFolder, bundleName, relicPaths);
 
         if (!hasBundle)
         {
@@ -668,9 +679,10 @@ public class ModData : ScriptableObject
     private const string ExportedCopyName = "__ModExport.asset";
 
     /// <summary>
-    /// Builds the bundle from a temporary copy of the ModData, where the controller is replaced by its class name and values.
+    /// Builds the bundle from a temporary copy of the ModData, where the controller is replaced by its class name and values, and
+    /// the relics by their GameObjects.
     /// </summary>
-    private bool BuildBundle(string assetPath, string buildFolder, string bundleName)
+    private bool BuildBundle(string assetPath, string buildFolder, string bundleName, List<string> relicPaths)
     {
         var copyPath = System.IO.Path.GetDirectoryName(assetPath)!.Replace('\\', '/') + "/" + ExportedCopyName;
 
@@ -690,6 +702,14 @@ public class ModData : ScriptableObject
             var controller = copy.Controller;
 
             copy.ModName = DisplayName;
+            copy.Relics = new List<Relic>();
+            copy._relicPrefabs = new List<GameObject>();
+
+            foreach (var path in relicPaths)
+            {
+                copy._relicPrefabs.Add(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path));
+            }
+
             copy.Controller = null;
             copy._controllerTypeName = controller ? controller.GetType().FullName : string.Empty;
             copy._controllerReferences = new List<UnityEngine.Object>();
@@ -907,6 +927,12 @@ public class ModData : ScriptableObject
 
         while (property.Next(true))
         {
+            // The relics are exported as GameObjects
+            if (owner is ModData && property.propertyPath.StartsWith(nameof(Relics) + ".", System.StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             if (property.propertyType == UnityEditor.SerializedPropertyType.ObjectReference
                 && property.objectReferenceValue is MonoBehaviour behaviour && IsModBehaviour(behaviour, scriptsRoot))
             {

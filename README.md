@@ -100,11 +100,11 @@ is compared to the ones of the game. A scenario needs at least one enemy with a 
 with an error in the logs.
 
 ## Relics
-- Create a variant of the base prefab `Relic`, choose its id (declared in `ModdedRelicId`), fill its levels, and add it to the
-  Relics of the ModData.
-- Its stats need no code. For the rest, add a script deriving from `RelicBehaviour` next to the Relic component. A field with
-  `[SaveData]` is saved with the run.
-- Its texts are in the Relics table: `ORB_SHARD_NAME`, `ORB_SHARD_LEVEL_0` for each level and `ORB_SHARD_LEVEL_0_MIN` (short
+- Create a variant of the base prefab `Relic` and add the `Relic` component to it when the relic only gives stats. Otherwise, add
+  your own class deriving from `Relic` (see `OrbShardRelic`): override `OnStart`, `OnRemove`, `OnPickUp`, `OnLevelUpdate` or
+  `GetExtraDescriptionForLevel`. A field with `[SaveData]` is saved with the run.
+- Choose its id (declared in `ModdedRelicId`), fill its levels, and add it to the Relics of the ModData.
+- Its texts are in the Relics table: `ORB_SHARD_NAME`, `ORB_SHARD_LEVEL_0` (used by the next levels too, unless `ORB_SHARD_LEVEL_1` exists) and `ORB_SHARD_LEVEL_0_MIN` (short
   description, optional), and `RELIC_ORB_SHARD` in the Glossary table (optional). `<_killsNeeded>` writes the value of a field of the script,
   `<PoisonDamagePercentage>` the one of a stat of the level.
 - The relics are saved by id: do not rename it once the mod is published.
@@ -126,6 +126,7 @@ with an error in the logs.
   description in the Explanations table, with the same key: `RESONANCE`.
 - Give it with the levels of a relic, read it with `Owner.FinalStats.GetStatValue(ModdedStatId.Resonance)`.
 - In a description, `{MY_MOD:RESONANCE}` displays its icon and its name, `<MY_MOD:RESONANCE>%` its value.
+  Right click on the stat in the levels of a relic to copy them.
 - Search Icons, in the inspector of a relic and of the LocalizationData, finds the names of the stats and icons, the ones of the
   mod included. Tools > Colorless Core > Stat Texts lists them all, ex: `{FIRE_DAMAGE}`.
 - The tooltip of a tag in the inspector shows the tags and stats it includes.

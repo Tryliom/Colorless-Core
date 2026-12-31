@@ -169,7 +169,14 @@ public class Relic : MonoBehaviour
 		{
 			if (!RunData.LocalizationData.RelicExists(KeyPrefix + "_LEVEL_" + i + LocalizationData.MinifiedSuffix)) continue;
 	        
-			_desc += $"\n\n{RunData.LocalizationData.GetRelic(KeyPrefix + "_LEVEL_" + i + LocalizationData.MinifiedSuffix)}";
+			var minified = RunData.LocalizationData.GetRelic(KeyPrefix + "_LEVEL_" + i + LocalizationData.MinifiedSuffix);
+
+			// Created empty for the relics of the mods
+			if (!string.IsNullOrEmpty(minified))
+			{
+				_desc += $"\n\n{ToPreview(minified, Math.Min(level, _levels.Count - 1))}";
+			}
+
 			break;
 		}
 	}
@@ -190,11 +197,6 @@ private string ToPreview(string text, int level)
 	    }
 
 	    text = InsertModStats(text, level);
-
-	    if (TryGetComponent(out RelicBehaviour behaviour))
-	    {
-		    text = StringUtility.InsertVariablesFromClass(text, behaviour, level, logUnresolved: false);
-	    }
 
 	    text = StringUtility.InsertVariablesFromClass(text, this, level, new[] { nameof(_levels) }, false);
 
@@ -311,7 +313,7 @@ private void SearchIcons()
     public ThemeColor ThemeColor =>throw null;
     public AltarTier AltarTier =>throw null;
     public AltarRelicChoice AltarRelicChoice =>throw null;
-
+    
     /// <summary>State of the relic to send to the other players, null when it has none.</summary>
     public INetworkRelicState NetworkState =>throw null;
 
@@ -373,8 +375,7 @@ private void SearchIcons()
     public void Setup(Data data)
 {throw new System.NotImplementedException();}    
     // Used by subclasses to initialize their events
-    protected virtual void OnStart()
-{throw new System.NotImplementedException();}    
+    protected virtual void OnStart() {throw new System.NotImplementedException();}    
     /// <summary>
     /// Ally summoned by this relic when it is picked up (see <see cref="PlayerSummons"/>), linked in its glossary page. None by default.
     /// </summary>
@@ -384,11 +385,9 @@ private void SearchIcons()
     public virtual void OnPickUp()
 {throw new System.NotImplementedException();}    
     // Used when the relic changes his level
-    protected virtual void OnLevelUpdate()
-{throw new System.NotImplementedException();}    
+    protected virtual void OnLevelUpdate() {throw new System.NotImplementedException();}    
     // Used when the relic is removed from the player or when passing to another room/scene
-    protected virtual void OnRemove()
-{throw new System.NotImplementedException();}
+    protected virtual void OnRemove() {throw new System.NotImplementedException();}
     public void Remove()
 {throw new System.NotImplementedException();}    
     public string GetDescription(bool minified = false)
@@ -421,8 +420,7 @@ private void SearchIcons()
     }
 
     /// <summary>
-    /// Replaces the variables of <paramref name="text"/> by the values of the relic at <paramref name="level"/>, also searched
-    /// in its custom script.
+    /// Replaces the variables of <paramref name="text"/> by the values of the relic at <paramref name="level"/>.
     /// </summary>
     public string InsertVariables(string text, int level)
 {throw new System.NotImplementedException();}    
