@@ -22,6 +22,9 @@ public StatsData PerfectTimingBoostStats ;
     
     public Weapon GetRandomWeapon(Rarity rarity, ThemeColor themeColor = default, WeaponId excludeWeaponName = default, PlayerContext player = null, SeededRandom randomSource = null)
 {throw new System.NotImplementedException();}    
+    /// <summary>Prefab of the weapon as it is, null when it does not exist.</summary>
+    public Weapon FindWeapon(WeaponId weaponName)
+{throw new System.NotImplementedException();}
     public Weapon GetWeaponByName(WeaponId weaponName)
 {throw new System.NotImplementedException();}    
     public List<Weapon> GetAllWeapons()

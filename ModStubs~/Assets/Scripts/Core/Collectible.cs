@@ -44,6 +44,11 @@ public class Collectible : GroundItem
     /// </summary>
     public bool IsMovingToPlayer =>throw null;
     
+    /// <summary>
+    /// True from its drop until it touches the ground for the first time.
+    /// </summary>
+    protected bool IsInTheAir =>throw null;
+    
     protected virtual void OnStart() {throw new System.NotImplementedException();}
     /// <summary>
     /// True for a collectible only the ghosts (dead players) of this machine attract and pick up.

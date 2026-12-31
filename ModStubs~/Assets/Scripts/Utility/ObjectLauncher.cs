@@ -13,6 +13,11 @@ public class ObjectLauncher : MonoBehaviour
 {
 
 	private enum LaunchState { Idle, Flying, Bouncing }
+	
+	/// <summary>
+	/// True from the launch until the object touches the ground for the first time (false during the bounces).
+	/// </summary>
+	public bool IsFlying =>throw null;
 
 	/// <summary>
 	/// The next launch lands at the same place on every machine using the same <paramref name="seed"/>.

@@ -197,7 +197,7 @@ namespace ColorlessOdyssey
     {
         public const char Separator = ':';
 	    private const string ModTypeName = "ModdedProjectileId";
-        private const string BaseGameGroup = "colorless_odyssey";
+        public const string BaseGameGroup = "colorless_odyssey";
 
         private static List<Entry> _entries;
         private static HashSet<string> _ids;
@@ -226,7 +226,7 @@ namespace ColorlessOdyssey
 
             Collect(typeof(ProjectileIds), false);
 
-            foreach (var type in FindModTypes())
+            foreach (var type in IdRegistries.FindModTypes(ModTypeName))
             {
                 Collect(type, true);
             }
@@ -240,6 +240,26 @@ namespace ColorlessOdyssey
             }
 
             return _entries;
+        }
+
+        /// <summary>
+        /// Adds the classes of the mods whose ids have flags. The export must keep them, even when no script uses them: the flags
+        /// are only known by these classes.
+        /// </summary>
+        public static void AddTypesWithFlags(ICollection<string> typeNames)
+        {
+            foreach (var type in IdRegistries.FindModTypes(ModTypeName))
+            {
+                foreach (var field in type.GetFields(BindingFlags.Public | BindingFlags.Static))
+                {
+                    if (field.IsDefined(typeof(ProjectileFlagsAttribute), false))
+                    {
+                        typeNames.Add(type.FullName);
+
+                        break;
+                    }
+                }
+            }
         }
 
         public static ProjectileFlags GetFlags(ProjectileId id)
@@ -328,31 +348,6 @@ namespace ColorlessOdyssey
             }
 
             return string.Join(" ", words);
-        }
-
-        private static IEnumerable<Type> FindModTypes()
-        {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type[] types;
-
-                try
-                {
-                    types = assembly.GetTypes();
-                }
-                catch (ReflectionTypeLoadException e)
-                {
-                    types = e.Types.Where(t => t != null).ToArray();
-                }
-
-                foreach (var type in types)
-                {
-                    if (type.IsClass && type.Name == ModTypeName)
-                    {
-                        yield return type;
-                    }
-                }
-            }
         }
 
         private static void Collect(Type type, bool isModded)

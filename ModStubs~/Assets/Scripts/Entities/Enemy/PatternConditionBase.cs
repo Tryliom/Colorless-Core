@@ -12,7 +12,7 @@ public class PatternConditions
 	[EnumToggleButtons]
 	public ComparisonCondition Comparison;
 	[SerializeReference]
-	public List<PatternConditionBase> Conditions ;
+	public List<PatternConditionBase> Conditions = new ();
 	
 	// Inspector
 	private bool ShowIfConditions => Conditions.Count > 1;

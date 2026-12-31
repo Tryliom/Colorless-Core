@@ -64,14 +64,7 @@ public class RunData : ScriptableObject
     public const uint DemoAppId = 2898860;
     
     [Title("Debug"),InfoBox("Start game with these items when isDebug is enabled")]
-    [ValueDropdown(nameof(GetRelicOptions))]
-    public List<Relic> DebugRelics ;
-
-    private IEnumerable<Relic> GetRelicOptions()
-    {
-        return RelicData ? RelicData.GetAllRelics() : Enumerable.Empty<Relic>();
-    }
-
+    public List<RelicId> DebugRelics ;
     public List<Collectible> DebugCollectiblesInInventory ;
     public List<GameObject> DebugItemsSpawned ;
     public int DebugStartGold;

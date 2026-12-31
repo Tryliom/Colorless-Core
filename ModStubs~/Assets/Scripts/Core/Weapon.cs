@@ -817,12 +817,7 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
 
 	    text = StringUtility.InsertVariablesFromClass(text, this, logUnresolved: false);
 
-	    return System.Text.RegularExpressions.Regex.Replace(text, @"\{[!?-]?(\w+)\}", match =>
-	    {
-		    var iconName = match.Groups[1].Value;
-
-		    return RunData.LocalizationData.StatExists(iconName) ? RunData.LocalizationData.GetStat(iconName) : match.Value;
-	    });
+	    return IconNames.ReplaceIconsByNames(text);
     }
     
     [Button,Foldout("Glossary Description")]

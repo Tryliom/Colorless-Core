@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using ColorlessOdyssey;
 using MyInspector;
 using TMPro;
 using TryliomUtility;
@@ -32,6 +33,9 @@ public static class IconExtension
 {
     public static string ToSpriteString(this Icon icon)
 {throw new System.NotImplementedException();}    
+    /// <summary>Key of the explanation of the icon, in the explanations table.</summary>
+    public static string ToExplanationKey(this Icon icon)
+{throw new System.NotImplementedException();}
     public static string ToLocalizationName(this Icon icon)
 {throw new System.NotImplementedException();}}
 
@@ -60,6 +64,9 @@ public class IconData : ScriptableObject
 {throw new System.NotImplementedException();}    
     public Color GetColor(Icon icon)
 {throw new System.NotImplementedException();}    
+    private static readonly StatName[] AllStats = (StatName[]) Enum.GetValues(typeof(StatName));
+    private static readonly Icon[] AllIcons = (Icon[]) Enum.GetValues(typeof(Icon));
+    
     /**
      * Search through the text for {ICON_NAME} or {?ICON_NAME} and replace it with the corresponding icon sprite
      * Example: "This is a {Gold} icon" -> "This is a {icon} Gold icon"
@@ -69,8 +76,53 @@ public class IconData : ScriptableObject
      * Example: "This is a {!Gold} icon" -> "This is a {icon} icon"
      */
     public string InsertIcons(string text)
-{throw new System.NotImplementedException();}    
-    public List<Icon> FindIconsInText(string text)
 {throw new System.NotImplementedException();}
+    // Static: derived only from the enums, so built once instead of for every IconData instance
+    private static readonly Dictionary<Icon, string> CachedIconNames = AllIcons.ToDictionary(
+        icon => icon,
+        icon => StringUtility.NicifyVariableName(icon.ToString()).Replace(" ", "_").ToUpper()
+    );
+    private static readonly Dictionary<StatName, string> CachedStatNames = AllStats.ToDictionary(
+        stat => stat,
+        stat => StringUtility.NicifyVariableName(stat.ToString()).Replace(" ", "_").ToUpper()
+    );
+    
+    public List<Icon> FindIconsInText(string text)
+    {
+        var icons = new List<Icon>();
+        
+        foreach (var icon in AllIcons)
+        {
+            var iconName = CachedIconNames[icon];
+            
+            if (!icons.Contains(icon) && (text.Contains($"{{{iconName}}}") || text.Contains($"{{-{iconName}}}")))
+            {
+                icons.Add(icon);
+            }
+        }
+        
+        // Same for stat names that have an associated icon
+        foreach (var stat in AllStats)
+        {
+            var statName = CachedStatNames[stat];
+            var icon = stat.ToIcon();
+            
+            if (!icons.Contains(icon) && (text.Contains($"{{{statName}}}") || text.Contains($"{{-{statName}}}")))
+            {
+                icons.Add(icon);
+            }
+        }
+
+        foreach (var modStat in ModStats.All)
+        {
+            if (text.Contains($"{{{modStat.Key}}}") || text.Contains($"{{-{modStat.Key}}}"))
+            {
+                icons.Add(modStat.Icon);
+            }
+        }
+
+        return icons;
+    }
+
     public Sprite GetIconSprite(Icon icon)
 {throw new System.NotImplementedException();}}

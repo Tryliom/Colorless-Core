@@ -42,7 +42,7 @@ public class GlossaryEntry
 {
     public const string MechanicPrefix = "MECHANIC_";
     public const string EffectPrefix = "EFFECT_";
-    public const string EntityPrefix = "ENTITY_";
+    public const string EntityPrefix = ModLocalization.EntityGlossaryPrefix;
     public const string CharacterPrefix = "CHARACTER_";
     public const string EntityNameSuffix = "_NAME";
     public const string EntityDescriptionSuffix = "_DESC";

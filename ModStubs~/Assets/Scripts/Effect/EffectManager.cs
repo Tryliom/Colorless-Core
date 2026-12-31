@@ -37,6 +37,21 @@ public class EffectSettings
 
 public class EffectManager : MonoBehaviour, IPoolable
 {
+    [SerializeField] private EffectUI _effectUI;
+    [SerializeField] private EffectData _effectData;
+
+    [Title("Effect Icons Layout")]
+    [SerializeField,Min(0f),Tooltip("Distance between the centers of two icons (ratio of the icon width)")]
+    private float _iconSpacing = 1.1f;
+    [SerializeField,Min(0f),Tooltip("Spacing between the icons lost per extra icon (ratio), they may overlap")]
+    private float _iconSpacingShrink = 0.15f;
+    [SerializeField,Tooltip("Players: distance between the bottom of the entity sprite and the center of the icons")]
+    private float _iconsVerticalOffset = 0.3f;
+    [SerializeField,Tooltip("Enemies: distance between the bottom of the life bar and the top of the icons")]
+    private float _iconsLifeBarMargin = 0.04f;
+    
+    [Title("Enemy References")]
+    [SerializeField] private EnemyComponents _enemyComponents;
     
     public void OnAwake()
 {throw new System.NotImplementedException();}

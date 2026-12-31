@@ -8,11 +8,14 @@ using UnityEngine;
 [Serializable]
 internal class TagRelation
 {
+	[SerializeField,Tooltip("Used to describe what this tag is or is used to")]
+	[HideLabel]
+	private string _devDescription;
 
-    public string DevDescription =>throw null;
+    public string DevDescription => _devDescription;
 
-    public List<Tag> Tags ;
-    public List<StatName> Stats ;
+    public List<Tag> Tags = new ();
+    public List<StatName> Stats = new ();
 }
 
 [Serializable]
@@ -21,6 +24,15 @@ internal class TagRelationDictionary : UnitySerializedDictionary<Tag, TagRelatio
 [CreateAssetMenu(fileName = "TagData", menuName = "ScriptableObjects/TagData", order = 1)]
 public class TagData : ScriptableObject
 {
+    [SerializeField,Tooltip("What tags are added when this tag is present, like thunder means it adds debuff tag, debuff add effect tag, etc.")]
+    private TagRelationDictionary _tagDefinitions = new ();
+
+    [NonSerialized] private readonly Dictionary<Tag, string> _tooltips = new ();
+
+    private void OnValidate()
+    {
+        _tooltips.Clear();
+    }
 
     /**
      * Get all tags that are related to the given tag (given tag included).
@@ -31,11 +43,95 @@ public class TagData : ScriptableObject
      * It will not return duplicate tags.
      */
     public List<Tag> GetTags(Tag tag)
-{throw new System.NotImplementedException();}    
+    {
+        var tags = new List<Tag> {tag};
+
+        for (var i = 0; i < tags.Count; i++)
+        {
+            if (!_tagDefinitions.TryGetValue(tags[i], out var tagRelation)) continue;
+
+            foreach (var additionalTag in tagRelation.Tags.Where(additionalTag => !tags.Contains(additionalTag)))
+            {
+                tags.Add(additionalTag);
+            }
+        }
+        
+        return tags;
+    }
+    
     public List<StatName> GetStats(Tag tag)
-{throw new System.NotImplementedException();}    
+    {
+        var additionalTags = GetTags(tag);
+        var allStats = new List<StatName>();
+        
+        foreach (var additionalTag in additionalTags)
+        {
+            if (!_tagDefinitions.TryGetValue(additionalTag, out var tags)) continue;
+            
+            var stats = tags.Stats;
+
+            foreach (var stat in stats.Where(stat => !allStats.Contains(stat)))
+            {
+                allStats.Add(stat);
+            }
+        }
+        
+        return allStats;
+    }
+    
     public string GetDescription(Tag tag)
-{throw new System.NotImplementedException();}
+    {
+        if (_tagDefinitions.TryGetValue(tag, out var relation) && !string.IsNullOrEmpty(relation.DevDescription))
+            return relation.DevDescription;
+        return null;
+    }
+
+    /// <summary>Description of the tag with the tags and stats it includes, null when there is nothing to say. Cached.</summary>
+    public string GetTooltip(Tag tag)
+    {
+        if (_tooltips.TryGetValue(tag, out var tooltip))
+        {
+            return tooltip;
+        }
+
+        var lines = new List<string>();
+        var description = GetDescription(tag);
+        var tags = GetTags(tag);
+        var stats = GetStats(tag);
+
+        // The first one is the tag itself
+        tags.RemoveAt(0);
+
+        if (!string.IsNullOrEmpty(description))
+        {
+            lines.Add(description);
+        }
+
+        if (tags.Count > 0)
+        {
+            lines.Add("Includes: " + string.Join(", ", tags));
+        }
+
+        if (stats.Count > 0)
+        {
+            lines.Add("Stats: " + string.Join(", ", stats));
+        }
+
+        tooltip = lines.Count > 0 ? string.Join("\n", lines) : null;
+        _tooltips.Add(tag, tooltip);
+
+        return tooltip;
+    }
+
     [Button]
     public void FillMissingTags()
-{throw new System.NotImplementedException();}}
+    {
+        foreach (var tag in (Tag[]) Enum.GetValues(typeof(Tag)))
+        {
+            if (!_tagDefinitions.ContainsKey(tag))
+            {
+                _tagDefinitions.Add(tag, new TagRelation());
+            }
+        }
+    }
+}

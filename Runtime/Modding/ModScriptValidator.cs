@@ -70,6 +70,8 @@ namespace ColorlessOdyssey.Modding
             "LinkButtonController", "MainMenu", "PauseMenu", "SaveSelection", "ModLoader",
             // Mods and Workshop: loading, downloads, publication, mod testing
             "ModLibrary", "InstalledMod", "ModFolderValidator", "ModPackage", "HostModsJoin", "HostMod", "WorkshopBrowser", "ModTestSession", "ModTestingOverlay", "ModsMenu",
+            "ModControllers", "ModControllersRunner", "ModConfigStore", "ModConfigView", "MissingModsWindow",
+            "ModPrefabCompleter", "ColorlessOdyssey.IdRegistries",
             "ModsWorkshopView", "ColorlessOdyssey.ModWorkshop", "ColorlessOdyssey.ModManifest",
             "ColorlessOdyssey.ModLocalization", "ColorlessOdyssey.ModLocalizationFile"
         };

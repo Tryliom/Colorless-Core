@@ -7,6 +7,43 @@ using UnityEngine.Rendering;
 
 public class EnemyLifeBar : MonoBehaviour, IPoolable
 {
+    [SerializeField,Foldout("References")] private EnemyComponents _self;
+    [SerializeField,Foldout("References")] private SpriteRenderer _backgroundBarSpriteRenderer;
+    [SerializeField,Foldout("References")] private SpriteRenderer _lifeBarSpriteRenderer;
+    [SerializeField,Foldout("References")] private SpriteRenderer _armorBarSpriteRenderer;
+    [SerializeField,Foldout("References")] private SpriteRenderer _executionBarSpriteRenderer;
+    [SerializeField,Foldout("References")] private SpriteRenderer _damageLifeStroke;
+    [SerializeField,Foldout("References")] private SpriteRenderer _damageLifeBar;
+    [SerializeField,Foldout("References")] private SpriteRenderer _damageArmorStroke;
+    [SerializeField,Foldout("References")] private SpriteRenderer _damageArmorBar;
+    
+    [Header("Life Only Sprites")]
+    [SerializeField] private Sprite _enemyLifeBarSprite;
+    [SerializeField] private Sprite _enemyAllyLifeBarSprite;
+    [SerializeField] private Sprite _backgroundWithoutArmorSprite;
+    [SerializeField] private Sprite _damageLifeBarSprite;
+    
+    [Header("Life + Armor Sprites")]
+    [SerializeField] private Sprite _enemyLifeWithArmorSprite;
+    [SerializeField] private Sprite _enemyAllyLifeWithArmorSprite;
+    [SerializeField] private Sprite _backgroundWithArmorSprite;
+    [SerializeField] private Sprite _damageLifeWithArmorBarSprite;
+    
+    [Title("Animation")]
+    [SerializeField] private AnimationCurve _damageBarDisparitionCurve;
+    [SerializeField] private float _damageBarDisparitionDuration = 0.3f;
+    [SerializeField] private AnimationCurve _damageStrokeYScaleCurve;
+    [SerializeField] private float _damageStrokeYScaleDuration = 0.6f;
+    [SerializeField] private AnimationCurve _damageStrokeAlphaCurve;
+    [SerializeField] private float _damageStrokeAlphaDuration = 1.3f;
+
+    [Title("Visibility")]
+    [SerializeField,Min(0.01f),Tooltip("Seconds to fade in the bar when the enemy is hit (hidden by default)")]
+    private float _fadeInDuration = 0.3f;
+    [SerializeField,Min(0f),Tooltip("Seconds the bar stays displayed after the last hit")]
+    private float _visibleDurationAfterHit = 3f;
+    [SerializeField,Min(0.01f),Tooltip("Seconds to fade out the bar once it is no longer hit")]
+    private float _fadeOutDuration = 0.5f;
 
     public void OnAwake() {throw new System.NotImplementedException();}
     public void OnStart()

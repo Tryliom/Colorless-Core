@@ -44,6 +44,14 @@ namespace ColorlessOdyssey
 
         private void Awake()
         {
+            Build();
+        }
+
+        /// <summary>
+        /// Adds the scripts now, without waiting for the GameObject to be awoken: on an inactive one, they are never awoken either.
+        /// </summary>
+        public void Build()
+        {
             if (_isBuilt)
             {
                 return;
@@ -166,6 +174,12 @@ namespace ColorlessOdyssey
 
         private Object ReadReference(BinaryReader reader)
         {
+            return ReadReference(reader, _references);
+        }
+
+        /// <summary>Reads a reference written by WriteReference, an index of <paramref name="references"/>.</summary>
+        public static Object ReadReference(BinaryReader reader, List<Object> references)
+        {
             var kind = reader.ReadByte();
 
             if (kind == NullReference)
@@ -173,7 +187,7 @@ namespace ColorlessOdyssey
                 return null;
             }
 
-            var reference = _references[reader.ReadInt32()];
+            var reference = references[reader.ReadInt32()];
 
             if (kind == ObjectReference)
             {

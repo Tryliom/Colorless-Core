@@ -90,6 +90,11 @@ public class PermanentData : ScriptableObject
     // Features unlocked by an achievement which already appeared in the hub
     public List<AchievementFeature> ShownFeatures ;
 
+    // Data saved by the mods, by mod id (see ModdedGameController)
+    public ModSaveDictionary ModsData ;
+    // Every mod loaded at least once while playing with this save
+    public List<UsedMod> UsedMods ;
+
     /**
      * Him class, a class where you choose which part of other classes you want to use.
      *
@@ -106,6 +111,14 @@ public class PermanentData : ScriptableObject
 {throw new System.NotImplementedException();}
     public bool HasUnfinishedRun()
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// Mods the unfinished run was played with which are not loaded now, empty when it can be continued (or cannot be loaded at all).
+    /// </summary>
+    public List<UsedMod> GetMissingRunMods()
+{throw new System.NotImplementedException();}
+    /// <summary>Adds the loaded mods to the ones used with this save, returns true when something changed.</summary>
+    public bool AddUsedMods()
+{throw new System.NotImplementedException();}
     /// <summary>
     /// Continues the last run, finished by a victory, in the endless mode: saved in the same entry instead of a new one.
     /// </summary>

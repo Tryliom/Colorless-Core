@@ -229,4 +229,42 @@ namespace ColorlessOdyssey
 			});
 		}
 	}
+
+	[CustomPropertyDrawer(typeof(RelicId))]
+	public class RelicIdDrawer : PropertyDrawer
+	{
+		public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+		{
+			IdDrawerUtility.Draw(position, property, label, "Relic Id", () =>
+			{
+				var ids = new List<string>();
+
+				foreach (var entry in RelicIdRegistry.GetAll())
+				{
+					ids.Add(entry.Id.Value);
+				}
+
+				return ids;
+			});
+		}
+	}
+
+	[CustomPropertyDrawer(typeof(StatId))]
+	public class StatIdDrawer : PropertyDrawer
+	{
+		public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+		{
+			IdDrawerUtility.Draw(position, property, label, "Stat Id", () =>
+			{
+				var ids = new List<string>();
+
+				foreach (var entry in StatIdRegistry.GetAll())
+				{
+					ids.Add(entry.Id.Value);
+				}
+
+				return ids;
+			});
+		}
+	}
 }

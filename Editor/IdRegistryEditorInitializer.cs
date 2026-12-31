@@ -10,11 +10,7 @@ namespace ColorlessOdyssey.Editor
         [InitializeOnLoadMethod]
         private static void Initialize()
         {
-            WeaponIdRegistry.Initialize();
-            RayIdRegistry.Initialize();
-            ProjectileIdRegistry.Initialize();
-            AoeIdRegistry.Initialize();
-            EnemyIdRegistry.Initialize();
+            IdRegistries.Refresh();
         }
     }
 }

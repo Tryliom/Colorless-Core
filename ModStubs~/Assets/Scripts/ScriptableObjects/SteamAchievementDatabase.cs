@@ -45,12 +45,12 @@ public class SteamAchievementDatabase : ScriptableObject
         public Texture2D Icon;
         [Tooltip("Displayed while the achievement is locked, the default locked icon when empty")]
         public Texture2D LockedIcon;
-        [Tooltip("Color shards given when the achievement is claimed in the journal of the hub: 10 for an easy one, up to 50 for a hard one")]
+        [Tooltip("Color shards given when the achievement is claimed in the journal of the hub: 20 for an easy one, up to 60 for a hard one")]
         [Range(0, 100)] public int ColorShards ;
         [Tooltip("These relics are not offered until the achievement is unlocked")]
-        public List<Relic> Relics ;
+        public List<RelicId> Relics ;
         [Tooltip("These weapons are not offered until the achievement is unlocked")]
-        public List<Weapon> Weapons ;
+        public List<WeaponId> Weapons ;
         [Tooltip("These features are not available until the achievement is unlocked")]
         public List<AchievementFeature> Features ;
         public List<LocalizedText> Texts ;
@@ -71,7 +71,7 @@ public class SteamAchievementDatabase : ScriptableObject
         public string GetColumn(string key, string defaultValue)
 {throw new System.NotImplementedException();}    }
 
-    public const int DefaultColorShards = 10;
+    public const int DefaultColorShards = 20;
 
     [Tooltip("Steam application receiving the achievements, the one of steam_appid.txt when 0")]
     public int AppId;

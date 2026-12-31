@@ -8,3 +8,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9f7442aec48ec84c8b064d6443f6b7e, type: 3}
   m_Name: RunData
   LocalizationData: {fileID: 11400000, guid: 1dd9f2f87dab15f4195b33bf156f1f0f, type: 2}
+  TagData: {fileID: 11400000, guid: 8c31dc763da9d014e892085c4fc95736, type: 2}

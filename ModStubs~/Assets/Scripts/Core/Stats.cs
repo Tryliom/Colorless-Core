@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
+using ColorlessOdyssey;
 using MyInspector;
 using TryliomUtility;
 using UnityEngine;
@@ -95,11 +96,25 @@ public static class StatNameExtension
     public static string ToLocalizationName(this StatName statName)
 {throw new System.NotImplementedException();}
     public static Icon ToIcon(this StatName statName)
-{throw new System.NotImplementedException();}
+    {
+        return StatsData.GetStatFieldInfo(statName).Icon;
+    }
+
     public static bool HasStatNameForIcon(this Icon icon)
 {throw new System.NotImplementedException();}
     public static StatName ToStatName(this Icon icon)
-{throw new System.NotImplementedException();}
+    {
+        foreach (var (stat, attribute) in StatsData.StatFields)
+        {
+	        if (attribute.Icon == icon)
+	        {
+		        return stat;
+	        }
+        }
+	    
+        return StatName.RedHeartContainers;
+    }
+
     public static StatType GetStatType(this StatName statName)
 {throw new System.NotImplementedException();}}
 public class StatFieldAttribute : Attribute
@@ -133,7 +148,70 @@ public class StatFieldInfo
     public readonly Action<StatsData, float> Setter;
 
     public StatFieldInfo(FieldInfo field, StatFieldAttribute attribute)
-{throw new System.NotImplementedException();}}
+    {
+        Field = field;
+        StatType = attribute.StatType;
+        HasUnlimitedValue = attribute.HasUnlimitedValue;
+        Icon = attribute.Icon;
+        Getter = BuildGetter(field);
+        Setter = BuildSetter(field);
+    }
+
+    /// <summary>Stat of a mod, stored by id in the stats (see <see cref="ModStats"/>).</summary>
+    public StatFieldInfo(StatId id, StatType statType, Icon icon)
+    {
+        StatType = statType;
+        Icon = icon;
+        Getter = stats => stats.GetStatValue(id);
+        Setter = (stats, value) => stats.WriteModStat(id, value);
+    }
+
+    private static Func<StatsData, float> BuildGetter(FieldInfo field)
+    {
+        var instanceParameter = Expression.Parameter(typeof(StatsData), "instance");
+        var fieldAccess = Expression.Field(instanceParameter, field);
+
+        Expression body = field.FieldType == typeof(bool)
+            ? Expression.Condition(fieldAccess, Expression.Constant(1f), Expression.Constant(0f))
+            : Expression.Convert(fieldAccess, typeof(float));
+
+        return Expression.Lambda<Func<StatsData, float>>(body, instanceParameter).Compile();
+    }
+
+    private static Action<StatsData, float> BuildSetter(FieldInfo field)
+    {
+        var instanceParameter = Expression.Parameter(typeof(StatsData), "instance");
+        var valueParameter = Expression.Parameter(typeof(float), "value");
+        var fieldAccess = Expression.Field(instanceParameter, field);
+
+        Expression valueExpression;
+
+        if (field.FieldType == typeof(bool))
+        {
+            valueExpression = Expression.NotEqual(valueParameter, Expression.Constant(0f));
+        }
+        else if (field.FieldType == typeof(int))
+        {
+            valueExpression = Expression.Convert(valueParameter, typeof(int));
+        }
+        else
+        {
+            valueExpression = valueParameter;
+        }
+
+        var assign = Expression.Assign(fieldAccess, valueExpression);
+
+        return Expression.Lambda<Action<StatsData, float>>(assign, instanceParameter, valueParameter).Compile();
+    }
+}
+
+/// <summary>Value of a stat added by a mod.</summary>
+[Serializable]
+public struct ModStatValue
+{
+    public StatId Stat;
+    public float Value;
+}
 
 [Serializable]
 public class StatsData
@@ -474,21 +552,127 @@ public class StatsData
     public int ArmorPenetrationFlat { get =>throw null;set =>throw null;}
     private bool ShowArmorPenetrationFlat => CanShowField || _armorPenetrationFlat != 0;
 
+    // Mods
+
+    [Tooltip("Stats added by the mods. In percentage: 0.1 = 10%")]
+    [SerializeField,Foldout("Mods")] private List<ModStatValue> _modStats;
+
+    /// <summary>Replaces the stats of the mods written between angle brackets by their value, ex: &lt;MY_MOD:RESONANCE&gt;%.</summary>
+    public string InsertModStats(string text)
+    {
+        if (_modStats == null)
+        {
+            return text;
+        }
+
+        foreach (var modStat in _modStats)
+        {
+            var token = $"<{modStat.Stat.ToLocalizeKey()}>";
+
+            if (!text.Contains(token))
+            {
+                continue;
+            }
+
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+
+            text = text.Replace(token + "%", (modStat.Value * 100f).ToString("0.##", culture) + "%")
+                .Replace(token, modStat.Value.ToString("0.##", culture));
+        }
+
+        return text;
+    }
+
+    /// <summary>Value of a stat added by a mod, 0 when nothing gives it.</summary>
+    public float GetStatValue(StatId stat)
+    {
+        if (_modStats == null)
+        {
+            return 0f;
+        }
+
+        for (var i = 0; i < _modStats.Count; i++)
+        {
+            if (_modStats[i].Stat == stat)
+            {
+                return _modStats[i].Value;
+            }
+        }
+
+        return 0f;
+    }
+
+    /// <summary>Replaces the value of a stat added by a mod.</summary>
+    public void SetStatValue(StatId stat, float value)
+{throw new System.NotImplementedException();}
+    /// <summary>Adds <paramref name="value"/> to a stat added by a mod.</summary>
+    public void AddStat(StatId stat, float value)
+{throw new System.NotImplementedException();}
+    internal void WriteModStat(StatId stat, float value)
+    {
+        // Not created by default: most of the stats have no value of a mod
+        _modStats ??= new List<ModStatValue>();
+
+        for (var i = 0; i < _modStats.Count; i++)
+        {
+            if (_modStats[i].Stat == stat)
+            {
+                _modStats[i] = new ModStatValue { Stat = stat, Value = value };
+
+                return;
+            }
+        }
+
+        _modStats.Add(new ModStatValue { Stat = stat, Value = value });
+    }
+
     /// <summary>
     /// Reflection metadata for every field decorated with <see cref="StatFieldAttribute"/>, keyed by StatName.
     /// Must be populated by calling <see cref="Init"/> once at game startup before using the stat-name based
     /// helpers (AddStat, GetStatValue, AddStats, AddAverage, ResetStats, Multiply).
     /// </summary>
-    public static readonly Dictionary<StatName, StatFieldInfo> StatFields ;
+    public static readonly Dictionary<StatName, StatFieldInfo> StatFields = new();
+
+    /// <summary>
+    /// Same entries as <see cref="StatFields"/> stored in a flat array, so the hot bulk operations
+    /// (AddStats, ResetStats, CopyFrom...) can use a plain for loop instead of a dictionary enumerator.
+    /// </summary>
+    private static StatFieldInfo[] _statFieldArray = Array.Empty<StatFieldInfo>();
 
     /// <summary>
     /// Builds the StatName -> StatFieldInfo dictionary by scanning every field decorated with
     /// <see cref="StatFieldAttribute"/>. Resets the dictionary on each call.
     /// </summary>
     public static void Init()
-{throw new System.NotImplementedException();}
+    {
+        StatFields.Clear();
+
+        var fields = typeof(StatsData).GetFields(BindingFlags.NonPublic | BindingFlags.Instance);
+
+        foreach (var field in fields)
+        {
+            var attribute = field.GetCustomAttribute<StatFieldAttribute>();
+
+            if (attribute == null) continue;
+
+            StatFields[attribute.StatName] = new StatFieldInfo(field, attribute);
+        }
+
+        // Then combined and displayed like the ones of the game
+        foreach (var modStat in ModStats.All)
+        {
+            StatFields[modStat.Stat] = new StatFieldInfo(modStat.Id, modStat.Type, modStat.Icon);
+        }
+
+        _statFieldArray = new StatFieldInfo[StatFields.Count];
+        StatFields.Values.CopyTo(_statFieldArray, 0);
+    }
+
     public static StatFieldInfo GetStatFieldInfo(StatName statName)
-{throw new System.NotImplementedException();}
+    {
+        return StatFields.GetValueOrDefault(statName);
+    }
+
     public static float GetFieldValue(StatFieldInfo info, StatsData instance)
 {throw new System.NotImplementedException();}
     public static void SetFieldValue(StatFieldInfo info, StatsData instance, float value)

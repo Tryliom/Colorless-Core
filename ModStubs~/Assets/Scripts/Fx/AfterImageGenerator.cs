@@ -4,6 +4,8 @@ using UnityEngine.Rendering;
 
 public class AfterImageGenerator : MonoBehaviour, IPoolable
 {
+    [Title("Settings")]
+    [SerializeField] private bool _scaleOverTime = true;
 
     public void OnStart()
 {throw new System.NotImplementedException();}    

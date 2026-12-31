@@ -62,13 +62,40 @@ public class ModData : ScriptableObject
     public List<Weapon> Weapons = new();
     public List<Ray> Rays = new();
     public List<Aoe> Aoes = new();
+    public List<Relic> Relics = new();
+    [InfoBox("Enemies of the mod. They only appear in the game through the enemy scenarios below, the summons and the scripts of the mod.")]
+    public List<EnemyComponents> Enemies = new();
+
+    [InfoBox("Stats of the mod, declared in a class named ModdedStatId. Their value is given by the relics, the weapons... like the stats of the game, and read by the scripts of the mod with GetStatValue. {MY_MOD:MY_STAT} displays the icon and the name in a description.")]
+    public List<ModStat> Stats = new();
+
+    [InfoBox("Groups of enemies, of the game or of the mod, added to the fight rooms of the fortresses.")]
+    public List<ModEnemyScenario> EnemyScenarios = new();
+
+    [InfoBox("Optional. Asset of a class of the mod deriving from ModdedGameController, to manage its logic in the game: menus opened with a key, saved data, settings...")]
+    public ModdedGameController Controller;
+
+    // Filled in the exported copy only: a bundle cannot hold an asset whose class is declared by the mod
+    [SerializeField,HideInInspector] private string _controllerTypeName;
+    [SerializeField,HideInInspector] private byte[] _controllerData;
+    [SerializeField,HideInInspector] private List<UnityEngine.Object> _controllerReferences = new();
+
+    /// <summary>Full name of the class of the controller in an exported mod, empty without controller.</summary>
+    public string ControllerTypeName => _controllerTypeName;
+
+    /// <summary>Gives the exported values to <paramref name="controller"/>, created by the game.</summary>
+    public void ReadControllerValues(ModdedGameController controller)
+    {
+        ColorlessOdyssey.ModValueSerializer.Read(controller, _controllerData,
+            reader => ColorlessOdyssey.ModScriptHost.ReadReference(reader, _controllerReferences), ColorlessOdyssey.ModScriptHost.TypeResolver);
+    }
 
 #if UNITY_EDITOR
     [InfoBox("Texts of the mod. The keys are written without namespace, ex: THE_ORB_NAME, it is added by the export.")]
     [SerializeField] private ColorlessOdyssey.ModLocalizationData _localization;
 
     [Button("Create the missing localization entries")]
-    [InfoBox("Creates the localization of the mod if needed (empty tables), then the keys of every weapon of the list above.")]
+    [InfoBox("Creates the localization of the mod if needed (empty tables), then the keys of every weapon, relic, enemy and stat of the lists above.")]
     private void CreateMissingLocalization()
     {
         // The tables cannot be created while the inspector is being drawn
@@ -104,25 +131,59 @@ public class ModData : ScriptableObject
 
         _localization.CreateMissingTables(folder, string.IsNullOrEmpty(tablePrefix) ? name : tablePrefix);
 
-        var count = _localization.AddMissingKeys(GetWeaponIds());
+        var count = _localization.AddMissingKeys(GetTextOwners());
 
         UnityEditor.AssetDatabase.SaveAssets();
         Debug.Log($"[ModData] {count} localization key(s) added, fill them in Tools > Colorless Core > Localization Table Editor.", _localization);
     }
 
-    private List<ColorlessOdyssey.WeaponId> GetWeaponIds()
+    /// <summary>Elements of the mod having texts.</summary>
+    private List<ColorlessOdyssey.ModTextOwner> GetTextOwners()
     {
-        var ids = new List<ColorlessOdyssey.WeaponId>();
+        var owners = new List<ColorlessOdyssey.ModTextOwner>();
 
         foreach (var weapon in Weapons)
         {
             if (weapon)
             {
-                ids.Add(weapon.WeaponName);
+                owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Weapon, weapon.WeaponName.Value));
             }
         }
 
-        return ids;
+        foreach (var relic in Relics)
+        {
+            if (relic)
+            {
+                owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Relic, GetId(relic), GetLevelCount(relic)));
+            }
+        }
+
+        foreach (var enemy in Enemies)
+        {
+            if (enemy && enemy.Enemy)
+            {
+                owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Enemy, enemy.Enemy.Name.Value));
+            }
+        }
+
+        foreach (var stat in Stats)
+        {
+            owners.Add(new ColorlessOdyssey.ModTextOwner(ColorlessOdyssey.ModTextKind.Stat, stat.Id.Value));
+        }
+
+        return owners;
+    }
+
+    // Read from the serialized fields: the properties of the relics have no value in a mod project
+
+    private static string GetId(Relic relic)
+    {
+        return new UnityEditor.SerializedObject(relic).FindProperty("_id").FindPropertyRelative(IdValueField).stringValue;
+    }
+
+    private static int GetLevelCount(Relic relic)
+    {
+        return new UnityEditor.SerializedObject(relic).FindProperty("_levels").arraySize;
     }
 
     /// <summary>Writes the texts in <paramref name="target"/>, removes the previous ones when the mod has none.</summary>
@@ -143,29 +204,29 @@ public class ModData : ScriptableObject
         }
     }
 
-    /// <summary>Warning about the weapons without name or description, null when there is none.</summary>
-    private string GetMissingTextsWarning(List<ColorlessOdyssey.WeaponId> weapons)
+    /// <summary>Warning about the elements without name or description, null when there is none.</summary>
+    private string GetMissingTextsWarning(List<ColorlessOdyssey.ModTextOwner> owners)
     {
-        if (weapons.Count == 0)
+        if (owners.Count == 0)
         {
             return null;
         }
 
         if (!_localization)
         {
-            return $"[ModExport] {DisplayName} has no localization, its weapons will have no description. Use the " +
+            return $"[ModExport] {DisplayName} has no localization, its elements will have no description. Use the " +
                    "\"Create the missing localization entries\" button of the ModData.";
         }
 
         var missingKeys = new List<string>();
 
-        _localization.FindMissingTexts(weapons, missingKeys);
+        _localization.FindMissingTexts(owners, missingKeys);
 
         return missingKeys.Count == 0 ? null : $"[ModExport] {DisplayName} has no English text for: {string.Join(", ", missingKeys)}";
     }
 
     [Button("Add all prefabs of the mod folder")]
-    [InfoBox("Adds every Projectile, Ray, Aoe and Weapon prefab of the folder of this ModData whose id is not none.")]
+    [InfoBox("Adds every Projectile, Ray, Aoe, Weapon, Relic and enemy prefab of the folder of this ModData whose id is not none.")]
     private void AddAllPrefabs()
     {
         var modFolder = GetModFolder();
@@ -204,6 +265,16 @@ public class ModData : ScriptableObject
             if (prefab.TryGetComponent(out Aoe aoe))
             {
                 TryAdd(Aoes, aoe, aoe.AoeType.Value);
+            }
+
+            if (prefab.TryGetComponent(out Relic relic))
+            {
+                TryAdd(Relics, relic, GetId(relic));
+            }
+
+            if (prefab.TryGetComponent(out EnemyComponents enemy) && enemy.Enemy)
+            {
+                TryAdd(Enemies, enemy, enemy.Enemy.Name.Value);
             }
         }
 
@@ -477,12 +548,24 @@ public class ModData : ScriptableObject
         // The dependencies are read from the saved assets
         UnityEditor.AssetDatabase.SaveAssets();
 
-        // Read first: the bundle build unloads the weapons and the localization
-        var weaponIds = GetWeaponIds();
-        var localizationFile = _localization ? _localization.BuildFile(weaponIds) : null;
-        var missingTextsWarning = GetMissingTextsWarning(weaponIds);
+        // Read first: the bundle build unloads the prefabs and the localization
+        var textOwners = GetTextOwners();
+        var localizationFile = _localization ? _localization.BuildFile(textOwners) : null;
+        var missingTextsWarning = GetMissingTextsWarning(textOwners);
         var rootTypeNames = new HashSet<string>();
         var prefabsToBake = new List<string>();
+
+        if (Projectiles.Count > 0)
+        {
+            ColorlessOdyssey.ProjectileIdRegistry.AddTypesWithFlags(rootTypeNames);
+        }
+
+        if (Controller && !IsModScript(GetScriptPath(UnityEditor.MonoScript.FromScriptableObject(Controller)), scriptsRoot))
+        {
+            Debug.LogError($"[ModExport] The script of the controller {Controller.name} must be in the folder of the mod.", Controller);
+
+            return false;
+        }
 
         if (!AreDependenciesValid(assetPath, scriptsRoot, rootTypeNames, prefabsToBake))
         {
@@ -491,6 +574,23 @@ public class ModData : ScriptableObject
 
         var managedTypeNames = new HashSet<string>();
         var errors = new List<string>();
+
+        // Read before the prefabs are replaced
+        if (Controller)
+        {
+            var controllerType = Controller.GetType();
+
+            if (string.IsNullOrEmpty(controllerType.Namespace))
+            {
+                Debug.LogError($"[ModExport] {controllerType.Name} must be in the C# namespace of the mod: it identifies its saved data.", Controller);
+
+                return false;
+            }
+
+            rootTypeNames.Add(controllerType.FullName);
+            // Only to collect the classes, the values are written in the exported copy
+            WriteControllerValues(Controller, new List<UnityEngine.Object>(), managedTypeNames);
+        }
 
         // The mod scripts of the prefabs are replaced until the end of the export
         using var baker = ColorlessOdyssey.ModPrefabBaker.Bake(prefabsToBake,
@@ -516,11 +616,9 @@ public class ModData : ScriptableObject
 
         // A unique name per export, as Unity refuses to load two bundles with the same internal name
         var bundleName = $"mod_{System.DateTime.UtcNow.Ticks}";
-        var build = new UnityEditor.AssetBundleBuild { assetBundleName = bundleName, assetNames = new[] { assetPath } };
-        var manifest = UnityEditor.BuildPipeline.BuildAssetBundles(buildFolder, new[] { build },
-            UnityEditor.BuildAssetBundleOptions.None, UnityEditor.EditorUserBuildSettings.activeBuildTarget);
+        var hasBundle = BuildBundle(assetPath, buildFolder, bundleName);
 
-        if (!manifest)
+        if (!hasBundle)
         {
             Debug.LogError("[ModExport] The bundle build failed.", this);
             return false;
@@ -565,6 +663,58 @@ public class ModData : ScriptableObject
         Debug.Log($"[ModExport] {DisplayName} exported with {scripts.Count} script(s) to {target}\n{string.Join("\n", scripts)}");
 
         return true;
+    }
+
+    private const string ExportedCopyName = "__ModExport.asset";
+
+    /// <summary>
+    /// Builds the bundle from a temporary copy of the ModData, where the controller is replaced by its class name and values.
+    /// </summary>
+    private bool BuildBundle(string assetPath, string buildFolder, string bundleName)
+    {
+        var copyPath = System.IO.Path.GetDirectoryName(assetPath)!.Replace('\\', '/') + "/" + ExportedCopyName;
+
+        try
+        {
+            // May remain from an export interrupted by a crash
+            UnityEditor.AssetDatabase.DeleteAsset(copyPath);
+
+            if (!UnityEditor.AssetDatabase.CopyAsset(assetPath, copyPath))
+            {
+                return false;
+            }
+
+            var copy = UnityEditor.AssetDatabase.LoadAssetAtPath<ModData>(copyPath);
+
+            // The one of this ModData may have been unloaded by the replacement of the prefabs
+            var controller = copy.Controller;
+
+            copy.ModName = DisplayName;
+            copy.Controller = null;
+            copy._controllerTypeName = controller ? controller.GetType().FullName : string.Empty;
+            copy._controllerReferences = new List<UnityEngine.Object>();
+            copy._controllerData = controller ? WriteControllerValues(controller, copy._controllerReferences, null) : new byte[0];
+            UnityEditor.EditorUtility.SetDirty(copy);
+            UnityEditor.AssetDatabase.SaveAssetIfDirty(copy);
+
+            var build = new UnityEditor.AssetBundleBuild { assetBundleName = bundleName, assetNames = new[] { copyPath } };
+
+            return UnityEditor.BuildPipeline.BuildAssetBundles(buildFolder, new[] { build },
+                UnityEditor.BuildAssetBundleOptions.None, UnityEditor.EditorUserBuildSettings.activeBuildTarget);
+        }
+        finally
+        {
+            UnityEditor.AssetDatabase.DeleteAsset(copyPath);
+        }
+    }
+
+    private static byte[] WriteControllerValues(ModdedGameController controller, List<UnityEngine.Object> references,
+        HashSet<string> managedTypeNames)
+    {
+        return ColorlessOdyssey.ModValueSerializer.Write(controller,
+            // The controller itself is not in the bundle
+            (writer, value) => ColorlessOdyssey.ModScriptHost.WriteReference(writer, references, value is ModdedGameController ? null : value),
+            type => managedTypeNames?.Add(type.FullName));
     }
 
     private const string AssetsRoot = "Assets/";
@@ -668,7 +818,7 @@ public class ModData : ScriptableObject
     /// Checks every prefab and ScriptableObject that goes in the bundle, referenced directly or not. Lists the prefabs that
     /// have mod scripts, and collects the classes written in their ModScriptHost.
     /// </summary>
-    private static bool AreDependenciesValid(string assetPath, string scriptsRoot, HashSet<string> rootTypeNames,
+    private bool AreDependenciesValid(string assetPath, string scriptsRoot, HashSet<string> rootTypeNames,
         List<string> prefabsToBake)
     {
         var isValid = true;
@@ -726,7 +876,8 @@ public class ModData : ScriptableObject
                     continue;
                 }
 
-                if (IsModScript(GetScriptPath(UnityEditor.MonoScript.FromScriptableObject(data)), scriptsRoot))
+                // The controller is exported as values
+                if (data != Controller && IsModScript(GetScriptPath(UnityEditor.MonoScript.FromScriptableObject(data)), scriptsRoot))
                 {
                     Debug.LogError($"[ModExport] {data.name} is a {data.GetType().Name}, declared by the mod: the game cannot " +
                                    "load it.", data);
@@ -760,7 +911,7 @@ public class ModData : ScriptableObject
                 && property.objectReferenceValue is MonoBehaviour behaviour && IsModBehaviour(behaviour, scriptsRoot))
             {
                 Debug.LogError($"[ModExport] {owner.name}: {property.propertyPath} of {owner.GetType().Name} references the mod " +
-                               $"script {behaviour.GetType().Name}, this is not supported.", owner);
+                               $"script {behaviour.GetType().Name}, this is not supported. Reference its GameObject instead.", owner);
 
                 return true;
             }
@@ -788,7 +939,7 @@ public class ModData : ScriptableObject
 
     private const string IdValueField = "_value";
 
-    [Foldout("Namespace Renaming"),ShowNonSerializedField,InfoBox("Rewrites the namespace of the ids (Projectile, Weapon, Ray, Aoe) serialized in the prefabs listed above. Use the snake_case namespace, ex: colorless_odyssey")]
+    [Foldout("Namespace Renaming"),ShowNonSerializedField,InfoBox("Rewrites the namespace of the ids (Projectile, Weapon, Ray, Aoe, Relic, Enemy, Stat) serialized in the prefabs listed above. Use the snake_case namespace, ex: colorless_odyssey")]
     private string _oldNamespace;
     [Foldout("Namespace Renaming"),ShowNonSerializedField]
     private string _newNamespace;
@@ -810,51 +961,62 @@ public class ModData : ScriptableObject
         AddPrefabs(prefabs, Weapons);
         AddPrefabs(prefabs, Rays);
         AddPrefabs(prefabs, Aoes);
+        AddPrefabs(prefabs, Relics);
+        AddPrefabs(prefabs, Enemies);
 
         var count = 0;
 
         foreach (var prefab in prefabs)
         {
-            var changed = false;
+            var prefabCount = 0;
 
             foreach (var component in prefab.GetComponentsInChildren<Component>(true))
             {
-                if (!component)
+                if (component)
                 {
-                    continue;
-                }
-
-                var serializedObject = new UnityEditor.SerializedObject(component);
-                var property = serializedObject.GetIterator();
-
-                while (property.Next(true))
-                {
-                    if (property.propertyType != UnityEditor.SerializedPropertyType.String
-                        || property.name != IdValueField
-                        || !property.stringValue.StartsWith(oldPrefix, System.StringComparison.Ordinal))
-                    {
-                        continue;
-                    }
-
-                    property.stringValue = newPrefix + property.stringValue.Substring(oldPrefix.Length);
-                    count++;
-                    changed = true;
-                }
-
-                if (changed)
-                {
-                    serializedObject.ApplyModifiedPropertiesWithoutUndo();
+                    prefabCount += RenameIds(component, oldPrefix, newPrefix);
                 }
             }
 
-            if (changed)
+            if (prefabCount > 0)
             {
+                count += prefabCount;
                 UnityEditor.EditorUtility.SetDirty(prefab);
             }
         }
 
+        // The stats and the enemies of the scenarios
+        count += RenameIds(this, oldPrefix, newPrefix);
+
         UnityEditor.AssetDatabase.SaveAssets();
         Debug.Log($"Renamed {count} id(s) from '{oldPrefix}' to '{newPrefix}' in {prefabs.Count} prefab(s).");
+    }
+
+    private static int RenameIds(UnityEngine.Object target, string oldPrefix, string newPrefix)
+    {
+        var count = 0;
+        var serializedObject = new UnityEditor.SerializedObject(target);
+        var property = serializedObject.GetIterator();
+
+        while (property.Next(true))
+        {
+            if (property.propertyType != UnityEditor.SerializedPropertyType.String
+                || property.name != IdValueField
+                || !property.stringValue.StartsWith(oldPrefix, System.StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            property.stringValue = newPrefix + property.stringValue.Substring(oldPrefix.Length);
+            count++;
+        }
+
+        if (count > 0)
+        {
+            serializedObject.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        return count;
     }
 
     private static void AddPrefabs<T>(List<GameObject> prefabs, List<T> source) where T : Component

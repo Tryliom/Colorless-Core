@@ -119,7 +119,7 @@ namespace ColorlessOdyssey
 
             Collect(typeof(AoeIds), false);
 
-            foreach (var type in FindModTypes())
+            foreach (var type in IdRegistries.FindModTypes(ModTypeName))
             {
                 Collect(type, true);
             }
@@ -133,31 +133,6 @@ namespace ColorlessOdyssey
             }
 
             return _entries;
-        }
-
-        private static IEnumerable<Type> FindModTypes()
-        {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type[] types;
-
-                try
-                {
-                    types = assembly.GetTypes();
-                }
-                catch (ReflectionTypeLoadException e)
-                {
-                    types = e.Types.Where(t => t != null).ToArray();
-                }
-
-                foreach (var type in types)
-                {
-                    if (type.IsClass && type.Name == ModTypeName)
-                    {
-                        yield return type;
-                    }
-                }
-            }
         }
 
         private static void Collect(Type type, bool isModded)

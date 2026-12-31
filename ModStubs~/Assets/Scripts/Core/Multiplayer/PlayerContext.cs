@@ -31,7 +31,7 @@ public class PlayerContext
 	/// <summary>
 	/// Saturation of the class of a player of another machine, from its own permanent data (sent in its state).
 	/// </summary>
-	public float RemoteClassSaturation ;
+	public float RemoteClassSaturation = 1f;
 
 	/// <summary>
 	/// True while this player cannot control its movements (dash, shadow sneak...).
@@ -106,7 +106,7 @@ public class PlayerContext
 	/// <summary>
 	/// Direction of the aim stick of this player, only used with <see cref="SteersWithStick"/>.
 	/// </summary>
-	public Vector2 StickAimDirection ;
+	public Vector2 StickAimDirection = Vector2.right;
 
 	/// <summary>
 	/// World position aimed by the ability of this player: with a gamepad, on (or behind) the enemy in the direction of the stick.
@@ -176,12 +176,12 @@ public class PlayerContext
 	/// <summary>
 	/// Mana carried over a scene change (the player and its mana manager are destroyed), negative when nothing is stored.
 	/// </summary>
-	public float StoredMana ;
+	public float StoredMana = -1f;
 
 	/// <summary>
 	/// Base stats of the class of the player.
 	/// </summary>
-	public StatsData ClassTypeStats ;
+	public StatsData ClassTypeStats = new ();
 
 	/// <summary>
 	/// Color hearts of this player: copies of the <see cref="RunData.ColorHearts"/> assets owned by this player, created on first use.

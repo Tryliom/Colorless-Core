@@ -22,6 +22,7 @@ using UnityEditor.Localization;
 public class LocalizationData : ScriptableObject
 {
     [SerializeField] private IconData _iconData;
+    [SerializeField] private SharedTableData _relics;
     [SerializeField] private SharedTableData _weapons;
     [SerializeField] private SharedTableData _stats;
     [SerializeField] private SharedTableData _glossary;
@@ -29,7 +30,9 @@ public class LocalizationData : ScriptableObject
     /**
      * Used for relic name and descriptions
      */
-    public string GetRelic(string key) {throw new System.NotImplementedException();}    public string GetRelicsTableName() {throw new System.NotImplementedException();}    public SharedTableData GetStatsTable() {throw new System.NotImplementedException();}    public string GetWeapon(string key) => GetKey(_weapons, key, ModLocalization.WeaponsTable);
+    public string GetRelic(string key) => GetKey(_relics, key, ModLocalization.RelicsTable);
+    public string GetRelicsTableName() {throw new System.NotImplementedException();}    public SharedTableData GetStatsTable() => _stats;
+    public string GetWeapon(string key) => GetKey(_weapons, key, ModLocalization.WeaponsTable);
     public string GetSpecialAbility(string key) {throw new System.NotImplementedException();}
     /// <summary>
     /// Suffix appended at the very end of a localization key to get its minified version.
@@ -90,7 +93,8 @@ public class LocalizationData : ScriptableObject
     /// Name of an enemy or summon (ENTITY_X_NAME in the glossary table), else its id as a readable name.
     /// </summary>
     public string GetEntityName(EnemyId id)
-{throw new System.NotImplementedException();}    public bool RelicExists(string key) {throw new System.NotImplementedException();}
+{throw new System.NotImplementedException();}    public bool RelicExists(string key) => KeyExists(_relics, key, ModLocalization.RelicsTable);
+
     /// <summary>
     /// Fills <paramref name="keys"/> with the keys of the glossary table starting with <paramref name="prefix"/>.
     /// </summary>
@@ -112,6 +116,7 @@ public class LocalizationData : ScriptableObject
      */
     public string ToFullIcon(StatName statName, bool withColor = true, string suffix = "", string prefix = "")
 {throw new System.NotImplementedException();}    
+    /// <summary>Forgets the cached names: another language, or other mods.</summary>
     public void OnLocalizationChanged()
 {throw new System.NotImplementedException();}    
     private static bool KeyExists(SharedTableData table, string key, string modTable)
@@ -144,4 +149,47 @@ public class LocalizationData : ScriptableObject
         
         return stringDatabase == null ? key : stringDatabase.GetLocalizedString(table.TableCollectionName, key, locale);
     }
+    
+    
+#if UNITY_EDITOR
+public void CreateRelicEntries(string key, int levels = 1)
+    {
+        if (key.EndsWith("_")) key = key[..^1]; // Remove trailing underscore
+        
+        _relics.AddKey(key + "_NAME");
+        
+        for (var i = 0; i < levels; i++)
+        {
+            _relics.AddKey($"{key}_LEVEL_{i}");
+            _relics.AddKey($"{key}_LEVEL_{i}{MinifiedSuffix}");
+        }
+        
+        EditorUtility.SetDirty(_relics);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+    }
+
+#endif
+    
+    
+#if UNITY_EDITOR
+[Foldout("Search Icons"),Space,ShowNonSerializedField,InfoBox("Search for icons name to use in localization, will search in stats and explanations tables. Use the Key in a text with {} around to display it, like {ACID}"),Label("Search"),OnValueChanged(nameof(Search))]
+	private string _iconSearch;
+
+#endif
+	
+#if UNITY_EDITOR
+[Foldout("Search Icons"),ShowNonSerializedField]
+	private List<IconSearchResult> _iconSearchResults = new ();
+
+#endif
+
+	
+#if UNITY_EDITOR
+private void Search()
+	{
+		_iconSearchResults = IconSearchUtility.Search(_iconSearch, _iconData, _stats);
+	}
+
+#endif
 }

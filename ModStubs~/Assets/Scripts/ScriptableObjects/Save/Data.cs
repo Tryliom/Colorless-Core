@@ -46,6 +46,6 @@ public class Data : ISerializationCallbackReceiver
     public Data Clone()
 {throw new System.NotImplementedException();}    
 	public void OnBeforeSerialize()
-{throw new System.NotImplementedException();}
+{}
 	public void OnAfterDeserialize()
-{throw new System.NotImplementedException();}}
+{}}

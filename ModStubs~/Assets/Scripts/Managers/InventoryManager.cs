@@ -122,6 +122,11 @@ public class InventoryManager
 {throw new System.NotImplementedException();}    
     public bool HasRelic(Type relicType)
 {throw new System.NotImplementedException();}    
+    public bool HasRelic(RelicId id)
+{throw new System.NotImplementedException();}
+    /// <summary>Level of the relic, 0 when the player does not have it.</summary>
+    public int GetRelicLevel(RelicId id)
+{throw new System.NotImplementedException();}
     public List<Relic> GetRelicsToBeDisplayed()
 {throw new System.NotImplementedException();}
     public bool CanRelicBePickup(Relic relic)

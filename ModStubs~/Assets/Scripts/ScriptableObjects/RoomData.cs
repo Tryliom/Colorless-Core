@@ -50,7 +50,7 @@ public class EnemyScenario
 	public bool OverrideWaveSettings;
 	[ShowIf(nameof(OverrideWaveSettings))]
 	public EnemyWaveSettings WaveSettings;
-	public EnemyWeightDictionary EnemyWeights ;
+	public EnemyWeightDictionary EnemyWeights = new ();
 }
 
 [Serializable]
@@ -59,7 +59,7 @@ public class EnemyWaveSettings
 	public int MaxEnemiesInRoom;
 	public int EnemyCountThatTriggerNextWave;
 	[NumberRangeSettings(NumberType.Int, 1, 10, 1)]
-	public NumberRange WaveSizeRange ;
+	public NumberRange WaveSizeRange = new NumberRange(1, 1, NumberType.Int);
 
 	public EnemyWaveSettings Clone()
 {throw new System.NotImplementedException();}}
@@ -164,7 +164,7 @@ public class RoomData : ScriptableObject
     public EnemyRoomComposition GetEnemyRoomComposition()
 {throw new System.NotImplementedException();}    
     public EnemyRoomComposition GetEliteRoomComposition()
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public EnemyRoomComposition BuildRoomComposition(List<EnemyScenario> scenarios, ref int lastScenarioIndex)
 {throw new System.NotImplementedException();}    
     public EnemyRoomComposition GetBossRoomComposition()

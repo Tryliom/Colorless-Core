@@ -69,11 +69,34 @@ public class PoolingManager : MonoBehaviour
         public ReuseDelay ReuseDelay;
     }
 
+    /// <summary>Id of the pool of a component of a mod, made of its namespace and class name: "my_mod:my_prefab".</summary>
+    private static class RegisteredId<T>
+    {
+        public static readonly string Value ;
+    }
+
     /// <summary>Creates the pools of the loaded mod. To call after a mod is loaded.</summary>
     public void RegisterModPools()
 {throw new System.NotImplementedException();}
     /// <summary>Destroys the pooled objects of the loaded mod. To call before the mod is unloaded.</summary>
     public void RemoveModPools()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Registers the prefab of a mod in a pool named after the component <typeparamref name="T"/> ("my_mod:my_prefab"), then
+    /// <see cref="Create{T}"/> and <see cref="Return{T}"/> use it. To call once, in the OnLoad of the controller of the mod.
+    /// </summary>
+    /// <param name="prefab">Prefab with the component on its root</param>
+    public static void Register<T>(GameObject prefab) where T : Component, IPoolable
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Takes an object of the pool of <typeparamref name="T"/>, or creates one from the prefab given to <see cref="Register{T}"/>.
+    /// A reused object gets <see cref="IPoolable.OnAwake"/> now and <see cref="IPoolable.OnStart"/> before its next update.
+    /// Returns null when the class is not registered.
+    /// </summary>
+    public T Create<T>(Vector3 position) where T : Component, IPoolable
+{throw new System.NotImplementedException();}
+    /// <summary>Sends an object created with <see cref="Create{T}"/> back to its pool.</summary>
+    public void Return<T>(T poolable) where T : Component, IPoolable
 {throw new System.NotImplementedException();}
     /// <summary>
     /// Returns an object of the generic pool <paramref name="id"/>, or instantiates <paramref name="prefab"/> if none is available.

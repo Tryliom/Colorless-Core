@@ -390,12 +390,12 @@ public class ConcentratedProjectileSettings : ISerializationCallbackReceiver
 
     private bool HasSeveralRows => RowCount > 1;
 
-    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    public void OnBeforeSerialize() {}
     /// <summary>
     /// The settings saved before the rows existed are loaded with 0 row: no projectile would be spawned.
     /// </summary>
     public void OnAfterDeserialize()
-{throw new System.NotImplementedException();}
+{}
     /// <summary>Returns the direction of the projectile at the given index according to the split mode.</summary>
     public Vector2 GetDirection(int index, float count, Vector2 sourceDirection, float circleOffset)
 {throw new System.NotImplementedException();}
@@ -540,12 +540,12 @@ public class ChainRaySettings : ISerializationCallbackReceiver
     [Tooltip("If false, the rays are stopped by the walls between two targets")]
     public bool PassThroughWall = true;
 
-    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    public void OnBeforeSerialize() {}
     /// <summary>
     /// The settings saved before this option existed are loaded empty: back to the default values.
     /// </summary>
     public void OnAfterDeserialize()
-{throw new System.NotImplementedException();}
+{}
     /// <summary>
     /// Id of the ray, resolved when it is used: the ids do not have their namespace yet when the settings are created.
     /// </summary>

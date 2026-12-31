@@ -16,6 +16,16 @@ public class Experience
 
 public class EnemyLevelManager : MonoBehaviour, IPoolable
 {
+	[SerializeField] private EnemyComponents _self;
+	[SerializeField] private TextMeshPro _levelText;
+	[SerializeField] private SpriteRenderer _levelFillerSprite;
+	[SerializeField] private SpriteRenderer _levelExpFillerSprite;
+	[SerializeField] private SpriteRenderer _levelAdditionalBackgroundSprite;
+	
+	[Title("Settings")]
+	[SerializeField] private float _weakExperienceMultiplier = -0.8f;
+	[SerializeField] private float _eliteExperienceMultiplier = 2f;
+	[SerializeField] private float _bossExperienceMultiplier = 5f;
 
 	public int Level { get; private set; } 	
 	// Only for allies that gain experience

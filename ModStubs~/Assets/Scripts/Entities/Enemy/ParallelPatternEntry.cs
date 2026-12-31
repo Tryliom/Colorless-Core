@@ -52,12 +52,12 @@ public class ParallelPatternEntry : ISerializationCallbackReceiver
 
     public void Setup(RunData runData, EnemyComponents self)
 {throw new System.NotImplementedException();}
-    public void OnBeforeSerialize() {throw new System.NotImplementedException();}
+    public void OnBeforeSerialize() {}
     /// <summary>
     /// The entries saved before this ratio existed are loaded with 0: they would end at once.
     /// </summary>
     public void OnAfterDeserialize()
-{throw new System.NotImplementedException();}
+{}
     /**
      * Starts the entry with its host. When the host is used instantly, only the one shot entries are executed.
      * The duration of the host is negative when it is unknown.

@@ -13,7 +13,7 @@ public class CombinedPattern
     [Title("Conditions")]
     public bool UseCondition;
     [ShowIf(nameof(UseCondition))]
-    public List<PatternConditions> Conditions ;
+    public List<PatternConditions> Conditions = new ();
     [ShowIf(nameof(UseCondition)),Tooltip("If true, the pattern will stop if the condition is no longer met during the pattern execution.")]
     public bool CheckConditionsDuringExecution;
     [Tooltip("Is it linked to the next and how")] 
@@ -22,13 +22,13 @@ public class CombinedPattern
     [ShowIf(nameof(UseCondition))]
     public bool LoopIfConditionMet;
     [ShowIf(nameof(LoopIfConditionMet)),Tooltip("-1 = no max loops")]
-    public int MaxLoops ;
+    public int MaxLoops = -1;
     
     [SerializeReference,Title("Patterns"),OnValueChanged("OnPatternsChanged"),ListDrawerSettings(ShowFoldout = true)]
-    public List<Pattern> Patterns ;
+    public List<Pattern> Patterns = new();
 
     [SerializeReference,Title("Parallel"),Tooltip("Patterns triggered while this combined pattern is executing. They never drive the animations."),ListDrawerSettings(HideReferenceObjectPicker = true)]
-    public List<ParallelPatternEntry> ParallelPatterns ;
+    public List<ParallelPatternEntry> ParallelPatterns = new ();
 
 
     private void OnPatternsChanged()

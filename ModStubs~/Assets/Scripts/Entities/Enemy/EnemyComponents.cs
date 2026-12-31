@@ -70,6 +70,9 @@ public class EnemyComponents : MonoBehaviour, IPoolable
 	[Required]
 	public EnemyAuraManager AuraManager;
 
+	[Tooltip("Summon of the player: spawned as an ally by default, listed with the summons in the glossary")]
+	[SerializeField] private bool _allyByDefault;
+
 	public bool AllyByDefault =>throw null;
 
 	/// <summary>

@@ -25,6 +25,11 @@ public enum BossType
 
 public class EnemyPattern : MonoBehaviour, IPoolable
 {
+    [Title("References")]
+    [SerializeField,Foldout("Internal References")]
+    private AutoTrail _autoTrail;
+    [SerializeField,Foldout("Internal References")]
+    private EnemyComponents _self;
     
     [Title("Special Values")]
     [Foldout("Internal References")]
@@ -46,14 +51,23 @@ public class EnemyPattern : MonoBehaviour, IPoolable
     [Title("Ally")]
     [SerializeField,Tooltip("Max distance between this ally and its owner, it comes back to them when it is farther. 0 = moves freely")]
     private float _maxOwnerDistance;
+    [SerializeField,ShowIf(nameof(HasMaxOwnerDistance)),Tooltip("Only the enemies within this distance of the owner are attacked, otherwise it follows the owner")]
+    private float _ownerEngageDistance = 10f;
+    [SerializeField,ShowIf(nameof(HasMaxOwnerDistance)),Tooltip("Speed used to come back to the owner")]
+    private float _ownerFollowSpeed = 6f;
     [SerializeField,ShowIf(nameof(HasMaxOwnerDistance)),Tooltip("Stays in place and attacks the enemies it sees, only moves to come back next to its owner when they are too far")]
     private bool _staysInPlace;
+    [SerializeField,ShowIf(nameof(_staysInPlace)),Range(0f, 10f),Tooltip("Time the owner has to stay too far before it comes back to them (seconds)")]
+    private float _ownerReturnDelay = 3f;
 
     [Title("Patterns")]
     [SerializeReference,OnValueChanged(nameof(OnPatternsChanged)),ListDrawerSettings(ShowFoldout = true)]
     public List<Pattern> NoTargetPatterns;
+    [SerializeField,Tooltip("Indices of the combined patterns below")]
+    [ValueDropdown(nameof(GetCombinedPatternIndices))]
+    private List<int> _selectedCombinedPatternIndices = new();
     [SerializeField,ListDrawerSettings(ShowFoldout = true)]
-    private List<CombinedPattern> _combinedPatterns ;
+    private List<CombinedPattern> _combinedPatterns = new();
 
     private IEnumerable<ValueDropdownItem> GetCombinedPatternIndices()
     {

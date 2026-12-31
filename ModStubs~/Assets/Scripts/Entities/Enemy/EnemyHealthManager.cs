@@ -130,8 +130,8 @@ public class DamageSettings
     public int FlatArmorPenetration;
     public DamageType Type;
     public bool IsCritical;
-    public bool IsDisplayed ;
-    public bool FullDamage ;
+    public bool IsDisplayed = true;
+    public bool FullDamage = true;
     public bool IgnoreArmor;
     public SourceOrigin Origin;
 }
@@ -154,10 +154,10 @@ public class Damage
     public bool IsCritical;
     public bool IgnoreArmor;
     // True if the damage can become critical, false if it cannot like an effect damage
-    public bool CanCrit ;
+    public bool CanCrit = true;
     // True if the amount already includes the bonuses per damage type of the player
     public bool IgnoreTypeBonuses;
-    public bool TakeDamage ;
+    public bool TakeDamage = true;
     public readonly bool IsDisplayed;
     public readonly bool FullDamage;
     public readonly DamageType Type;
@@ -217,6 +217,10 @@ internal class EnemyContactCooldown
 
 public class EnemyHealthManager : MonoBehaviour, IPoolable
 {
+    [SerializeField] private EnemyComponents _self;
+    
+    [Header("Settings")]
+    [SerializeField] private float _dodgeCooldown = 3f;
 
     /// <summary>
     /// While true (<see cref="Invulnerable"/> effect), no damage is taken from any source.

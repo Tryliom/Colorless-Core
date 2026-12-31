@@ -11,6 +11,27 @@ using UnityEngine;
  */
 public class EnemyAuraManager : MonoBehaviour, IPoolable
 {
+	[SerializeField] private EnemyComponents _self;
+	[Header("Size")]
+	[Tooltip("Added to the size of the visible sprite, in world units")]
+	[SerializeField] private float _normalAuraPadding = 1.2f;
+	[SerializeField] private float _eliteAuraPadding = 1.8f;
+	[Tooltip("Same for the bosses, never smaller than the aura of the prefab")]
+	[SerializeField] private float _bossAuraPadding = 1.8f;
+
+	[Header("Emission")]
+	[Tooltip("Force of the aura of the enemies which are not a boss, per world unit of its size: the bigger ones emit further")]
+	[SerializeField] private float _forcePerAuraUnit = 0.5f;
+	[Tooltip("Opacity of the aura of the enemies which are not a boss, at full color impact")]
+	[SerializeField,Range(0f, 1f)] private float _auraOpacity = 1f;
+	[Tooltip("Part of the opacity lost by the aura of an enemy (bosses included) when its health is at its lowest")]
+	[SerializeField,Range(0f, 1f)] private float _lowHealthReduction = 0.7f;
+
+	[Header("Color catalyser")]
+	[Tooltip("Stun of the enemy in seconds, picked for each enemy")]
+	[SerializeField,NumberRangeSettings(NumberType.Float, 0f, 10f, 0.1f)] private NumberRange _wipeStunDuration = new (1.5f, 2.5f);
+	[Tooltip("Seconds before the aura comes back, picked for each enemy. The color of the room comes back with the first one")]
+	[SerializeField,NumberRangeSettings(NumberType.Float, 0f, 20f, 0.1f)] private NumberRange _wipeRecoveryDuration = new (4f, 6f);
 
 	/// <summary>
 	/// Enables the aura of the enemies having a specific color (disabled in their prefab), the one of the bosses is always enabled.

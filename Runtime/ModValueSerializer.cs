@@ -120,7 +120,8 @@ namespace ColorlessOdyssey
 
             for (var current = type; current != null; current = current.BaseType)
             {
-                if (current == typeof(object) || current == typeof(ValueType) || current == typeof(MonoBehaviour) || IsSystemType(current))
+                if (current == typeof(object) || current == typeof(ValueType) || current == typeof(MonoBehaviour)
+                    || current == typeof(ScriptableObject) || IsSystemType(current))
                 {
                     break;
                 }

@@ -16,14 +16,23 @@ namespace ColorlessOdyssey
         private sealed class Table : Dictionary<string, Dictionary<string, ModLocalizationFile.Entry>> {}
 
         public const string WeaponsTable = "Weapons";
+        public const string RelicsTable = "Relics";
         public const string GlossaryTable = "Glossary";
         public const string StatsTable = "Stats";
+        public const string ExplanationsTable = "Explanations";
 
         public const string NameSuffix = "_NAME";
         public const string DescriptionSuffix = "_DESC";
         public const string MinifiedDescriptionSuffix = "_DESC_MIN";
         /// <summary>Start of the glossary keys of the weapons, after the namespace.</summary>
         public const string WeaponGlossaryPrefix = "WEAPON_";
+        /// <summary>Start of the glossary keys of the relics, after the namespace.</summary>
+        public const string RelicGlossaryPrefix = "RELIC_";
+        /// <summary>Start of the glossary keys of the enemies, after the namespace: + _NAME and _DESC.</summary>
+        public const string EntityGlossaryPrefix = "ENTITY_";
+        /// <summary>End of the keys of the descriptions of a relic, followed by the level.</summary>
+        public const string LevelSuffix = "_LEVEL_";
+        public const string MinifiedSuffix = "_MIN";
 
         public const string DefaultLanguage = "en";
 
@@ -63,7 +72,7 @@ namespace ColorlessOdyssey
 
             if (IsModKey(key))
             {
-                text = GetFallback(key);
+                text = GetFallback(tableName, key);
 
                 return true;
             }
@@ -84,7 +93,7 @@ namespace ColorlessOdyssey
 #if UNITY_EDITOR
                 if (entry == null && !Application.isPlaying)
                 {
-                    entry = FindInProject(tableName, ToLocalKey(key));
+                    entry = FindInProject(tableName, ToLocalKey(key), GetLanguage());
                 }
 #endif
 
@@ -158,9 +167,15 @@ namespace ColorlessOdyssey
         }
 
         /// <summary>"MY_MOD:THE_ORB_NAME" becomes "The Orb", the other keys have no readable fallback.</summary>
-        private static string GetFallback(string key)
+        private static string GetFallback(string tableName, string key)
         {
             var localKey = ToLocalKey(key);
+
+            // The key of a stat is its name
+            if (tableName == StatsTable)
+            {
+                return ProjectileIdRegistry.ToDisplayName(localKey.ToLowerInvariant());
+            }
 
             return localKey.EndsWith(NameSuffix, StringComparison.Ordinal)
                 ? ProjectileIdRegistry.ToDisplayName(localKey.Substring(0, localKey.Length - NameSuffix.Length).ToLowerInvariant())
@@ -203,6 +218,61 @@ namespace ColorlessOdyssey
 
         private static Dictionary<string, Table> _previewTables;
 
+        /// <summary>
+        /// Name of a stat or an icon that a description can hold between braces: <see cref="Key"/> is this text, without the braces.
+        /// </summary>
+        public struct StatText
+        {
+            public string Key;
+            public string English;
+            public string French;
+        }
+
+        /// <summary>
+        /// Names of the stats of a mod project: the ones of the game (given by the mod SDK), then the ones declared by the mods in
+        /// their ModdedStatId class. Empty in the game project when it has no mod.
+        /// </summary>
+        public static List<StatText> GetStatTexts()
+        {
+            var texts = new List<StatText>();
+
+            if (GetPreviewTables().TryGetValue(StatsTable, out var table))
+            {
+                foreach (var pair in table)
+                {
+                    texts.Add(new StatText { Key = pair.Key, English = GetText(pair.Value, DefaultLanguage), French = GetText(pair.Value, "fr") });
+                }
+
+                texts.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
+            }
+
+            foreach (var entry in StatIdRegistry.GetAll())
+            {
+                if (!entry.IsModded)
+                {
+                    continue;
+                }
+
+                var key = entry.Id.ToLocalizeKey();
+                var localKey = ToLocalKey(key);
+                var english = FindInProject(StatsTable, localKey, DefaultLanguage)?.Text;
+
+                texts.Add(new StatText
+                {
+                    Key = key,
+                    English = english ?? entry.Id.ToDisplayName(),
+                    French = FindInProject(StatsTable, localKey, "fr")?.Text ?? english ?? entry.Id.ToDisplayName()
+                });
+            }
+
+            return texts;
+        }
+
+        private static string GetText(Dictionary<string, ModLocalizationFile.Entry> languages, string language)
+        {
+            return languages.TryGetValue(language, out var entry) ? entry.Text : string.Empty;
+        }
+
         private static Dictionary<string, Table> GetPreviewTables()
         {
             if (_previewTables == null)
@@ -221,10 +291,8 @@ namespace ColorlessOdyssey
         }
 
         /// <summary>Searches the tables of the mods of the project, whose keys have no namespace.</summary>
-        private static ModLocalizationFile.Entry FindInProject(string tableName, string localKey)
+        private static ModLocalizationFile.Entry FindInProject(string tableName, string localKey, string language)
         {
-            var language = GetLanguage();
-
             foreach (var guid in UnityEditor.AssetDatabase.FindAssets($"t:{nameof(ModLocalizationData)}"))
             {
                 var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);

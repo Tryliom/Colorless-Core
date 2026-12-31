@@ -1,0 +1,212 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30db4e61714a4cdf80f43771b11a77cc, type: 3}
+  m_Name: TagData
+  m_EditorClassIdentifier: 
+  _tagDefinitions:
+    keyData: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f0000001000000011000000120000001300000014000000160000001700000018000000190000001a0000001b0000001c0000001d0000001e0000001f000000200000002100000022000000230000002400000025000000260000002700000028000000290000002a0000002b0000002c0000002d0000002e0000002f000000300000003100000032000000330000003400000035000000360000003700000038000000390000003a0000003b0000003c0000003d0000003e0000003f00000040000000
+    valueData:
+    - _devDescription: 
+      Tags: 
+      Stats: 2e0000002d000000190000001a000000050000000600000007000000290000002a0000001f000000
+    - _devDescription: Is piercing (projectile)
+      Tags: 
+      Stats: 12000000
+    - _devDescription: 
+      Tags: 
+      Stats: 
+    - _devDescription: 
+      Tags: 
+      Stats: 1700000018000000
+    - _devDescription: 
+      Tags: 
+      Stats: 130000000f000000
+    - _devDescription: 
+      Tags: 
+      Stats: 2b000000
+    - _devDescription: Projectile orbiting around an object
+      Tags: 
+      Stats: 0d000000
+    - _devDescription: 
+      Tags: 
+      Stats: 1c000000310000001b0000002200000020000000210000002700000023000000
+    - _devDescription: 
+      Tags: 
+      Stats: 2b000000
+    - _devDescription: 
+      Tags: 
+      Stats: 
+    - _devDescription: 
+      Tags: 
+      Stats: 
+    - _devDescription: Use or affect gold
+      Tags: 
+      Stats: 1e000000
+    - _devDescription: Also critical related relics, that are good for it (critical
+        damage)
+      Tags: 
+      Stats: 05000000060000002d000000
+    - _devDescription: 
+      Tags: 00000000380000002f000000
+      Stats: 1b0000001c0000001f0000000a000000
+    - _devDescription: 
+      Tags: 380000002e000000
+      Stats: 0a000000
+    - _devDescription: 
+      Tags: 380000002d000000
+      Stats: 0a000000
+    - _devDescription: 
+      Tags: 02000000
+      Stats: 
+    - _devDescription: 
+      Tags: 02000000
+      Stats: 
+    - _devDescription: 
+      Tags: 
+      Stats: 
+    - _devDescription: Provide dodge stat
+      Tags: 
+      Stats: 30000000
+    - _devDescription: 
+      Tags: 200000002f000000380000001f000000
+      Stats: 12000000
+    - _devDescription: 
+      Tags: 2b00000001000000390000003a000000
+      Stats: 0c0000000b0000000d0000000800000016000000
+    - _devDescription: 
+      Tags: 3800000030000000
+      Stats: 0a000000
+    - _devDescription: 
+      Tags: 380000002c000000
+      Stats: 
+    - _devDescription: 
+      Tags: 38000000
+      Stats: 
+    - _devDescription: 
+      Tags: 37000000
+      Stats: 
+    - _devDescription: 
+      Tags: 38000000
+      Stats: 
+    - _devDescription: 
+      Tags: 38000000
+      Stats: 
+    - _devDescription: 
+      Tags: 10000000
+      Stats: 
+    - _devDescription: 
+      Tags: 1100000031000000
+      Stats: 0a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 120000000d0000000b00000005000000060000000c0000000e0000000f000000290000002a000000110000001300000014000000150000001f0000004a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 120000000d0000000b000000050000000600000007000000290000002a000000140000001f00000011000000
+    - _devDescription: 
+      Tags: 1f000000390000003a000000
+      Stats: 080000001600000010000000
+    - _devDescription: 
+      Tags: 20000000390000003a000000
+      Stats: 080000001600000010000000
+    - _devDescription: 
+      Tags: 00000000390000003a000000
+      Stats: 0800000016000000
+    - _devDescription: 
+      Tags: 2000000039000000
+      Stats: 080000000900000010000000
+    - _devDescription: 
+      Tags: 000000000f0000002d000000
+      Stats: 1f000000
+    - _devDescription: 
+      Tags: 07000000390000003a000000
+      Stats: 1600000010000000
+    - _devDescription: 
+      Tags: 070000001f0000003a000000
+      Stats: 27000000230000001600000010000000
+    - _devDescription: 
+      Tags: 07000000000000003a000000
+      Stats: 230000001600000010000000
+    - _devDescription: 
+      Tags: 00000000190000002c000000
+      Stats: 
+    - _devDescription: 
+      Tags: 37000000
+      Stats: 
+    - _devDescription: 
+      Tags: 
+      Stats: 0d0000000b00000005000000060000000c00000007000000290000002a0000001f000000
+    - _devDescription: 
+      Tags: 
+      Stats: 3200000033000000
+    - _devDescription: 
+      Tags: 
+      Stats: 34000000350000000a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 36000000370000000a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 38000000390000000a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 3a0000003b0000000a000000
+    - _devDescription: 
+      Tags: 
+      Stats: 3c0000003d000000
+    - _devDescription: 
+      Tags: 
+      Stats: 24000000
+    - _devDescription: Define a summon with armor, not the stat
+      Tags: 
+      Stats: 2600000025000000
+    - _devDescription: A moving aoe that focus nearest enemy
+      Tags: 00000000
+      Stats: 0b0000000d000000
+    - _devDescription: 
+      Tags: 38000000
+      Stats: 
+    - _devDescription: 
+      Tags: 39000000
+      Stats: 
+    - _devDescription: 
+      Tags: 10000000
+      Stats: 
+    - _devDescription: 
+      Tags: 11000000
+      Stats: 
+    - _devDescription: Any weapon, auto ref in other weapon tags, used to restrict
+        relic to only a weapon
+      Tags: 
+      Stats: 
+    - _devDescription: Thing that shoot something every x sec affected by refire,
+        attack speed and proj number
+      Tags: 
+      Stats: 160000000700000010000000
+    - _devDescription: 
+      Tags: 39000000
+      Stats: 42000000430000004000000041000000
+    - _devDescription: Anything that use mana
+      Tags: 
+      Stats: 44000000460000004500000047000000
+    - _devDescription: A weapon that use mana
+      Tags: 390000003c000000
+      Stats: 
+    - _devDescription: 
+      Tags: 
+      Stats: 
+    - _devDescription: Make projectiles bounce between enemies
+      Tags: 
+      Stats: 4a000000
+    - _devDescription: 
+      Tags: 07000000200000003a000000
+      Stats: 230000001600000010000000

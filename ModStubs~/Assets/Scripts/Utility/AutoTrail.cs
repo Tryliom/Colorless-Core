@@ -6,4 +6,9 @@ using UnityEngine;
  */
 public class AutoTrail : MonoBehaviour
 {
+    [SerializeField] private TrailRenderer _trailRenderer;
+    [SerializeField] private PixelTrailData _pixelTrailData;
+    
+    [Header("Optional")]
+    [SerializeField] private Rigidbody2D _rigidbody2D;
 }

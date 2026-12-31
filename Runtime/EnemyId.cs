@@ -42,14 +42,18 @@ namespace ColorlessOdyssey
         public static string ToDisplayName(this EnemyId id) => ProjectileIdRegistry.ToDisplayName(id.Value);
 
         /// <summary>
-        /// "colorless_odyssey:the_golden_pile" becomes "THE_GOLDEN_PILE" (same format as the former enum based localization keys).
+        /// "colorless_odyssey:the_golden_pile" becomes "THE_GOLDEN_PILE" (same format as the former enum based localization keys),
+        /// "my_mod:slime" becomes "MY_MOD:SLIME" (see <see cref="ModLocalization"/>).
         /// </summary>
-        public static string ToLocalizeKey(this EnemyId id)
+        /// <param name="id">Id of the enemy</param>
+        /// <param name="prefix">Start of the key, placed after the namespace of a mod: "MY_MOD:ENTITY_SLIME"</param>
+        public static string ToLocalizeKey(this EnemyId id, string prefix = "")
         {
             var value = id.Value;
-            var separatorIndex = value.IndexOf(ProjectileIdRegistry.Separator);
+            var localIndex = value.IndexOf(ProjectileIdRegistry.Separator) + 1;
+            var key = prefix + value.Substring(localIndex).ToUpperInvariant();
 
-            return (separatorIndex < 0 ? value : value.Substring(separatorIndex + 1)).ToUpperInvariant();
+            return localIndex == 0 || ProjectileIdRegistry.IsBaseGameId(value) ? key : value.Substring(0, localIndex).ToUpperInvariant() + key;
         }
     }
 
@@ -114,7 +118,7 @@ namespace ColorlessOdyssey
 
             Collect(typeof(EnemyIds), false);
 
-            foreach (var type in FindModTypes())
+            foreach (var type in IdRegistries.FindModTypes(ModTypeName))
             {
                 Collect(type, true);
             }
@@ -128,31 +132,6 @@ namespace ColorlessOdyssey
             }
 
             return _entries;
-        }
-
-        private static IEnumerable<Type> FindModTypes()
-        {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type[] types;
-
-                try
-                {
-                    types = assembly.GetTypes();
-                }
-                catch (ReflectionTypeLoadException e)
-                {
-                    types = e.Types.Where(t => t != null).ToArray();
-                }
-
-                foreach (var type in types)
-                {
-                    if (type.IsClass && type.Name == ModTypeName)
-                    {
-                        yield return type;
-                    }
-                }
-            }
         }
 
         private static void Collect(Type type, bool isModded)

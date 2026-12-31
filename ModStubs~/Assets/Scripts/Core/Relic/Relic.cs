@@ -19,14 +19,7 @@ internal class LevelData
 public class RelicCondition
 {
     public ComparisonCondition Comparison;
-    [ValueDropdown(nameof(GetRelicOptions))]
-    public List<Relic> Relics ;
-
-    private IEnumerable<Relic> GetRelicOptions()
-    {
-        return RunData.Asset.RelicData.GetAllRelics();
-    }
-    
+    public List<RelicId> Relics = new ();
 }
 
 public enum RelicType
@@ -53,18 +46,197 @@ public enum AltarRelicChoice
 
 public class Relic : MonoBehaviour
 {
+    [Header("Information")]
+    [SerializeField,InfoBox("Declared in RelicIds, or in the ModdedRelicId class of a mod. Should never be changed after initial creation: it is the start of the localization keys and the name of the relic in the saves")]
+    private RelicId _id;
+    [SerializeField]
+    private Rarity _rarity;
     [SerializeField]
     [EnumToggleButtons]
     private RelicType _relicType;
+    [SerializeField,ShowIf(nameof(ShowThemeColor))]
+    private ThemeColor _themeColor;
+    [SerializeField,ShowIf(nameof(_relicType), RelicType.Altar)]
+    [EnumToggleButtons]
+    private AltarTier _altarTier;
+    [SerializeField,ShowIf(nameof(_relicType), RelicType.Altar)]
+    [EnumToggleButtons]
+    private AltarRelicChoice _altarRelicChoice;
     
+    
+#if UNITY_EDITOR
+[ShowNonSerializedField,Space]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center),OnInspectorInit(nameof(UpdateDescription))]
+    private string _desc;
+
+#endif
+    
+    
+#if UNITY_EDITOR
+[ShowNonSerializedField,Foldout("Description"),Label("Level"),Range(-1, 5)]
+    private int _descriptionLevel = -1;
+
+#endif
+    
+    
+#if UNITY_EDITOR
+[ShowNonSerializedField,Space,Foldout("Glossary Description")]
+    [HideLabel,DisplayAsString(false, 14, TextAlignment.Center)]
+    private string _glossaryDesc;
+
+#endif
+    
+    
+#if UNITY_EDITOR
+[Foldout("Search Icons"),Space,ShowNonSerializedField,InfoBox("Search for icons name to use in localization, will search in the stats table. Use the Key in a text with {} around to display it, like {ACID}"),Label("Search"),OnValueChanged(nameof(SearchIcons))]
+    private string _iconSearch;
+
+#endif
+    
+#if UNITY_EDITOR
+[Foldout("Search Icons"),ShowNonSerializedField]
+    private List<IconSearchResult> _iconSearchResults = new ();
+
+#endif
     
     [Header("Tags")]
     [SerializeField] [Tooltip("Tags that the relic has, what things it affects")]
     private List<Tag> _tags; 
+    [FormerlySerializedAs("_requireTagss")] [SerializeField] [Tooltip("Tags that the relic needs to be used")]
+    private List<TagCondition> _neededTags;
+    [SerializeField,Tooltip("Relics that the relic needs to be used")]
+    private List<RelicCondition> _neededRelics;
+    [SerializeField] [Tooltip("Stats that affect the relic and make it stronger")]
+    private List<StatName> _scalingStats;
+    [SerializeField] [Tooltip("Only the stats given by the code of the relic: the ones of its levels are added automatically")]
+    private List<StatName> _statsGiven;
+    [SerializeField] [Tooltip("Only the stats lowered by the code of the relic: the ones of its levels are added automatically. The relics giving them are offered less often to its owner (see RelicData)")]
+    private List<StatName> _statsReduced = new ();
+
+    [Header("Levels")]
+    [SerializeField] private List<LevelData> _levels = new ();
     
     // Inspector
     private bool ShowThemeColor() => _relicType is RelicType.Boss or RelicType.Altar;
     
+    
+#if UNITY_EDITOR
+[Button,Foldout("Description")]
+    private void UpdateDescription()
+    {
+	    var level = _descriptionLevel;
+
+		if (_levels.Count == 0)
+		{
+			_desc = "No levels set";
+			return;
+		}
+
+		if (level == -1)
+		{
+			level = _levels.Count - 1;
+		}
+		
+		var relicDesc = KeyPrefix + "_LEVEL_" + level;
+		var relicName = KeyPrefix + "_NAME";
+		var description = "";
+		
+		if (!RunData.LocalizationData.RelicExists(relicName))
+		{
+			_desc = "Localization key not found: " + relicName;
+			return;
+		}
+		
+		for (var i = level; i >= 0; i--)
+		{
+			if (!RunData.LocalizationData.RelicExists(KeyPrefix + "_LEVEL_" + i)) continue;
+	        
+			description = RunData.LocalizationData.GetRelic(KeyPrefix + "_LEVEL_" + i);
+			break;
+		}
+			
+		if (string.IsNullOrEmpty(description))
+		{
+			_desc = "Localization key not found: " + relicDesc;
+			return;
+		}
+		
+		description = ToPreview(description, Math.Min(level, _levels.Count - 1));
+		
+		_desc = $"{RunData.LocalizationData.GetRelic(relicName)}\n{description}";
+		
+		for (var i = level; i >= 0; i--)
+		{
+			if (!RunData.LocalizationData.RelicExists(KeyPrefix + "_LEVEL_" + i + LocalizationData.MinifiedSuffix)) continue;
+	        
+			_desc += $"\n\n{RunData.LocalizationData.GetRelic(KeyPrefix + "_LEVEL_" + i + LocalizationData.MinifiedSuffix)}";
+			break;
+		}
+	}
+
+#endif
+
+    /// <summary>
+    /// Text shown in the inspector. For the relic of a mod, the icons are replaced by their name (the inspector cannot draw them)
+    /// and what is only known by the game stays as it is written.
+    /// </summary>
+    
+#if UNITY_EDITOR
+private string ToPreview(string text, int level)
+    {
+	    if (!ModLocalization.IsModKey(KeyPrefix))
+	    {
+		    return StringUtility.InsertVariablesFromClass(text, this, level, new[] { nameof(_levels) });
+	    }
+
+	    text = InsertModStats(text, level);
+
+	    if (TryGetComponent(out RelicBehaviour behaviour))
+	    {
+		    text = StringUtility.InsertVariablesFromClass(text, behaviour, level, logUnresolved: false);
+	    }
+
+	    text = StringUtility.InsertVariablesFromClass(text, this, level, new[] { nameof(_levels) }, false);
+
+	    return IconNames.ReplaceIconsByNames(text);
+    }
+
+#endif
+
+    
+#if UNITY_EDITOR
+private void SearchIcons()
+    {
+	    if (EditorApplication.isPlaying) return;
+
+	    _iconSearchResults = IconSearchUtility.Search(_iconSearch, RunData.IconData, RunData.LocalizationData.GetStatsTable());
+    }
+
+#endif
+    
+    
+#if UNITY_EDITOR
+[Button,Foldout("Glossary Description")]
+    private void UpdateGlossaryDescription()
+    {
+	    if (EditorApplication.isPlaying) return;
+	    
+	    var key = _id.ToLocalizeKey(ModLocalization.RelicGlossaryPrefix);
+	    
+	    if (!RunData.LocalizationData.GlossaryExists(key))
+	    {
+		    _glossaryDesc = "No glossary entry found for: " + key;
+		    return;
+	    }
+	    
+	    var description = RunData.LocalizationData.GetGlossary(key);
+	    
+	    description = ToPreview(description, 0);
+	    
+	    _glossaryDesc = $"{description}";
+    }
+
+#endif
 
 	protected RunData RunData => RunData.Asset;
 
@@ -85,19 +257,19 @@ public class Relic : MonoBehaviour
 	/// True if what comes from <paramref name="origin"/> (hit, effect) belongs to the owner of this relic (its weapons, relics,
 	/// abilities or allies). Without a known player, it belongs to the local player. Several players: each relic only reacts to its own player.
 	/// </summary>
-	protected bool IsFromOwner(SourceOrigin origin)
+	public bool IsFromOwner(SourceOrigin origin)
 {throw new System.NotImplementedException();}
-	protected bool IsFromOwner(Damage damage)
+	public bool IsFromOwner(Damage damage)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// True if <paramref name="ally"/> is a summon of the owner of this relic.
 	/// </summary>
-	protected bool IsOwnAlly(EnemyComponents ally)
+	public bool IsOwnAlly(EnemyComponents ally)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Adds the summons of the owner of this relic to <paramref name="result"/>.
 	/// </summary>
-	protected void AddOwnAllies(ICollection<EnemyComponents> result)
+	public void AddOwnAllies(ICollection<EnemyComponents> result)
 {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Spawned player holding this relic, null between scenes or if held by an enemy.
@@ -107,7 +279,7 @@ public class Relic : MonoBehaviour
 	/// <summary>
 	/// Transform of the entity holding this relic (player or enemy), null if not spawned.
 	/// </summary>
-	protected Transform OwnerTransform
+	public Transform OwnerTransform
 	{
 		get
 =>throw null;	}
@@ -124,13 +296,25 @@ public class Relic : MonoBehaviour
 {throw new System.NotImplementedException();}
     public string Name =>throw null;
     public string LocalizationNamePrefix =>throw null;
+    /// <summary>Name of the relic in the saves: its id as a localization key, empty without id.</summary>
     public string UniqueID =>throw null;
+
+    /// <summary>Namespaced id (see <see cref="RelicIds"/>).</summary>
+    public RelicId Id =>throw null;
+
+    // Start of the localization keys, kept as the id never changes: read by every comparison of relics
+    [NonSerialized] private string _cachedPrefix;
+
+    private string KeyPrefix => _cachedPrefix ??= _id.IsNone ? string.Empty : _id.ToLocalizeKey();
     
     public RelicType RelicType => _relicType;
     public ThemeColor ThemeColor =>throw null;
     public AltarTier AltarTier =>throw null;
     public AltarRelicChoice AltarRelicChoice =>throw null;
-    
+
+    /// <summary>State of the relic to send to the other players, null when it has none.</summary>
+    public INetworkRelicState NetworkState =>throw null;
+
     // From 0 to max level
     protected int Level;
     public readonly StatsData Stats ;
@@ -165,7 +349,6 @@ public class Relic : MonoBehaviour
     /// </summary>
     public bool BoostsStat(StatName stat)
 {throw new System.NotImplementedException();}
-
     public Rarity Rarity =>throw null;
 
     public bool HasRequiredTags(List<Tag> tags, bool atLeastOne = false)
@@ -190,7 +373,8 @@ public class Relic : MonoBehaviour
     public void Setup(Data data)
 {throw new System.NotImplementedException();}    
     // Used by subclasses to initialize their events
-    protected virtual void OnStart() {throw new System.NotImplementedException();}    
+    protected virtual void OnStart()
+{throw new System.NotImplementedException();}    
     /// <summary>
     /// Ally summoned by this relic when it is picked up (see <see cref="PlayerSummons"/>), linked in its glossary page. None by default.
     /// </summary>
@@ -200,9 +384,11 @@ public class Relic : MonoBehaviour
     public virtual void OnPickUp()
 {throw new System.NotImplementedException();}    
     // Used when the relic changes his level
-    protected virtual void OnLevelUpdate() {throw new System.NotImplementedException();}    
+    protected virtual void OnLevelUpdate()
+{throw new System.NotImplementedException();}    
     // Used when the relic is removed from the player or when passing to another room/scene
-    protected virtual void OnRemove() {throw new System.NotImplementedException();}
+    protected virtual void OnRemove()
+{throw new System.NotImplementedException();}
     public void Remove()
 {throw new System.NotImplementedException();}    
     public string GetDescription(bool minified = false)
@@ -227,6 +413,18 @@ public class Relic : MonoBehaviour
      * No need to add \n at the start or the end, it will be added automatically if the description is not empty.
      */
     protected virtual string GetExtraDescriptionForLevel(int level)
+{throw new System.NotImplementedException();}
+    /// <summary>Replaces the stats of the mods by the ones given at this level, ex: &lt;MY_MOD:RESONANCE&gt;%.</summary>
+    private string InsertModStats(string text, int level)
+    {
+	    return level >= 0 && level < _levels.Count ? _levels[level].Stats.InsertModStats(text) : text;
+    }
+
+    /// <summary>
+    /// Replaces the variables of <paramref name="text"/> by the values of the relic at <paramref name="level"/>, also searched
+    /// in its custom script.
+    /// </summary>
+    public string InsertVariables(string text, int level)
 {throw new System.NotImplementedException();}    
     public List<Icon> GetAllIconsAssociated()
 {throw new System.NotImplementedException();}    

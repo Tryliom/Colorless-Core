@@ -22,6 +22,9 @@ public class BaseMenu : MonoBehaviour
 	/// </summary>
 	protected bool IsOnTop =>throw null;
 	
+	/// <summary>For the menus created by code: same as the Gamepad Cursor setting.</summary>
+	protected void EnableGamepadCursor()
+{throw new System.NotImplementedException();}
 	protected virtual void OnUpdate() {throw new System.NotImplementedException();}
 	/// <summary>
 	/// Called when escape is pressed on the menu: returns true when handled (e.g. back from a sub menu), the menu is closed otherwise.

@@ -9,10 +9,36 @@ using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour, IPoolable
 {
+    [SerializeField] private EnemyComponents _self;
+    [SerializeField] private AutoTrail _autoTrail;
 
     [Header("Stats")]
     [SerializeField] public EnemyId Name;
     [SerializeField] public ThemeColor ThemeColor;
+    
+    [Header("Animations")]
+    [SerializeField] private TraditionalAnimation _idleAnimation;
+    [SerializeField] private TraditionalAnimation _preAttackAnimation;
+    [SerializeField] private TraditionalAnimation _attackAnimation;
+    [SerializeField] private TraditionalAnimation _postAttackAnimation;
+    [SerializeField] private TraditionalAnimation _hitAnimation;
+    
+    [Header("Boss Dying Animation")]
+    [SerializeField] private AnimationCurve _xOffsetCurve;
+    [SerializeField] private float _xOffsetCurveDuration;
+    [SerializeField] private float _dyingDuration = 3f;
+    [SerializeField] private float _explosionDuration = 0.2f;
+    [SerializeField] private float _bigExplosionDuration = 0.1f;
+
+    [Header("Name & Life Bar Placement")]
+    [SerializeField,Tooltip("Space between the top of the sprite and the name")]
+    private float _nameMarginAboveSprite = 0.18f;
+    [SerializeField,Tooltip("Space between the bottom of the sprite and the life bar")]
+    private float _lifeBarMarginBelowSprite = 0.14f;
+    [SerializeField,Tooltip("Places the name and the life bar again (in the editor) when the sprite of the enemy changes")]
+    private bool _autoPlaceOnSpriteChange = true;
+    [SerializeField,HideInInspector]
+    private Sprite _placedForSprite;
     
     public float LifeTime {get; private set; }
 
@@ -24,6 +50,125 @@ public class Enemy : MonoBehaviour, IPoolable
 
     public void Init()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Places the name above the top of the sprite and the life bar under its bottom (opaque mesh of the sprite, not its rect when the mesh is tight).
+    /// </summary>
+    
+#if UNITY_EDITOR
+[Button("Place Name & Life Bar Around Sprite")]
+    public void PlaceNameAndLifeBarAroundSprite()
+    {
+        if (!_self || !_self.SpriteRenderer || !_self.SpriteRenderer.sprite || !_self.LifeBar || !_self.DisplayName)
+        {
+            Debug.LogWarning($"[Enemy] {name}: the sprite, the life bar or the name is missing, nothing placed.", this);
+            return;
+        }
+
+        if (!TryGetOpaqueVerticalBounds(_self.SpriteRenderer.sprite, out var spriteMinY, out var spriteMaxY))
+        {
+            Debug.LogWarning($"[Enemy] {name}: the sprite is fully transparent, nothing placed.", this);
+            return;
+        }
+
+        var root = transform;
+        var spriteTransform = _self.SpriteRenderer.transform;
+        var bottom = root.InverseTransformPoint(spriteTransform.TransformPoint(new Vector3(0f, spriteMinY, 0f))).y;
+        var top = root.InverseTransformPoint(spriteTransform.TransformPoint(new Vector3(0f, spriteMaxY, 0f))).y;
+        var minY = Mathf.Min(bottom, top);
+        var maxY = Mathf.Max(bottom, top);
+
+        var lifeBarTransform = _self.LifeBar.transform;
+        var nameTransform = _self.DisplayName.transform;
+
+        UnityEditor.Undo.RecordObjects(new UnityEngine.Object[] { lifeBarTransform, nameTransform, this }, "Place Name & Life Bar");
+
+        var lifeBarPosition = root.InverseTransformPoint(lifeBarTransform.position);
+        var namePosition = root.InverseTransformPoint(nameTransform.position);
+
+        lifeBarPosition.y = minY - _lifeBarMarginBelowSprite;
+        namePosition.y = maxY + _nameMarginAboveSprite;
+
+        lifeBarTransform.position = root.TransformPoint(lifeBarPosition);
+        nameTransform.position = root.TransformPoint(namePosition);
+        _placedForSprite = _self.SpriteRenderer.sprite;
+
+        UnityEditor.EditorUtility.SetDirty(lifeBarTransform);
+        UnityEditor.EditorUtility.SetDirty(nameTransform);
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+#endif
+
+    /// <summary>
+    /// Lowest and highest opaque pixels of the sprite, in its local units (relative to its pivot).
+    /// The texture is read through a render texture, so it does not need to be readable. False when the sprite is fully transparent.
+    /// </summary>
+    
+#if UNITY_EDITOR
+public static bool TryGetOpaqueVerticalBounds(Sprite sprite, out float minY, out float maxY)
+    {
+        minY = 0f;
+        maxY = 0f;
+
+        var texture = sprite.texture;
+        var rect = sprite.textureRect;
+        var width = Mathf.RoundToInt(rect.width);
+        var height = Mathf.RoundToInt(rect.height);
+        var renderTexture = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+        var previous = RenderTexture.active;
+
+        Graphics.Blit(texture, renderTexture);
+        RenderTexture.active = renderTexture;
+
+        var readable = new Texture2D(width, height, TextureFormat.RGBA32, false);
+
+        readable.ReadPixels(new Rect(rect.x, rect.y, width, height), 0, 0);
+        readable.Apply();
+        RenderTexture.active = previous;
+        RenderTexture.ReleaseTemporary(renderTexture);
+
+        var pixels = readable.GetPixels32();
+
+        DestroyImmediate(readable);
+
+        var lowestRow = -1;
+        var highestRow = -1;
+
+        for (var row = 0; row < height; row++)
+        {
+            for (var column = 0; column < width; column++)
+            {
+                if (pixels[row * width + column].a == 0)
+                {
+                    continue;
+                }
+
+                if (lowestRow < 0)
+                {
+                    lowestRow = row;
+                }
+
+                highestRow = row;
+                break;
+            }
+        }
+
+        if (lowestRow < 0)
+        {
+            return false;
+        }
+
+        // Pixel rows are relative to the bottom of the sprite rect, the pivot is in pixels from the same origin
+        var rectOffsetY = rect.y - sprite.rect.y;
+
+        minY = (lowestRow + rectOffsetY - sprite.pivot.y) / sprite.pixelsPerUnit;
+        maxY = (highestRow + 1 + rectOffsetY - sprite.pivot.y) / sprite.pixelsPerUnit;
+
+        return true;
+    }
+
+#endif
+
     /// <summary>
     /// Plays the transformation animation in loop (Transformation.anim), at <paramref name="speed"/> times its normal speed.
     /// Called at each frame of the transformation, until <see cref="StopTransforming"/>.

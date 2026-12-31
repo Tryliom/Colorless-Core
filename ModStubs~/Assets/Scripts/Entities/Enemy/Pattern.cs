@@ -82,20 +82,20 @@ public class Pattern
     public TargetType TargetType;
     [HideIf(nameof(HideTargetSearchType))]
     [Tab("Action parameters")]
-    public List<TargetSearchType> TargetSearchType ;
+    public List<TargetSearchType> TargetSearchType = new ();
     [Tab("Action parameters")]
     public float TargetAroundRadius;
     [EnumToggleButtons]
     [Tab("Action parameters")]
     public CheckType CheckType;
     [Tab("Action parameters")]
-    public float AnimationSpeed ;
+    public float AnimationSpeed = 1f;
     
     [Tab("Conditions", LabelMethod = nameof(GetConditionLabel))]
     public bool UseCondition;
     [ShowIf(nameof(UseCondition))]
     [Tab("Conditions")]
-    public List<PatternConditions> Conditions ;
+    public List<PatternConditions> Conditions = new ();
     [ShowIf(nameof(UseCondition)),Tooltip("If true, the pattern will stop if the condition is no longer met during the pattern execution.")]
     [Tab("Conditions")]
     public bool CheckConditionsDuringExecution;
@@ -124,7 +124,7 @@ public class Pattern
     
     [SerializeReference,Tooltip("Patterns triggered while this one is executing. They never drive the animations.")]
     [Tab("Parallel", LabelMethod = nameof(GetParallelLabel)),ListDrawerSettings(HideReferenceObjectPicker = true)]
-    public List<ParallelPatternEntry> ParallelPatterns ;
+    public List<ParallelPatternEntry> ParallelPatterns = new ();
     
     [HideInInspector] public ActionType ActionType;
     
@@ -348,5 +348,67 @@ public class Pattern
     public void DisableNextPattern()
 {throw new System.NotImplementedException();}    
     public void UpdateActionType()
-{throw new System.NotImplementedException();}    
+    {
+        if (GetType() == typeof(IdlePattern))
+        {
+            ActionType = ActionType.Idle;
+        }
+        if (GetType() == typeof(WalkPattern))
+        {
+            ActionType = ActionType.Walk;
+        }
+        if (GetType() == typeof(ShootPattern))
+        {
+            ActionType = ActionType.Shoot;
+        }
+        if (GetType() == typeof(SpawnAoePattern))
+        {
+            ActionType = ActionType.SpawnAoe;
+        }
+        if (GetType() == typeof(SummonPattern))
+        {
+            ActionType = ActionType.Summon;
+        }
+        if (GetType() == typeof(TeleportPattern))
+        {
+            ActionType = ActionType.Teleport;
+        }
+        if (GetType() == typeof(Rush))
+        {
+            ActionType = ActionType.Rush;
+        }
+        if (GetType() == typeof(ExplodeInto))
+        {
+            ActionType = ActionType.ExplodeInto;
+        }
+        if (GetType() == typeof(Stun))
+        {
+            ActionType = ActionType.Stun;
+        }
+        if (GetType() == typeof(CustomPattern))
+        {
+            ActionType = ActionType.Custom;
+        }
+        if (GetType() == typeof(ChargeFxPattern))
+        {
+            ActionType = ActionType.ChargeFx;
+        }
+        if (GetType() == typeof(ApplyEffect))
+        {
+            ActionType = ActionType.ApplyEffect;
+        }
+        if (GetType() == typeof(TransformationPattern))
+        {
+            ActionType = ActionType.Transformation;
+        }
+        if (GetType() == typeof(SpawnRayPattern))
+        {
+            ActionType = ActionType.SpawnRay;
+        }
+        if (GetType() == typeof(DashPattern))
+        {
+            ActionType = ActionType.Dash;
+        }
+    }
+    
 }

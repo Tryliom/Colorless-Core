@@ -169,7 +169,11 @@ public class RoomState
 public class RunState
 {
 	public string ClassHash;
-	
+	/// <summary>
+	/// Mods loaded when the run was saved, needed to continue it.
+	/// </summary>
+	public List<UsedMod> Mods ;
+
 	// Status
 	public bool Finished;
 	public bool Win;

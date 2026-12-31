@@ -22,10 +22,26 @@ public class SpriteSortingZ : MonoBehaviour, IPoolable
 {
     [SerializeField] private bool _noSprite;
     [SerializeField,Required,HideIf(nameof(_noSprite))] private SpriteRenderer _spriteRenderer;
-    [SerializeField,HideIf(nameof(_noSprite))] private SortingOrderMode _sortingOrderMode ;
+    [SerializeField,HideIf(nameof(_noSprite))] private SortingOrderMode _sortingOrderMode = SortingOrderMode.Pivot;
     [SerializeField,HideIf("_sortingOrderMode", SortingOrderMode.Custom)]
     [EnumToggleButtons]
     private bool _useCustomOffset;
+    [SerializeField,ShowIf(nameof(UseCustomOffset)),Tooltip("Custom offset applied to the Y position when using Custom sorting mode")]
+    private float _customOffsetY;
+
+    [SerializeField,Tooltip("If enabled, the Z position will be set only once on Start and not updated every frame")]
+    private bool _static;
+    
+    [SerializeField,Tooltip("If enabled, the rotation of the object will be considered when calculating the position")]
+    private bool _allowRotation;
+    [SerializeField]
+    private bool _ignoreScale;
+    
+    [SerializeField,Tooltip("Optional linked SpriteSortingZ object to use its settings + this custom offset")]
+    private SpriteSortingZ _linkedObject;
+
+    [Button,HideIf(EConditionOperator.Or, nameof(_spriteRenderer), nameof(_noSprite))]
+    private void SetSpriteRenderer() => _spriteRenderer = GetComponent<SpriteRenderer>();
     
     private bool UseCustomOffset => _useCustomOffset || _sortingOrderMode == SortingOrderMode.Custom;
 

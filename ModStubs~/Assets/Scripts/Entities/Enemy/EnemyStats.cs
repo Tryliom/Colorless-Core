@@ -6,6 +6,25 @@ using Random = UnityEngine.Random;
 
 public class EnemyStats : MonoBehaviour, IPoolable
 {
+    [SerializeField] private EnemyComponents _self;
+    [SerializeField] private float _healthRatio = 1f;
+    [SerializeField] private float _armorRatio = 1f;
+    
+    [Title("Damage Ratios")]
+    [SerializeField] private float _contactDamage = 100f;
+    [SerializeField] private float _projectileDamage = 30f;
+    [SerializeField] private float _damagePercentagePerLevelAlly = 0.01f;
+    [SerializeField] private float _damagePercentagePerLevelEnemy = 0.05f;
+    
+    [Title("Base Stats")]
+    [SerializeField] private StatsData _baseStats;
+    
+    [Title("After fortress 1 stats")]
+    [SerializeField] private StatsData _statsBonusPerFortress;
+    
+    [Title("Endless Stats")]
+    [SerializeField] private StatsData _statsBonusPerLoops;
+    [SerializeField] private float _loopsMultiplier = 0.2f;
 
     /**
      * Total stats of the weapon calculated for the frame, reset every frame
