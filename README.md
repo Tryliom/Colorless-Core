@@ -120,6 +120,10 @@ with an error in the logs.
 - Its texts are in the Glossary table: `ENTITY_ORB_SENTINEL_NAME` and `ENTITY_ORB_SENTINEL_DESC`.
 - An enemy only appears in the rooms through an Enemy Scenario.
 - A projectile of an enemy needs `[ProjectileFlags(ProjectileFlags.Enemy)]` on its id.
+- The attacks of the enemies are red with a white outline, whatever their color: draw their sprites this way so the players recognize them.
+  On the projectile, choose the material type `Enemy` and check `Do Not Apply Color`. An area has its own sprites for the enemies (Appearance For Enemy, Enemy Idle Animation...).
+- `Spawn Ray Pattern`: choose the control type `Instant`, or `Grow` with a Grow Speed (without it the ray has no length).
+  The sprites of the body of a ray have their pivot on the left.
 
 ## Stats and tags
 - Add a stat to the Stats of the ModData (id declared in `ModdedStatId`, icon, color). Its name is in the Stats table and its
