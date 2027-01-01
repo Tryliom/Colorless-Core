@@ -203,6 +203,11 @@ public class RunState
 	/// Weapons discovered for the first time in the run (see <see cref="RunData.NewWeapons"/>).
 	/// </summary>
 	public List<WeaponId> NewWeapons ;
+	/// <summary>
+	/// Progress of the achievements made in the run (see <see cref="RunData.StatisticStartValues"/> and <see cref="RunData.NewAchievements"/>).
+	/// </summary>
+	public PlayerStatisticDictionary StatisticStartValues ;
+	public List<string> NewAchievements ;
 
 	/// <summary>
 	/// Seed of the gameplay randomness (<see cref="GameRandom.RunSeed"/>), long since JsonUtility does not handle ulong.

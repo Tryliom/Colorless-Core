@@ -35,7 +35,11 @@ public enum ScreenEffectType
     /// <summary>First elite killed in the room.</summary>
     FirstEliteKill,
     /// <summary>Any other elite killed in the room.</summary>
-    EliteKill
+    EliteKill,
+    /// <summary>Killing blow on the local player, or on the last player alive.</summary>
+    PlayerDeath,
+    /// <summary>The dead player bursts, before the end screen. See <see cref="PlayerDeathSequence"/>.</summary>
+    PlayerDeathBurst
 }
 
 /// <summary>
@@ -87,6 +91,14 @@ public class ScreenEffectData : ScriptableObject
     [Title("Player")]
     [InlineProperty,Foldout("Player Hit")]
     public ScreenEffectSettings PlayerHit ;
+    [InlineProperty,Foldout("Player Death")]
+    public ScreenEffectSettings PlayerDeath ;
+    [InlineProperty,Foldout("Player Death Burst")]
+    public ScreenEffectSettings PlayerDeathBurst ;
+    [Min(0.1f),Tooltip("Real seconds between the killing blow and the burst of the player")]
+    public float DeathBurstDelay ;
+    [Min(0.1f),Tooltip("Real seconds between the killing blow and the end screen")]
+    public float EndScreenDelay ;
     [InlineProperty,Foldout("Shadow Sneak")]
     public ScreenEffectSettings ShadowSneak ;
     [InlineProperty,Foldout("Weapon Shot")]

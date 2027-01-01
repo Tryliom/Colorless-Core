@@ -33,5 +33,7 @@ public class ClassSelector : MonoBehaviour
 {throw new System.NotImplementedException();}
     public void RefreshSprites()
 {throw new System.NotImplementedException();}
+    public Color GetHighlightColor()
+{throw new System.NotImplementedException();}
     public ClassTypeEnum GetClassType()
 {throw new System.NotImplementedException();}}

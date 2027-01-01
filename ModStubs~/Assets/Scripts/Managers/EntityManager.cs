@@ -46,6 +46,11 @@ public class EntityManager
 {throw new System.NotImplementedException();}    
     public bool IsEnemyNear(Vector3 from, float radius, EnemyComponents ignoreEnemy = null)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True when the edge of an enemy, and not its center, is within <paramref name="distance"/>.
+    /// </summary>
+    public bool IsEnemyEdgeNear(Vector2 from, float distance)
+{throw new System.NotImplementedException();}
     /**
      * Get the nearest player ally (or enemy hostile towards other enemies) from a position
      */

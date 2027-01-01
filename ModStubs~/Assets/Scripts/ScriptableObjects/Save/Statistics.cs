@@ -38,6 +38,32 @@ public class CharacterStatistics
 public class CharacterStatisticsDictionary : UnitySerializedDictionary<ClassTypeEnum, CharacterStatistics> { }
 
 /// <summary>
+/// Progress of the player over all the runs of the save, used by the achievements with a progress bar
+/// (see <see cref="SteamAchievementDatabase.Entry.ProgressStatistic"/>). The values are saved: only add new ones at the end.
+/// The ones named after a character only count while playing it.
+/// </summary>
+public enum PlayerStatistic
+{
+    DashesNearEnemies,
+    /// <summary>Meters travelled while there are enemies in the room.</summary>
+    CombatDistance,
+    FrostBurnsApplied,
+    /// <summary>Not a counter: read from <see cref="Statistics.Entities"/>.</summary>
+    MonarchsDefeated,
+    /// <summary>Not a counter: number of different characters with a win in <see cref="Statistics.Characters"/>.</summary>
+    CharactersWithWin,
+    PyromancerBurnsApplied,
+    PsychokinesistProjectilesReflected,
+    SamuraiMarkedEnemyHits,
+    SnowmanAvalancheHits,
+    AstromancerFallingStarHits,
+    SoulReaperSoulsCollected
+}
+
+[Serializable]
+public class PlayerStatisticDictionary : UnitySerializedDictionary<PlayerStatistic, float> { }
+
+/// <summary>
 /// Permanent statistics of the player (stored in <see cref="PermanentData"/>), meant to receive more counters over time.
 /// Unknown entities are kept: they can belong to a mod that is not loaded.
 /// </summary>
@@ -46,12 +72,29 @@ public class Statistics
 {
     public EntityStatisticsDictionary Entities ;
     public CharacterStatisticsDictionary Characters ;
+    public PlayerStatisticDictionary Counters ;
 
     /// <summary>
     /// Counts the entities seen, defeated and defeating the player from <paramref name="gameEvents"/>.
     /// Called for each new <see cref="GameEvents"/> of <see cref="RunData"/>.
     /// </summary>
     public static void Listen(GameEvents gameEvents)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Same as <see cref="AddProgress"/>, only when the local player plays <paramref name="character"/>.
+    /// </summary>
+    public static void AddProgressWith(ClassTypeEnum character, PlayerStatistic statistic)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Increases a counter of the save, then unlocks the achievements which reached their goal. Ignored in the hub and the tutorial,
+    /// and while testing a mod.
+    /// </summary>
+    public static void AddProgress(PlayerStatistic statistic, float amount = 1f)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Current value of <paramref name="statistic"/> over all the runs of the save.
+    /// </summary>
+    public float GetProgress(PlayerStatistic statistic)
 {throw new System.NotImplementedException();}
     public bool IsEntitySeen(EnemyId id)
 {throw new System.NotImplementedException();}

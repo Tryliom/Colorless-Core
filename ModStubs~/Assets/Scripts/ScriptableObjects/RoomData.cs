@@ -166,7 +166,7 @@ public class RoomData : ScriptableObject
     public EnemyRoomComposition GetEliteRoomComposition()
 {throw new System.NotImplementedException();}
     public EnemyRoomComposition BuildRoomComposition(List<EnemyScenario> scenarios, ref int lastScenarioIndex)
-{throw new System.NotImplementedException();}    
+{throw new System.NotImplementedException();}
     public EnemyRoomComposition GetBossRoomComposition()
 {throw new System.NotImplementedException();}
     /**

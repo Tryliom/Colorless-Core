@@ -68,7 +68,7 @@ public class SpecialAbility : MonoBehaviour
     public float CurrentCooldown =>throw null;
 
     /// <summary>
-    /// Maximum number of charges: one base charge plus the AbilityCharges stat.
+    /// Maximum number of charges: the base charges plus the AbilityCharges stat.
     /// </summary>
     public int MaxCharges =>throw null;
 
@@ -91,6 +91,22 @@ public class SpecialAbility : MonoBehaviour
     /// False when using the ability now would do nothing (ex: no enemy to affect), whatever its charges. Checked every frame by the cursor.
     /// </summary>
     public virtual bool IsUsable =>throw null;
+
+    /// <summary>
+    /// Number of charges consumed by the current use.
+    /// </summary>
+    public virtual int ChargesInUse =>throw null;
+
+    /// <summary>
+    /// True when each accepted press is sent to the other players. Otherwise the ability invokes OnPlayerAbilityPressed itself
+    /// once its use is decided, <see cref="NetworkChoice"/> being sent with it.
+    /// </summary>
+    public virtual bool SendsEachPress =>throw null;
+
+    /// <summary>
+    /// What the player chose for this use, sent with it: set on the copies of the player just before <see cref="Use"/>.
+    /// </summary>
+    public virtual byte NetworkChoice { get =>throw null;set =>throw null;}
 
     /// <summary>
     /// How the ability is aimed with a gamepad.
@@ -160,7 +176,7 @@ public class SpecialAbility : MonoBehaviour
     public void ResetCooldown()
 {throw new System.NotImplementedException();}
     /// <summary>
-    /// Consumes a charge. Starts recharging it if no charge was recharging, otherwise the reduction
+    /// Consumes the charges of the use (<see cref="ChargesInUse"/>). Starts recharging it if no charge was recharging, otherwise the reduction
     /// shortens the charge being recharged.
     /// </summary>
     protected void StartCooldown(float reductionPercent = 0f)

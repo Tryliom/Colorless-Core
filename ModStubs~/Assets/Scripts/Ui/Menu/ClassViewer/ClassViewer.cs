@@ -19,16 +19,6 @@ public class ClassViewer : BaseMenu, IGamepadNavigation
 {throw new System.NotImplementedException();}    
     public void Choose()
 {throw new System.NotImplementedException();}    
-    public void OnUnlockHover()
-{throw new System.NotImplementedException();}
-    public void OnUnlockHoverExit()
-{throw new System.NotImplementedException();}    
-    public void OnSecondUnlockHover()
-{throw new System.NotImplementedException();}
-    public void OnSecondUnlockHoverExit()
-{throw new System.NotImplementedException();}
-    public void Unlock()
-{throw new System.NotImplementedException();}    
     public void OnFirstUpgradeHover()
 {throw new System.NotImplementedException();}    
     public void OnFirstUpgradeHoverExit()
@@ -45,7 +35,7 @@ public class ClassViewer : BaseMenu, IGamepadNavigation
 {throw new System.NotImplementedException();}
     
     /// <summary>
-    /// Lines: ability between the passives, weapons, upgrades of the passives, choose/unlock, return. The weapons are under the ability:
+    /// Lines: ability between the passives, weapons, upgrades of the passives, choose, return. The weapons are under the ability:
     /// they are skipped between a passive and its upgrade.
     /// </summary>
     public bool TryGetNext(Transform current, Vector2 direction, out Component next)

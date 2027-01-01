@@ -705,6 +705,11 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "SWORD_OF_DAMOCLES",
+                    "Text": "Sword of Damocles",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Permanent Heart",
                     "IsSmart": false
@@ -1611,6 +1616,11 @@
                     "IsSmart": false
                 },
                 {
+                    "Key": "SWORD_OF_DAMOCLES",
+                    "Text": "Épée de Damoclès",
+                    "IsSmart": false
+                },
+                {
                     "Key": "PERMANENT_HEART",
                     "Text": "Coeur Permanent",
                     "IsSmart": false
@@ -2514,6 +2524,11 @@
                 {
                     "Key": "TAG_DAMAGE_PERCENTAGE",
                     "Text": "Markierungsschaden",
+                    "IsSmart": false
+                },
+                {
+                    "Key": "SWORD_OF_DAMOCLES",
+                    "Text": "Schwert des Damokles",
                     "IsSmart": false
                 },
                 {

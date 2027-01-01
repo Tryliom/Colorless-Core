@@ -22,7 +22,8 @@ public enum SteamAchievement
     I_AM_A_PLANE, HAVE_500_STAR_FRAGMENT, SUPER_KWAK, HAVE_20_SOUL_SWORDS,
     GET_20_RELICS, BOSS_HALF_HEART, PERFECT_20_ROOMS, BLOCK_SACRIFICIAL, WIPE_ROOM_COLOR, CLOUD_BY_ELECTRIC,
     FINISH_TUTORIAL, ROOM_WITHOUT_WEAPON, TARGET_LAST_MOMENT, HAVE_2_SUMMONS, HAVE_5_SUMMONS, WEAPON_LEVEL_30,
-    COMBO_100, GET_SUN, FIND_10_WEAPONS, FIND_30_RELICS
+    COMBO_100, GET_SUN, FIND_10_WEAPONS, FIND_30_RELICS,
+    PASSIVE_PYRO, PASSIVE_PSYCHO, PASSIVE_SAMURAI, PASSIVE_SNOWMAN, PASSIVE_ASTRO, PASSIVE_SOULREAPER
 }
 
 [Serializable]
@@ -50,6 +51,24 @@ public class SteamAchievements
     /// </summary>
     public static void CheckDiscoveries()
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Unlocks the achievements whose goal is reached by <paramref name="statistic"/>.
+    /// </summary>
+    public static void CheckProgress(PlayerStatistic statistic)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// When a save is loaded: what it reached before, or with another goal.
+    /// </summary>
+    public static void CheckAllProgress()
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// The second passive of the character is unlocked, used for the saves where it was bought.
+    /// </summary>
+    public static void UnlockSecondPassive(ClassTypeEnum classType)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// The character is unlocked, used for the saves where it was bought.
+    /// </summary>
     public static void UnlockClass(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}
     /// <summary>

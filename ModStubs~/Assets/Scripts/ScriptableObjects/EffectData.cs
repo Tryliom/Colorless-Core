@@ -37,6 +37,7 @@ public class EffectsSettings
 	public ShadowCurseEffectSettings ShadowCurseEffectSettings ;
 	public ShortCircuitEffectSettings ShortCircuitEffectSettings ;
 	public StolenSpeedEffectSettings StolenSpeedEffectSettings ;
+	public SwordOfDamoclesEffectSettings SwordOfDamoclesEffectSettings ;
 	public ThunderChargeEffectSettings ThunderChargeEffectSettings ;
 	public ThunderCurseEffectSettings ThunderCurseEffectSettings ;
 	public ThermalReactionEffectSettings ThermalReactionEffectSettings ;

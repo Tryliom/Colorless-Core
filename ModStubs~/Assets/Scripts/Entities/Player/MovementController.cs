@@ -10,6 +10,11 @@ internal class SelfKnockbackDictionary : UnitySerializedDictionary<WeaponSelfKno
 public class MovementController : PlayerBehaviour
 {
 
+    /// <summary>
+    /// Plays <paramref name="playerAnimation"/> on every part of the player.
+    /// </summary>
+    public void SetAnimation(PlayerAnimation playerAnimation)
+{throw new System.NotImplementedException();}
     public void Shooting(Weapon weapon, Vector2 direction)
 {throw new System.NotImplementedException();}    
     /**

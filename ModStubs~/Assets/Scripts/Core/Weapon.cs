@@ -957,6 +957,16 @@ private List<TraditionalAnimation> GetToolTargetAnimationList()
     /// </summary>
     public void ShootWithMinimumCharge(Vector2 shootDirection, bool noAnimation = false, float damageRatio = 1f)
 {throw new System.NotImplementedException();}
+    /// <summary>
+    /// Mana consumed by the current shot (or the last one), the mana consumed by the relics for it included.
+    /// </summary>
+    public float ManaConsumedByShot { get; private set; }
+
+    /// <summary>
+    /// Adds mana consumed by a relic for the current shot, to call during <see cref="GameEvents.OnWeaponStartShoot"/>.
+    /// </summary>
+    public void AddManaConsumedByShot(float amount)
+{throw new System.NotImplementedException();}
     public void Shoot(Vector2 shootDirection = default, bool noAnimation = false)
 {throw new System.NotImplementedException();}
     /**

@@ -20,6 +20,18 @@ public class EndScreenRecap
     }
 
     /// <summary>
+    /// Achievement unlocked in the run, or whose progress increased. The values are the ones of its statistic, 0 without progress.
+    /// </summary>
+    [Serializable]
+    public class AchievementGain
+    {
+        public string ApiName;
+        public float StartValue;
+        public float EndValue;
+        public bool IsUnlocked;
+    }
+
+    /// <summary>
     /// Run and room of the end screen: the recap of a previous end screen is not shown on the next one.
     /// </summary>
     public string Key;
@@ -38,6 +50,7 @@ public class EndScreenRecap
     public float ColorShardBonus;
     public List<RelicsData> Relics ;
     public List<MasteryGain> Masteries ;
+    public List<AchievementGain> Achievements ;
     /// <summary>
     /// Damage of the run per source.
     /// </summary>

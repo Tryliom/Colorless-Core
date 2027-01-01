@@ -53,11 +53,23 @@ public class SteamAchievementDatabase : ScriptableObject
         public List<WeaponId> Weapons ;
         [Tooltip("These features are not available until the achievement is unlocked")]
         public List<AchievementFeature> Features ;
+        [Tooltip("These modifiers never appear on the doors until the achievement is unlocked")]
+        public List<Modifier> Modifiers ;
+        [Tooltip("These characters appear in the hub once the achievement is unlocked")]
+        public List<ClassTypeEnum> Characters ;
+        [Tooltip("The second passive of these characters is given once the achievement is unlocked")]
+        public List<ClassTypeEnum> SecondPassives ;
+        [Tooltip("Value to reach to unlock the achievement, displayed with a progress bar. 0 without progress. The descriptions contain it too: update them")]
+        [Min(0)] public int ProgressGoal;
+        [Tooltip("Statistic of the save which must reach the goal")]
+        public PlayerStatistic ProgressStatistic;
         public List<LocalizedText> Texts ;
         [Tooltip("Columns of the definitions CSV of Steamworks which are not edited here (set, permission, progress...)")]
         public List<Column> OtherColumns ;
 
         public bool HasUnlocks =>throw null;
+
+        public bool HasProgress =>throw null;
 
         public LocalizedText GetText(string language)
 {throw new System.NotImplementedException();}
@@ -102,6 +114,31 @@ public class SteamAchievementDatabase : ScriptableObject
     /// False while the feature is unlocked by achievements and none of them is done in <paramref name="data"/>.
     /// </summary>
     public bool IsFeatureUnlocked(AchievementFeature feature, PermanentData data)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False while the modifier is unlocked by achievements and none of them is done in <paramref name="data"/>.
+    /// </summary>
+    public bool IsModifierUnlocked(Modifier modifier, PermanentData data)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False while the character is unlocked by achievements and none of them is done in <paramref name="data"/>.
+    /// </summary>
+    public bool IsCharacterUnlocked(ClassTypeEnum character, PermanentData data)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Same as <see cref="IsCharacterUnlocked"/> for the second passive of the character.
+    /// </summary>
+    public bool IsSecondPassiveUnlocked(ClassTypeEnum character, PermanentData data)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// First achievement unlocking the character, null without any.
+    /// </summary>
+    public Entry GetCharacterAchievement(ClassTypeEnum character)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// First achievement unlocking the second passive of the character, null without any.
+    /// </summary>
+    public Entry GetSecondPassiveAchievement(ClassTypeEnum character)
 {throw new System.NotImplementedException();}
     /// <summary>
     /// True when the achievement is done and its color shards are not claimed yet.

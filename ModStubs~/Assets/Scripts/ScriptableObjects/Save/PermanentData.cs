@@ -157,6 +157,18 @@ public class PermanentData : ScriptableObject
     public bool UnlockAchievement(string achievementName)
 {throw new System.NotImplementedException();}
     /// <summary>
+    /// True when the achievement of the character is done but it did not appear in the hub yet (see <see cref="ClassCinematic"/>).
+    /// </summary>
+    public bool CanUnlockCharacter(ClassTypeEnum character)
+{throw new System.NotImplementedException();}
+    public void UnlockCharacter(ClassTypeEnum character)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// Gives the second passive of the unlocked characters whose achievement is done.
+    /// </summary>
+    public void UnlockSecondPassives()
+{throw new System.NotImplementedException();}
+    /// <summary>
     /// Returns the color shards to give for the achievement, 0 if it is locked or already claimed.
     /// </summary>
     public int ClaimAchievement(SteamAchievementDatabase.Entry achievement)

@@ -81,6 +81,7 @@ namespace ColorlessOdyssey
     {
         public static RelicId None = new("none");
         public static RelicId ThirteenthMonth = new("13th_month");
+        public static RelicId AccumulatedRage = new("accumulated_rage");
         public static RelicId Aerodynamics = new("aerodynamics");
         public static RelicId AngelProtection = new("angel_protection");
         public static RelicId AoeMaster = new("aoe_master");
@@ -102,6 +103,7 @@ namespace ColorlessOdyssey
         public static RelicId CriticalCurse = new("critical_curse");
         public static RelicId CriticalEnergy = new("critical_energy");
         public static RelicId CriticalLife = new("critical_life");
+        public static RelicId CriticalManaConsumption = new("critical_mana_consumption");
         public static RelicId CriticalTime = new("critical_time");
         public static RelicId CursedDrink = new("cursed_drink");
         public static RelicId Cyclic = new("cyclic");
@@ -159,9 +161,11 @@ namespace ColorlessOdyssey
         public static RelicId Hyperactive = new("hyperactive");
         public static RelicId IceTrail = new("ice_trail");
         public static RelicId IllOmen = new("ill_omen");
+        public static RelicId ImpactSplitter = new("impact_splitter");
         public static RelicId Ingenuity = new("ingenuity");
         public static RelicId Introduction = new("introduction");
         public static RelicId Jupiter = new("jupiter");
+        public static RelicId LastHope = new("last_hope");
         public static RelicId Liberation = new("liberation");
         public static RelicId LightningRod = new("lightning_rod");
         public static RelicId LightningStrike = new("lightning_strike");
@@ -169,6 +173,7 @@ namespace ColorlessOdyssey
         public static RelicId LuckyShoot = new("lucky_shoot");
         public static RelicId Luxury = new("luxury");
         public static RelicId MagicalYield = new("magical_yield");
+        public static RelicId MagicArsenal = new("magic_arsenal");
         public static RelicId MagicThief = new("magic_thief");
         public static RelicId Magnet = new("magnet");
         public static RelicId MakeFunLast = new("make_fun_last");

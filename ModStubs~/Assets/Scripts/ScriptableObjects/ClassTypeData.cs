@@ -25,9 +25,6 @@ public class ClassTypeCostWrapper
 }
 
 [Serializable]
-public class ClassTypeCostDictionary : UnitySerializedDictionary<ClassTypeEnum, ClassTypeCostWrapper> {}
-
-[Serializable]
 public class ClassTypePrefabDictionary : UnitySerializedDictionary<ClassTypeEnum, ClassType> {}
 
 [CreateAssetMenu(fileName = "ClassTypeData", menuName = "ScriptableObjects/ClassTypeData", order = 2)]
@@ -43,8 +40,6 @@ public class ClassTypeData : ScriptableObject
     /// Prefab of <paramref name="classType"/> without resetting its passives (unlike <see cref="GetClassType"/>), for display only.
     /// </summary>
     public ClassType GetClassPrefab(ClassTypeEnum classType)
-{throw new System.NotImplementedException();}
-    public List<int> GetClassCosts(ClassTypeEnum classType)
 {throw new System.NotImplementedException();}
     public List<int> GetRelicCosts(int index)
 {throw new System.NotImplementedException();}}

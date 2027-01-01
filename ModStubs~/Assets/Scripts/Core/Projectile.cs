@@ -1206,8 +1206,9 @@ private string GetToolAssignmentSummary()
 {throw new System.NotImplementedException();}
     /**
      * Copy settings from a projectile like LatentStaticHoming, colors, stats, modifier, etc.
+     * Without copyOrbit, the copy of a projectile in orbit flies in its own direction instead of joining the orbit.
      */
-    public void CopyFrom(Projectile projectile)
+    public void CopyFrom(Projectile projectile, bool copyOrbit = true)
 {throw new System.NotImplementedException();}    
     // Setup tools
 

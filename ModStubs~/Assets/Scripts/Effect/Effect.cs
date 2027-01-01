@@ -22,7 +22,7 @@ public enum EffectName
     SummonDamageReductionBuff, SummonDamageReductionDebuff,
     ThermalReaction, Acid, CriticalGuarantee, PsionicChargeEffect, IllOmenEffect,
     Haunted, DelayedSlashEffect,
-    TagDamage,
+    TagDamage, SwordOfDamoclesEffect,
 }
 
 public static class EffectNameExtensions
@@ -99,7 +99,16 @@ public class Effect
      * Called only when adding the effect on an entity
      */
     public virtual void OnAdd() {throw new System.NotImplementedException();}
-    protected virtual void OnAddStack() {throw new System.NotImplementedException();}    
+    protected virtual void OnAddStack() {throw new System.NotImplementedException();}
+    /// <summary>
+    /// True if applying the effect again never extends nor restarts its duration, whatever the stacking behavior.
+    /// </summary>
+    protected virtual bool KeepsDurationWhenReapplied =>throw null;
+
+    /// <summary>
+    /// Called when the effect is applied again on an entity already having it, <paramref name="origin"/> being what applies it this time.
+    /// </summary>
+    public virtual void OnReapplied(SourceOrigin origin) {throw new System.NotImplementedException();}    
     protected virtual void OnUpdate(float deltaTime) {throw new System.NotImplementedException();}    
     public virtual void Update(float deltaTime)
 {throw new System.NotImplementedException();}    

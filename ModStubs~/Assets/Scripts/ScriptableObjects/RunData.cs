@@ -48,8 +48,10 @@ public class NextRoomReward
     public Reward Reward;
     public readonly ThemeColor ThemeColor;
     public readonly List<Modifier> Modifiers;
+    /// <summary>Boss behind the door taken, only used by the boss rooms.</summary>
+    public readonly EnemyId Boss;
     
-    public NextRoomReward(Reward reward, ThemeColor themeColor, List<Modifier> modifiers)
+    public NextRoomReward(Reward reward, ThemeColor themeColor, List<Modifier> modifiers, EnemyId boss = default)
 {throw new System.NotImplementedException();}}
 
 [CreateAssetMenu(fileName = "RunData", menuName = "ScriptableObjects/RunData", order = 1)]
@@ -120,6 +122,14 @@ public class RunData : ScriptableObject
     /// Weapons discovered for the first time in the run (shown as new on the end screen).
     /// </summary>
     public readonly List<WeaponId> NewWeapons ;
+    /// <summary>
+    /// Value of each statistic of the achievements that increased in the run, before its first increase (shown on the end screen).
+    /// </summary>
+    public readonly PlayerStatisticDictionary StatisticStartValues ;
+    /// <summary>
+    /// Ids of the achievements unlocked in the run (shown on the end screen).
+    /// </summary>
+    public readonly List<string> NewAchievements ;
 
     [Header("Managers")]
     // Null until the first room: when serialized, Unity creates one without its constructor, with null lists
@@ -603,6 +613,11 @@ public class RunData : ScriptableObject
     /// False while the feature must be unlocked by an achievement. Always available while testing a mod and in expo mode.
     /// </summary>
     public bool IsFeatureAvailable(AchievementFeature feature)
+{throw new System.NotImplementedException();}
+    /// <summary>
+    /// False while the modifier must be unlocked by an achievement. Online, the doors are the same for everyone: the unlocks of the host are used.
+    /// </summary>
+    public bool IsModifierAvailable(Modifier modifier)
 {throw new System.NotImplementedException();}
     public bool IsRelicDiscovered(Relic relic)
 {throw new System.NotImplementedException();}

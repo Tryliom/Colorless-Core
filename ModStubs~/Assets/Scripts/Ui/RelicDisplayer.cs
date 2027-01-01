@@ -67,6 +67,11 @@ public class RelicDisplayer : MonoBehaviour
 {throw new System.NotImplementedException();}    
     public void EnableHoverAnimation(bool enable)
 {throw new System.NotImplementedException();}    
+    /// <summary>
+    /// When false, the card does not react to the cursor: no animation, hint nor explanation (e.g. locked passive).
+    /// </summary>
+    public void SetHoverable(bool hoverable)
+{throw new System.NotImplementedException();}
     public void EnableExplanationOnHover(bool enable)
 {throw new System.NotImplementedException();}    
     public void ShowGlossaryHintOnHover(bool show)

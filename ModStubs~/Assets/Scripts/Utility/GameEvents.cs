@@ -63,6 +63,10 @@ public class GameEvents
     public readonly GameEvent<EnemyComponents, EffectSettings> OnEnemyEndEffectAdded ;
     public readonly GameEvent<EnemyComponents, Effect> OnEnemyEffectAddStack ;
     public readonly GameEvent<EnemyComponents, Effect> OnEnemyEffectExpire ;
+    /// <summary>
+    /// A sword applied by the player (see <see cref="SwordOfDamoclesEffect"/>) lands on an enemy, just before its damage (0 for a player of another machine).
+    /// </summary>
+    public readonly GameEvent<EnemyComponents, float> OnSwordOfDamoclesStrike ;
     // The damage is the killing blow (its origin is Unknown when not killed by a damage: hole, removal...)
     public readonly GameEvent<EnemyComponents, Damage> OnEnemyDeath ;
     public readonly GameEvent<EnemyComponents, Death> OnEnemyShouldDie ;

@@ -269,7 +269,8 @@ public class InventoryManager
 {throw new System.NotImplementedException();}    
     public int GetRerollTokens()
 {throw new System.NotImplementedException();}    
-    public void AddColorShards(int colorShards)
+    /// <param name="showsIcons">False when a menu moves the icons by itself, instead of from the player to the interface</param>
+    public void AddColorShards(int colorShards, bool showsIcons = true)
 {throw new System.NotImplementedException();}    
     public void SpendColorShards(int colorShards)
 {throw new System.NotImplementedException();}    

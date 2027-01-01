@@ -7,7 +7,7 @@ using UnityEngine;
 
 /// <summary>
 /// Menu of the book of the hub (<see cref="HubJournal"/>), created the first time it is opened, with two tabs:
-/// - the achievements unlocked with this save, then the locked ones. The color shards of the unlocked ones are claimed here.
+/// - the achievements (see <see cref="AchievementGrid"/>). The color shards of the unlocked ones are claimed here.
 /// - the finished runs, the last one first: result, depth, time, total damage and best source of damage.
 ///   A click on a run shows its summary (<see cref="RunSummaryWindow"/>) with all its sources of damage.
 /// </summary>
@@ -27,4 +27,11 @@ public class JournalMenu : BaseMenu
 	/// Escape in a run goes back to the list instead of closing the menu.
 	/// </summary>
 	protected override bool OnEscape()
+{throw new System.NotImplementedException();}
+	
+	
+	/// <summary>
+	/// List of the achievements with the settings of this menu, also used by the pause menu.
+	/// </summary>
+	public AchievementGrid CreateAchievementGrid()
 {throw new System.NotImplementedException();}}
