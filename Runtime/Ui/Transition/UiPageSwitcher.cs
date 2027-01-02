@@ -42,6 +42,7 @@ public class UiPageSwitcher
         {
             onPreviousHidden?.Invoke();
             page.Show();
+            page.RequestFocus();
 
             return;
         }
@@ -55,6 +56,7 @@ public class UiPageSwitcher
 
             onPreviousHidden?.Invoke();
             page.Show();
+            page.RequestFocus();
         });
     }
 }

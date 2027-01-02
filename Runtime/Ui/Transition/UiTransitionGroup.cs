@@ -152,6 +152,58 @@ public class UiTransitionGroup : MonoBehaviour
     }
 
     /// <summary>
+    /// Element to use first when the group is opened, the highest one with something to click if null or hidden.
+    /// </summary>
+    public RectTransform FirstFocus { get; set; }
+
+    /// <summary>
+    /// The first element to use of the group is now the one to use (see <see cref="UiFocus"/> and <see cref="FirstFocus"/>).
+    /// </summary>
+    public void RequestFocus()
+    {
+        if (FirstFocus && FirstFocus.gameObject.activeInHierarchy)
+        {
+            UiFocus.Request(FirstFocus);
+
+            return;
+        }
+
+        RectTransform highest = null;
+        var highestPosition = float.MinValue;
+
+        foreach (var entry in _entries)
+        {
+            if (!entry.Target)
+            {
+                continue;
+            }
+
+            foreach (var selectable in entry.Target.GetComponentsInChildren<UnityEngine.UI.Selectable>())
+            {
+                if (!selectable.IsInteractable() || selectable is UnityEngine.UI.Scrollbar)
+                {
+                    continue;
+                }
+
+                // At its place, without the slide of the transition
+                var slide = entry.Target.anchoredPosition - entry.RestPosition;
+                var parent = entry.Target.parent;
+                var position = selectable.transform.position.y - (parent ? parent.TransformVector(slide).y : slide.y);
+
+                if (position > highestPosition)
+                {
+                    highest = entry.Target;
+                    highestPosition = position;
+                }
+
+                break;
+            }
+        }
+
+        UiFocus.Request(highest);
+    }
+
+    /// <summary>
     /// Removes all the elements, put back at their rest position and fully visible.
     /// </summary>
     public void Clear()

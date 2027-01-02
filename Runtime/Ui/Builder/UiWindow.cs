@@ -500,6 +500,16 @@ public class UiWindow : MonoBehaviour
     }
 
     /// <summary>
+    /// Called when the buttons of a section are linked to other sections (tabs).
+    /// </summary>
+    public static event System.Action<UiSection> TabsInitialized;
+
+    /// <summary>
+    /// The gamepad starts on the first element of the displayed tab, instead of the tab itself.
+    /// </summary>
+    public bool FocusesTabContent { get; set; }
+
+    /// <summary>
     /// Connects the buttons linked to a section (tabs) and selects the first link of each section to an enabled section.
     /// Also to call after adding linked buttons from code.
     /// </summary>
@@ -538,6 +548,7 @@ public class UiWindow : MonoBehaviour
             if (first)
             {
                 SelectLink(section, selected ? selected : first);
+                TabsInitialized?.Invoke(section);
             }
         }
     }
@@ -630,6 +641,7 @@ public class UiWindow : MonoBehaviour
         _openTransition.Clear();
         AddTransitionTargets(_openTransition, UiTransitionDirection.Down);
         _openTransition.ShowFromHidden();
+        UiFocus.Request(_frame ? _frame.transform : transform);
     }
 
     /// <summary>

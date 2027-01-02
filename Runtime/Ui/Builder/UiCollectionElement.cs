@@ -37,6 +37,30 @@ public class UiCollectionElement : UiElement
     private UiMemberBinding _binding;
     private UiButtonElement _addButton;
     private UiWindow _picker;
+    private static UiCollectionElement _openElement;
+
+    /// <summary>
+    /// True while the options to add are displayed, above the window of the collection.
+    /// </summary>
+    public static bool IsPickerOpen => _openElement && _openElement._picker;
+
+    /// <summary>
+    /// Closes the displayed options, to call first when going back. Returns false if there are none.
+    /// </summary>
+    public static bool CloseOpenPicker()
+    {
+        if (!IsPickerOpen)
+        {
+            return false;
+        }
+
+        var element = _openElement;
+
+        element.ClosePicker();
+        UiFocus.Request(element.transform);
+
+        return true;
+    }
     private int _builtCount = -1;
     private bool _interactable = true;
 
@@ -296,12 +320,15 @@ public class UiCollectionElement : UiElement
         }
 
         _picker.MoveFooterToBottom(footer);
+        _openElement = this;
+        UiFocus.Request(_picker.transform);
     }
 
     private void Pick(int optionIndex)
     {
         ClosePicker();
         Add(optionIndex);
+        UiFocus.Request(transform);
     }
 
     private void ClosePicker()

@@ -38,9 +38,28 @@ public class UiSliderElement : UiElement
         set => _slider.value = Snap(value);
     }
 
+    /// <summary>
+    /// False when the slider only shows its value.
+    /// </summary>
+    public bool IsInteractable => _slider.IsInteractable();
+
     private void Awake()
     {
         Listen();
+    }
+
+    /// <summary>
+    /// Moves the value to the next multiple of <paramref name="ratio"/> of the range in <paramref name="direction"/>
+    /// (at least one step of the slider).
+    /// </summary>
+    public void Nudge(float direction, float ratio)
+    {
+        var size = Mathf.Max((_slider.maxValue - _slider.minValue) * ratio, _step, _slider.wholeNumbers ? 1f : 0f);
+        var units = (_slider.value - _slider.minValue) / size;
+        // Already on a multiple, with the imprecision of the floats
+        var next = direction > 0f ? Mathf.Floor(units + 0.01f) + 1f : Mathf.Ceil(units - 0.01f) - 1f;
+
+        Value = _slider.minValue + next * size;
     }
 
     /// <summary>

@@ -2999,6 +2999,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: icons_129
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2709
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e96a5322c4c87f444be5f0dcc4774980
+      internalID: -668372302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -3047,6 +3069,7 @@ TextureImporter:
       icons_126: 1647665649
       icons_127: -780057064
       icons_128: -14136938
+      icons_129: -668372302
       icons_13: 957512319
       icons_14: -1852899875
       icons_15: 901028888
